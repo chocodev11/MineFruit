@@ -1,0 +1,168 @@
+# MineFruit
+
+![MineFruit logo: a bitten purple fruit with glowing eyes next to the name of the mod](docs/banner.png)
+
+![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-3C8527)
+![Fabric](https://img.shields.io/badge/loader-Fabric-DBB69B)
+![NeoForge](https://img.shields.io/badge/loader-NeoForge-F16436)
+![Java 21](https://img.shields.io/badge/Java-21-437291)
+[![MIT license](https://img.shields.io/badge/license-MIT-7A2FD0)](LICENSE)
+
+A mod with 41 fruit powers, beast forms, fighting styles, swords and bosses in vanilla structures.
+
+Hold a fruit and you have its five skills. Everything is found, fought for, traded or crafted in a normal survival world, and your level grows with the vanilla experience you already collect. It works in singleplayer and multiplayer.
+
+| | |
+|---|---|
+| ![Ice Fruit skills with the skill list on screen](docs/ice_hud.jpg) | ![Gravity Fruit pulling a meteor from the sky](docs/gravity.jpg) |
+| ![The Cinder Admiral erupting in a Nether Fortress](docs/cinder_admiral.jpg) | ![Flying over the sea with the wings of the Flame Fruit](docs/flame_flight.jpg) |
+
+*Recorded in game with the Complementary Reimagined shader pack, which is not part of the mod.*
+
+## Table of Contents
+
+- [Features](#features)
+- [Install](#install)
+- [Usage](#usage)
+  - [Controls](#controls)
+  - [Bosses](#bosses)
+- [For server owners](#for-server-owners)
+  - [Configuration](#configuration)
+  - [Commands](#commands)
+- [Building from source](#building-from-source)
+- [Credits](#credits)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Features
+
+- **41 fruits in five rarities.** Each has five skills and its own left click combo. Some also give a passive trait, such as walking on water, climbing walls or taking no fall damage.
+- **9 beast forms.** Dragon, Kitsune, Phoenix, T-Rex, Tiger, Yeti, Mammoth, Eagle and Buddha replace your body and your skills. The dragon has a western and an eastern shape.
+- **12 fighting styles.** Fight with an empty hand and unlock stronger styles by training the ones before them.
+- **12 swords.** Each has two or three skills. They work with vanilla combat and support Better Combat.
+- **11 bosses.** Each guards one kind of vanilla structure and gains health for every extra player nearby. Everybody who deals at least 10% of the damage gets loot.
+- **Awakening.** Bring a fruit and enough Fruit Fragments to the Awakening Altar to upgrade its skills. 12 fruits can be awakened.
+- **Auras and movement.** Dodge hits, strike harder, burst with raw will and jump in mid-air. Dash is available from the start.
+- **Levels and stats.** Collecting vanilla experience also raises your MineFruit level, up to 300. Your vanilla experience is not spent.
+- **Bounty.** Defeating players and bosses raises your bounty and rank. Repeated kills of the same player pay less and less.
+
+## Install
+
+1. Install Fabric Loader or NeoForge for Minecraft 1.21.1.
+2. Download MineFruit for your loader and the required mods from the table below.
+3. Put all `.jar` files into the `mods` folder of **both the client and the server**.
+
+| | Fabric | NeoForge |
+|---|---|---|
+| Loader version | 0.17.2 or newer | 21.1 or newer |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | required | not needed |
+| [Architectury API](https://modrinth.com/mod/architectury-api) | 13.0.12 or newer | 13.0.12 or newer |
+| [GeckoLib](https://modrinth.com/mod/geckolib) | 4.8 or newer | 4.8 or newer |
+| [Better Combat](https://modrinth.com/mod/better-combat) | optional | optional |
+
+Fabric clients can only join Fabric servers, and NeoForge clients only NeoForge servers.
+
+## Usage
+
+1. **Find a fruit.** Every 30 minutes a glowing fruit can appear 64 to 256 blocks from a player in the Overworld, and the chat announces it. Structure chests and bosses hold them too, farmers and clerics sell a few, and every Wandering Trader offers Mystery Fruits.
+2. **Hold it and fight.** Skills are on `Z` `X` `C` `V` `R`. Damage dealt with a fruit or sword raises its mastery, which unlocks the later skills.
+3. **Spend your points.** Press `K` to put level points into Melee, Defense, Sword, Ranged or Fruit.
+4. **Go after a boss.** The Temple Ape Warlord in a Jungle Temple is the weakest one.
+
+Item tooltips list where each fruit, sword and scroll comes from. Creative mode unlocks everything for testing and gives your survival progress back when you leave it.
+
+### Controls
+
+| Key | Action |
+|---|---|
+| `Z` `X` `C` `V` `R` | Skills of the held fruit or sword, or of your fighting style with an empty hand |
+| Left click | Combo attacks. Sneak and click to mine as usual |
+| `Q` | Dash. Sneak + `Q`, or `Q` with any other item in hand, still drops the item |
+| Jump in mid-air | Sky Jump, once learned from a manual |
+| `G` | Ironward Aura: 25 / 50 / 75% more damage by tier, and your melee hits reach elemental fruit users |
+| `H` | Farsight Aura: outlines nearby creatures and dodges up to 3 hits every 30 seconds |
+| `B` | Sovereign Aura: weakens everything around you and doubles your damage for 5 seconds |
+| `K` | Menu with stats, styles, auras and the bounty ranking |
+| `Left Alt` | Lock the follow camera, hold and scroll to zoom |
+
+Keys can be changed in the controls menu of Minecraft. Dash and Sky Jump use hunger, skills do not.
+
+### Bosses
+
+| Boss | Structure | Health |
+|---|---|---|
+| Temple Ape Warlord | Jungle Temple | 220 |
+| Jester Raider | Pillager Outpost | 260 |
+| Frost Brute | Igloo | 280 |
+| Deep Tidelord | Ocean Monument | 360 |
+| Wreckbound Captain | Shipwreck | 420 |
+| Cinder Admiral | Nether Fortress | 500 |
+| Duke Plume | Bastion Remnant | 580 |
+| Iron Gaoler | Stronghold | 640 |
+| Gravetide Reaper | Ancient City | 780 |
+| Sentinel Prime | Trial Chambers | 840 |
+| Void Regent | End City | 1200 |
+
+A boss returns to its structure one hour after it last appeared.
+
+## For server owners
+
+### Configuration
+
+The file `config/minefruit.json` is created on first start.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `maxLevel` | 300 | Highest MineFruit level |
+| `statPointsPerLevel` | 3 | Stat points for each level |
+| `xpRatio` | 1.0 | MineFruit experience for each point of vanilla experience |
+| `naturalSpawnIntervalMinutes` | 30 | Minutes between wild fruits |
+| `maxActiveNaturalFruits` | 3 | Wild fruits that can exist at once |
+| `naturalFruitDespawnTicks` | 24000 | How long a wild fruit stays |
+| `announceNaturalSpawnCoords` | false | Show the coordinates of a wild fruit in chat |
+| `bossRespawnTicks` | 72000 | Time until a boss returns, only for bosses without their own `respawnTicks`. The 11 built-in bosses all set it in their files |
+| `disableBetterCombatInForm` | true | No sword skills while in beast form |
+| `bountyRanks` | 6 ranks | Names of the ranks and the bounty they need |
+| `followCamera`, `cameraDistance` | true, 5.0 | Client: third person camera |
+| `hudX`, `hudY` | 6, 6 | Client: position of the player card |
+
+Skills, bosses, styles and loot are JSON files under `data/minefruit`, so a data pack can rebalance them.
+
+### Commands
+
+| Command | Permission | Effect |
+|---|---|---|
+| `/bounty me` | everyone | Shows your rank and bounty |
+| `/bounty top` | everyone | Shows the ten highest bounties |
+| `/bounty set <player> <amount>` | level 2 | Sets a bounty |
+| `/bounty reset <player>` | level 2 | Clears a bounty |
+
+## Building from source
+
+You need JDK 21.
+
+```sh
+./gradlew build
+```
+
+The jars are written to `fabric/build/libs` and `neoforge/build/libs`.
+
+## Credits
+
+- [Architectury API](https://github.com/architectury/architectury-api) for running on both loaders.
+- [GeckoLib](https://github.com/bernie-g/geckolib) for playing the animations.
+- [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), the font of the interface, under the SIL Open Font License 1.1.
+- The models were built with parts of [3dixel](https://github.com/mankidev/3dixel) (MIT) and [ysm-ai-engine](https://github.com/chenx5452321/ysm-ai-engine) (Beerware).
+- Generative AI (Claude) was used to make this mod, including code, art and text.
+
+MineFruit is a fan project inspired by Blox Fruits. It is not affiliated with or endorsed by its developers, Roblox, Mojang or Microsoft.
+
+## Contributing
+
+Report bugs and ideas in the [issue tracker](https://github.com/chocodev11/MineFruit/issues). For a bug, name the MineFruit version, the loader and your mod list, and attach `logs/latest.log` or the crash report.
+
+Pull requests are welcome. Before you send one, make sure that `./gradlew build` passes, and that new in-game text is added to both `en_us` and `vi_vn`.
+
+## License
+
+[MIT](LICENSE) © 2026 MineFruit

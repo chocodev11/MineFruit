@@ -1,0 +1,71 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:observation_manual",
+          "type": "minecraft:item",
+          "weight": 300
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 700
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:dual_katana",
+          "type": "minecraft:item",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 900
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:bomb_fruit",
+          "type": "minecraft:item",
+          "weight": 150
+        },
+        {
+          "name": "minefruit:rocket_fruit",
+          "type": "minecraft:item",
+          "weight": 150
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 700
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

@@ -1,0 +1,47 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minefruit:mystery_fruit",
+          "type": "minecraft:item",
+          "weight": 30
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 870
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minefruit:any_fruit",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 970
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

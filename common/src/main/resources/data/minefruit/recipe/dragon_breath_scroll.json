@@ -1,0 +1,26 @@
+{
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "S": {
+      "item": "minecraft:magma_cream"
+    },
+    "T": {
+      "item": "minecraft:fire_charge"
+    }
+  },
+  "pattern": [
+    "FTF",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:dragon_breath_scroll"
+  },
+  "type": "minecraft:crafting_shaped"
+}

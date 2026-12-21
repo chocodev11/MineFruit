@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "minefruit",
+  "version": "${version}",
+  "name": "MineFruit",
+  "description": "Fruit powers with five skills each, beast forms, fighting styles, auras, swords, bosses in vanilla structures and a PvP bounty system.",
+  "authors": [
+    "MineFruit"
+  ],
+  "license": "MIT",
+  "icon": "assets/minefruit/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.minefruit.fabric.MineFruitFabric"
+    ],
+    "client": [
+      "com.minefruit.fabric.client.MineFruitFabricClient"
+    ]
+  },
+  "mixins": [
+    "minefruit.mixins.json",
+    "minefruit.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "architectury": ">=13.0.12",
+    "geckolib": ">=4.8.0"
+  },
+  "recommends": {
+    "bettercombat": "*"
+  }
+}

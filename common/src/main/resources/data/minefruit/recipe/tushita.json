@@ -1,0 +1,27 @@
+{
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minefruit:saber"
+    },
+    "C": {
+      "item": "minecraft:nether_star"
+    },
+    "E": {
+      "item": "minecraft:glowstone"
+    },
+    "F": {
+      "item": "minefruit:fragment"
+    }
+  },
+  "pattern": [
+    " FE",
+    "FCF",
+    "BF "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:tushita"
+  },
+  "type": "minecraft:crafting_shaped"
+}

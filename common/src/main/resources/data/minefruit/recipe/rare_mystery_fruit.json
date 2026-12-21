@@ -1,0 +1,24 @@
+{
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "M": {
+      "item": "minefruit:mystery_fruit"
+    }
+  },
+  "pattern": [
+    "FDF",
+    "DMD",
+    "FDF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:rare_mystery_fruit"
+  },
+  "type": "minecraft:crafting_shaped"
+}

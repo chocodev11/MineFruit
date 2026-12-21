@@ -1,0 +1,66 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 6,
+                "min": 3
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:armament_manual",
+          "type": "minecraft:item",
+          "weight": 350
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 650
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:superhuman_scroll",
+          "type": "minecraft:item",
+          "weight": 120
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 880
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:portal_fruit",
+          "type": "minecraft:item",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 960
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

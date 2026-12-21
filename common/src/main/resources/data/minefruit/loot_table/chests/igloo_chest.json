@@ -1,0 +1,52 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minefruit:ice_fruit",
+          "type": "minecraft:item",
+          "weight": 100
+        },
+        {
+          "name": "minefruit:wando",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 250
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 640
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minefruit:any_fruit",
+          "weight": 80
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 920
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

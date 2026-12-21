@@ -1,0 +1,26 @@
+{
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "P": {
+      "item": "minecraft:book"
+    },
+    "S": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "T": {
+      "item": "minecraft:rabbit_foot"
+    }
+  },
+  "pattern": [
+    "FTF",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:skyjump_manual"
+  },
+  "type": "minecraft:crafting_shaped"
+}

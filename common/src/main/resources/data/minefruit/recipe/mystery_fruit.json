@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:apple"
+    },
+    "F": {
+      "item": "minefruit:fragment"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "FAF",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:mystery_fruit"
+  },
+  "type": "minecraft:crafting_shaped"
+}

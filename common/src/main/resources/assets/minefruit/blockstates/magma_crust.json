@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lava=false": {
+      "model": "minefruit:block/magma_crust"
+    },
+    "lava=true": {
+      "model": "minefruit:block/magma_crust_lava"
+    }
+  }
+}

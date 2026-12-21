@@ -1,0 +1,52 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minefruit:observation_manual",
+          "type": "minecraft:item",
+          "weight": 80
+        },
+        {
+          "name": "minefruit:dual_katana",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 150
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 750
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minefruit:any_fruit",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 940
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

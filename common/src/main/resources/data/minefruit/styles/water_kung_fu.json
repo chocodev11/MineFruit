@@ -1,0 +1,1045 @@
+{
+  "basePunchDamage": 4.2,
+  "prereqs": [
+    {
+      "mastery": 30,
+      "style": "combat"
+    }
+  ],
+  "scrollItem": "minefruit:water_kung_fu_scroll",
+  "slots": [
+    {
+      "cooldown": 50,
+      "masteryReq": 0,
+      "mesh": [
+        {
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "kind": "ring",
+          "len": 0.01,
+          "life": 9,
+          "size": 2.2,
+          "when": "cast",
+          "width": 0.308
+        },
+        {
+          "alpha": 0.85,
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "kind": "emit",
+          "len": 0.2,
+          "n": 9,
+          "pitch": 0.2,
+          "plife": 13,
+          "size": 0.7,
+          "tex": "cloud",
+          "when": "cast",
+          "width": 0.5,
+          "y": -0.7
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "kind": "streaks",
+          "life": 9,
+          "n": 7,
+          "pitch": 0.5,
+          "size": 2.0,
+          "when": "cast",
+          "y": -0.7
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "kind": "orb",
+          "len": 2.6,
+          "size": 0.9,
+          "tex": "water",
+          "when": "path"
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "kind": "trail",
+          "n": 3,
+          "size": 0.11,
+          "when": "path",
+          "width": 0.6
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "follow": 1,
+          "grow": 0.35,
+          "kind": "emit",
+          "len": 0.015,
+          "plife": 13,
+          "rate": 2.2,
+          "rise": -0.03,
+          "size": 0.286,
+          "tex": "droplet",
+          "when": "path",
+          "width": 0.208
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "follow": 1,
+          "grow": 0.35,
+          "kind": "emit",
+          "len": 0.015,
+          "plife": 15,
+          "rate": 0.8,
+          "rise": 0.01,
+          "size": 0.286,
+          "spin": 6,
+          "tex": "bubble",
+          "when": "path",
+          "width": 0.182
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0.03,
+          "kind": "emit",
+          "len": 0.36,
+          "n": 15,
+          "pitch": 1.7,
+          "plife": 18,
+          "rise": -0.045,
+          "size": 0.75,
+          "tex": "droplet",
+          "when": "impact",
+          "width": 0.17
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0.16,
+          "grow": 1.4,
+          "kind": "emit",
+          "len": 0.15,
+          "n": 5,
+          "plife": 11,
+          "rise": 0.012,
+          "size": 1.02,
+          "spin": 5,
+          "tex": "splash",
+          "when": "impact",
+          "width": 1.2
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "ink": 0.05,
+          "kind": "streaks",
+          "life": 9,
+          "n": 8,
+          "size": 3.6,
+          "when": "impact"
+        },
+        {
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "kind": "ring",
+          "len": 0.01,
+          "life": 9,
+          "size": 3.45,
+          "when": "impact",
+          "width": 0.483
+        }
+      ],
+      "params": {
+        "damage": 8.4,
+        "duration": 11,
+        "particle": "minefruit:mote#67E8F9",
+        "radius": 3,
+        "secondaryParticle": "minefruit:puff#E0F7FF@0.8",
+        "slowSeconds": 1,
+        "speed": 1.9
+      },
+      "pose": "rush",
+      "primitive": "dash",
+      "vfx": [
+        {
+          "n": 12,
+          "p": "minefruit:mote#67E8F9",
+          "r": 1.4,
+          "shape": "ring",
+          "spd": 0.1,
+          "when": "cast"
+        },
+        {
+          "every": 2,
+          "n": 3,
+          "p": "minefruit:puff#E0F7FF",
+          "r": 0.45,
+          "shape": "puff",
+          "when": "path"
+        },
+        {
+          "every": 2,
+          "len": 3,
+          "n": 5,
+          "p": "minefruit:mote#0EA5E9",
+          "shape": "line",
+          "when": "path"
+        },
+        {
+          "n": 1,
+          "p": "minefruit:burst#E0F7FF",
+          "r": 0.3,
+          "shape": "sphere",
+          "when": "impact"
+        },
+        {
+          "n": 10,
+          "p": "minecraft:splash",
+          "r": 1.0,
+          "shape": "puff",
+          "when": "impact"
+        }
+      ]
+    },
+    {
+      "cooldown": 80,
+      "masteryReq": 15,
+      "mesh": [
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0,
+          "flow": 2,
+          "kind": "emit",
+          "len": 0.216,
+          "n": 9,
+          "plife": 7,
+          "size": 1.44,
+          "tex": "droplet",
+          "when": "cast",
+          "width": 0.1
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "fwd": 0.14,
+          "kind": "emit",
+          "len": 0.09,
+          "n": 4,
+          "plife": 8,
+          "size": 0.36,
+          "spin": 8,
+          "tex": "splash",
+          "when": "cast",
+          "width": 0.408,
+          "y": 0.3
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "fwd": 1.3,
+          "kind": "flash",
+          "life": 5,
+          "size": 0.72,
+          "tex": "flare",
+          "tilt": 45,
+          "when": "cast",
+          "y": 0.4
+        },
+        {
+          "alpha": 0.7,
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "fwd": 1.4,
+          "grow": 1.9,
+          "kind": "disc",
+          "life": 7,
+          "pitch": 90,
+          "size": 0.6,
+          "tex": "ripple",
+          "when": "cast",
+          "y": 0.4
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "glow": 1,
+          "kind": "prop",
+          "size": 2.4,
+          "tex": "palm:water",
+          "when": "path"
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "kind": "trail",
+          "n": 1,
+          "size": 0.336,
+          "when": "path",
+          "width": 0.72
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "grow": 0.35,
+          "kind": "emit",
+          "len": 0.015,
+          "plife": 13,
+          "rate": 2.2,
+          "rise": -0.03,
+          "size": 0.528,
+          "tex": "droplet",
+          "when": "path",
+          "width": 0.384
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "grow": 0.35,
+          "kind": "emit",
+          "len": 0.015,
+          "plife": 15,
+          "rate": 0.8,
+          "rise": 0.01,
+          "size": 0.528,
+          "spin": 6,
+          "tex": "bubble",
+          "when": "path",
+          "width": 0.336
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0.03,
+          "kind": "emit",
+          "len": 0.414,
+          "n": 16,
+          "pitch": 1.7,
+          "plife": 18,
+          "rise": -0.045,
+          "size": 0.862,
+          "tex": "droplet",
+          "when": "impact",
+          "width": 0.179
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0.16,
+          "grow": 1.4,
+          "kind": "emit",
+          "len": 0.172,
+          "n": 5,
+          "plife": 11,
+          "rise": 0.012,
+          "size": 1.173,
+          "spin": 5,
+          "tex": "splash",
+          "when": "impact",
+          "width": 1.38
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "ink": 0.05,
+          "kind": "streaks",
+          "life": 9,
+          "n": 9,
+          "size": 4.14,
+          "when": "impact"
+        },
+        {
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "kind": "ring",
+          "len": 0.01,
+          "life": 9,
+          "size": 3.967,
+          "when": "impact",
+          "width": 0.555
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "kind": "emit",
+          "len": 0.03,
+          "n": 7,
+          "plife": 22,
+          "rise": 0.006,
+          "size": 2.07,
+          "tex": "bubble",
+          "when": "impact",
+          "width": 0.169
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "glow": 1,
+          "kind": "decal",
+          "life": 34,
+          "size": 3.277,
+          "tex": "pool",
+          "when": "impact"
+        }
+      ],
+      "params": {
+        "damage": 10.5,
+        "gravity": 0.02,
+        "knockUp": 0.4,
+        "knockback": 1.0,
+        "particle": "minefruit:mote#67E8F9",
+        "radius": 3,
+        "range": 24,
+        "secondaryParticle": "minefruit:puff#E0F7FF@0.9",
+        "slowAmplifier": 1,
+        "slowSeconds": 2,
+        "speed": 1.6
+      },
+      "pose": "punch",
+      "primitive": "projectile",
+      "vfx": [
+        {
+          "ang": 100,
+          "fwd": 1,
+          "n": 12,
+          "p": "minefruit:slash#E0F7FF",
+          "r": 2,
+          "shape": "slash",
+          "spd": 0.3,
+          "tilt": 90,
+          "when": "cast"
+        },
+        {
+          "ang": 20,
+          "len": 3,
+          "n": 10,
+          "p": "minefruit:mote#67E8F9",
+          "shape": "cone",
+          "spd": 0.35,
+          "when": "cast"
+        },
+        {
+          "every": 1,
+          "n": 2,
+          "p": "minefruit:puff#0EA5E9@1.2",
+          "r": 0.3,
+          "shape": "puff",
+          "when": "path"
+        },
+        {
+          "every": 2,
+          "n": 3,
+          "p": "minefruit:mote#67E8F9",
+          "r": 0.4,
+          "shape": "sphere",
+          "when": "path"
+        },
+        {
+          "fill": 1,
+          "n": 24,
+          "p": "minefruit:mote#0EA5E9",
+          "r": 3,
+          "shape": "ring",
+          "spd": 0.25,
+          "when": "impact"
+        },
+        {
+          "n": 1,
+          "p": "minefruit:burst#E0F7FF@1.6",
+          "r": 0.3,
+          "shape": "sphere",
+          "when": "impact"
+        },
+        {
+          "n": 12,
+          "p": "minecraft:splash",
+          "r": 1.5,
+          "shape": "puff",
+          "when": "impact"
+        }
+      ]
+    },
+    {
+      "cooldown": 110,
+      "masteryReq": 35,
+      "mesh": [
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0,
+          "flow": 2,
+          "kind": "emit",
+          "len": 0.216,
+          "n": 9,
+          "plife": 7,
+          "size": 1.44,
+          "tex": "droplet",
+          "when": "cast",
+          "width": 0.1
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "fwd": 0.14,
+          "kind": "emit",
+          "len": 0.09,
+          "n": 4,
+          "plife": 8,
+          "size": 0.36,
+          "spin": 8,
+          "tex": "splash",
+          "when": "cast",
+          "width": 0.408,
+          "y": 0.3
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "fwd": 1.3,
+          "kind": "flash",
+          "life": 5,
+          "size": 0.72,
+          "tex": "flare",
+          "tilt": 45,
+          "when": "cast",
+          "y": 0.4
+        },
+        {
+          "alpha": 0.7,
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "fwd": 1.4,
+          "grow": 1.9,
+          "kind": "disc",
+          "life": 7,
+          "pitch": 90,
+          "size": 0.6,
+          "tex": "ripple",
+          "when": "cast",
+          "y": 0.4
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "kind": "wave",
+          "len": 3.8,
+          "size": 2.86,
+          "tex": "water",
+          "when": "path"
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "grow": 0.35,
+          "kind": "emit",
+          "len": 0.015,
+          "plife": 13,
+          "rate": 2.2,
+          "rise": -0.03,
+          "size": 1.65,
+          "tex": "droplet",
+          "when": "path",
+          "width": 0.322
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "grow": 0.35,
+          "kind": "emit",
+          "len": 0.015,
+          "plife": 15,
+          "rate": 0.8,
+          "rise": 0.01,
+          "size": 1.65,
+          "spin": 6,
+          "tex": "bubble",
+          "when": "path",
+          "width": 0.281
+        }
+      ],
+      "params": {
+        "damage": 9.2,
+        "dual": 1,
+        "duration": 24,
+        "knockUp": 0.3,
+        "knockback": 1.3,
+        "particle": "minefruit:mote#0EA5E9",
+        "secondaryParticle": "minefruit:puff#E0F7FF@1.1",
+        "slowSeconds": 2,
+        "speed": 1.1,
+        "width": 5.5
+      },
+      "pose": "sweep",
+      "primitive": "twin_wave",
+      "vfx": [
+        {
+          "n": 14,
+          "p": "minefruit:mote#67E8F9",
+          "r": 2,
+          "shape": "ring",
+          "spd": 0.2,
+          "when": "cast"
+        },
+        {
+          "n": 1,
+          "p": "minefruit:burst#E0F7FF@1.4",
+          "r": 0.3,
+          "shape": "sphere",
+          "when": "cast"
+        },
+        {
+          "ang": 140,
+          "every": 2,
+          "n": 8,
+          "p": "minefruit:slash#0EA5E9",
+          "r": 2.8,
+          "shape": "slash",
+          "spd": 0.15,
+          "tilt": 0,
+          "when": "path"
+        },
+        {
+          "every": 2,
+          "n": 3,
+          "p": "minefruit:puff#E0F7FF",
+          "r": 0.6,
+          "shape": "puff",
+          "when": "path"
+        },
+        {
+          "ang": 100,
+          "every": 2,
+          "n": 4,
+          "p": "minefruit:mote#67E8F9",
+          "r": 2.2,
+          "shape": "slash",
+          "spd": 0.1,
+          "tilt": 90,
+          "when": "path"
+        }
+      ]
+    },
+    {
+      "cooldown": 150,
+      "masteryReq": 55,
+      "mesh": [
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0,
+          "flow": 2,
+          "kind": "emit",
+          "len": 0.216,
+          "n": 9,
+          "plife": 7,
+          "size": 1.44,
+          "tex": "droplet",
+          "when": "cast",
+          "width": 0.1
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "fwd": 0.14,
+          "kind": "emit",
+          "len": 0.09,
+          "n": 4,
+          "plife": 8,
+          "size": 0.36,
+          "spin": 8,
+          "tex": "splash",
+          "when": "cast",
+          "width": 0.408,
+          "y": 0.3
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "fwd": 1.3,
+          "kind": "flash",
+          "life": 5,
+          "size": 0.72,
+          "tex": "flare",
+          "tilt": 45,
+          "when": "cast",
+          "y": 0.4
+        },
+        {
+          "alpha": 0.7,
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "fwd": 1.4,
+          "grow": 1.9,
+          "kind": "disc",
+          "life": 7,
+          "pitch": 90,
+          "size": 0.6,
+          "tex": "ripple",
+          "when": "cast",
+          "y": 0.4
+        },
+        {
+          "alpha": 0.8,
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "kind": "disc",
+          "size": 4.41,
+          "spin": 20,
+          "tex": "swirl",
+          "when": "tick",
+          "y": 0.1
+        },
+        {
+          "alpha": 0.85,
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "flare": 1.8,
+          "kind": "pillar",
+          "len": 12,
+          "size": 1.764,
+          "spin": 16,
+          "tex": "water",
+          "when": "tick"
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0,
+          "flow": 3,
+          "kind": "emit",
+          "len": 0.667,
+          "life": 18,
+          "plife": 18,
+          "rate": 3.2,
+          "size": 2.31,
+          "spin": 6,
+          "tex": "splash",
+          "when": "tick",
+          "width": 1.26
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0.03,
+          "kind": "emit",
+          "len": 0.58,
+          "n": 19,
+          "pitch": 1.7,
+          "plife": 18,
+          "rise": -0.045,
+          "size": 1.208,
+          "tex": "droplet",
+          "when": "impact",
+          "width": 0.207
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0.16,
+          "grow": 1.4,
+          "kind": "emit",
+          "len": 0.242,
+          "n": 6,
+          "plife": 11,
+          "rise": 0.012,
+          "size": 1.642,
+          "spin": 5,
+          "tex": "splash",
+          "when": "impact",
+          "width": 1.932
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "ink": 0.05,
+          "kind": "streaks",
+          "life": 9,
+          "n": 10,
+          "size": 5.796,
+          "when": "impact"
+        },
+        {
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "kind": "ring",
+          "len": 0.01,
+          "life": 10,
+          "size": 5.554,
+          "when": "impact",
+          "width": 0.778
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "kind": "emit",
+          "len": 0.03,
+          "n": 9,
+          "plife": 22,
+          "rise": 0.006,
+          "size": 2.898,
+          "tex": "bubble",
+          "when": "impact",
+          "width": 0.197
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "glow": 1,
+          "kind": "decal",
+          "life": 34,
+          "size": 4.588,
+          "tex": "pool",
+          "when": "impact"
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "kind": "debris",
+          "life": 30,
+          "n": 11,
+          "size": 4.106,
+          "when": "impact",
+          "width": 0.836
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "flow": 1,
+          "ink": 0.1,
+          "kind": "arcs",
+          "len": 230,
+          "life": 13,
+          "n": 14,
+          "rise": 10,
+          "size": 3.4,
+          "when": "tick"
+        }
+      ],
+      "params": {
+        "atTarget": 1,
+        "count": 2,
+        "damage": 11.0,
+        "duration": 26,
+        "height": 12,
+        "knockUp": 1.0,
+        "particle": "minefruit:mote#67E8F9",
+        "radius": 4.2,
+        "range": 22,
+        "secondaryParticle": "minefruit:puff#E0F7FF",
+        "slowAmplifier": 1,
+        "slowSeconds": 3
+      },
+      "pose": "raise",
+      "primitive": "pillar",
+      "vfx": [
+        {
+          "n": 12,
+          "p": "minefruit:mote#67E8F9",
+          "r": 1.4,
+          "shape": "ring",
+          "spd": 0.1,
+          "when": "cast"
+        },
+        {
+          "every": 3,
+          "h": 8,
+          "n": 14,
+          "p": "minefruit:mote#0EA5E9",
+          "r": 1.5,
+          "shape": "column",
+          "up": 0.35,
+          "when": "tick"
+        },
+        {
+          "every": 4,
+          "n": 3,
+          "p": "minefruit:ring#E0F7FF",
+          "r": 1,
+          "shape": "ring",
+          "spd": 0.25,
+          "when": "tick"
+        },
+        {
+          "n": 1,
+          "p": "minefruit:burst#E0F7FF@2.5",
+          "r": 0.4,
+          "shape": "sphere",
+          "when": "impact"
+        },
+        {
+          "fill": 1,
+          "n": 30,
+          "p": "minefruit:mote#67E8F9",
+          "r": 5,
+          "shape": "ring",
+          "spd": 0.3,
+          "when": "impact"
+        },
+        {
+          "h": 8,
+          "n": 24,
+          "p": "minefruit:mote#E0F7FF",
+          "r": 4,
+          "shape": "rain",
+          "spd": -0.4,
+          "when": "impact"
+        },
+        {
+          "n": 8,
+          "p": "minefruit:puff#E0F7FF@1.4",
+          "r": 3,
+          "shape": "puff",
+          "spd": 0.05,
+          "when": "impact"
+        }
+      ]
+    },
+    {
+      "cooldown": 200,
+      "masteryReq": 20,
+      "mesh": [
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0.03,
+          "kind": "emit",
+          "len": 0.288,
+          "n": 14,
+          "pitch": 1.7,
+          "plife": 18,
+          "rise": -0.045,
+          "size": 0.6,
+          "tex": "droplet",
+          "when": "cast",
+          "width": 0.158
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "drag": 0.16,
+          "grow": 1.4,
+          "kind": "emit",
+          "len": 0.12,
+          "n": 5,
+          "plife": 11,
+          "rise": 0.012,
+          "size": 0.816,
+          "spin": 5,
+          "tex": "splash",
+          "when": "cast",
+          "width": 0.96
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "ink": 0.05,
+          "kind": "streaks",
+          "life": 9,
+          "n": 8,
+          "size": 2.88,
+          "when": "cast"
+        },
+        {
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "kind": "ring",
+          "len": 0.01,
+          "life": 9,
+          "size": 2.76,
+          "when": "cast",
+          "width": 0.386
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "flow": 1,
+          "ink": 0.1,
+          "kind": "arcs",
+          "len": 230,
+          "life": 14,
+          "n": 6,
+          "rise": 2.0,
+          "size": 1.7,
+          "when": "cast",
+          "y": -0.8
+        },
+        {
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "flare": 1.5,
+          "flow": 1,
+          "follow": 1,
+          "kind": "emit",
+          "len": 0.12,
+          "life": 200,
+          "plife": 18,
+          "rate": 0.5,
+          "rise": 0.035,
+          "size": 0.75,
+          "tex": "bubble",
+          "when": "cast",
+          "width": 0.16,
+          "y": 0.1
+        },
+        {
+          "alpha": 0.4,
+          "c1": "1890E8",
+          "c2": "E4F9FF",
+          "grow": 0,
+          "kind": "dome",
+          "life": 24,
+          "size": 1.9,
+          "tex": "water",
+          "when": "cast"
+        }
+      ],
+      "params": {
+        "amplifier": 1,
+        "damage": 0.0,
+        "duration": 200,
+        "effect": "regeneration",
+        "particle": "minefruit:mote#67E8F9",
+        "secondaryParticle": "minefruit:puff#E0F7FF@0.8"
+      },
+      "pose": "power",
+      "primitive": "buff",
+      "vfx": [
+        {
+          "n": 16,
+          "p": "minefruit:mote#67E8F9",
+          "r": 1.8,
+          "shape": "ring",
+          "spd": -0.08,
+          "when": "cast"
+        },
+        {
+          "axis": "up",
+          "len": 3,
+          "n": 24,
+          "p": "minefruit:mote#0EA5E9",
+          "r": 1.1,
+          "shape": "helix",
+          "strands": 2,
+          "turns": 2,
+          "when": "cast"
+        },
+        {
+          "h": 2.6,
+          "n": 12,
+          "p": "minefruit:puff#E0F7FF",
+          "r": 0.8,
+          "shape": "column",
+          "up": 0.12,
+          "when": "cast"
+        },
+        {
+          "n": 1,
+          "p": "minefruit:burst#E0F7FF",
+          "r": 0.3,
+          "shape": "sphere",
+          "when": "cast"
+        }
+      ]
+    }
+  ]
+}

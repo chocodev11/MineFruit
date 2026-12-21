@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "package": "com.minefruit.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "CameraMixin",
+    "ChatComponentMixin",
+    "EntityMixin",
+    "GameRendererMixin",
+    "ItemInHandLayerMixin",
+    "ItemInHandRendererMixin",
+    "KeyboardHandlerMixin",
+    "KeyboardInputMixin",
+    "LocalPlayerMixin",
+    "MinecraftMixin",
+    "PlayerModelMixin",
+    "PlayerRendererMixin"
+  ],
+  "mixins": [
+    "ItemEntityAccessor",
+    "LivingEntityAccessor",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerGamePacketListenerImplAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

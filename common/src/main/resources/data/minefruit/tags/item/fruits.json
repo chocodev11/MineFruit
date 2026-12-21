@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minefruit:fruits/common",
+    "#minefruit:fruits/uncommon",
+    "#minefruit:fruits/rare",
+    "#minefruit:fruits/legendary",
+    "#minefruit:fruits/mythical"
+  ]
+}

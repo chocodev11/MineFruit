@@ -1,0 +1,57 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minefruit:tushita",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minefruit:dark_blade",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minefruit:gravity_fruit",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 150
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 825
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minefruit:any_fruit",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 960
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

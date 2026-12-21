@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "P": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "S": {
+      "item": "minecraft:ghast_tear"
+    },
+    "T": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "pattern": [
+    "FTF",
+    "SPS",
+    "FSF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:sanguine_art_scroll"
+  },
+  "type": "minecraft:crafting_shaped"
+}

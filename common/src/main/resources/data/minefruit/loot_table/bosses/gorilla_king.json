@@ -1,0 +1,85 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:dark_step_scroll",
+          "type": "minecraft:item",
+          "weight": 350
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 650
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:katana",
+          "type": "minecraft:item",
+          "weight": 200
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 800
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:skyjump_manual",
+          "type": "minecraft:item",
+          "weight": 250
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 750
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:spring_fruit",
+          "type": "minecraft:item",
+          "weight": 150
+        },
+        {
+          "name": "minefruit:tiger_fruit",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 830
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

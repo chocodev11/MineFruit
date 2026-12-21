@@ -1,0 +1,81 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 11,
+                "min": 6
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:conqueror_crest",
+          "type": "minecraft:item",
+          "weight": 250
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 750
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:tushita",
+          "type": "minecraft:item",
+          "weight": 80
+        },
+        {
+          "name": "minefruit:dark_blade",
+          "type": "minecraft:item",
+          "weight": 80
+        },
+        {
+          "name": "minefruit:godhuman_scroll",
+          "type": "minecraft:item",
+          "weight": 80
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 760
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:gravity_fruit",
+          "type": "minecraft:item",
+          "weight": 50
+        },
+        {
+          "name": "minefruit:dragon_fruit",
+          "type": "minecraft:item",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 920
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

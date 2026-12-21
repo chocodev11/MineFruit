@@ -1,0 +1,43 @@
+{
+  "mesh": [
+    {
+      "alpha": 0.9,
+      "c1": "A8C4E0",
+      "c2": "FFFFFF",
+      "grow": 1.8,
+      "kind": "disc",
+      "life": 9,
+      "size": 1.1,
+      "tex": "ripple",
+      "when": "cast",
+      "y": -0.9
+    },
+    {
+      "c1": "A8C4E0",
+      "c2": "FFFFFF",
+      "kind": "ring",
+      "len": 0.01,
+      "life": 8,
+      "size": 1.4,
+      "when": "cast",
+      "width": 0.196,
+      "y": -0.9
+    },
+    {
+      "alpha": 0.8,
+      "c1": "A8C4E0",
+      "c2": "FFFFFF",
+      "kind": "emit",
+      "len": 0.14,
+      "n": 7,
+      "pitch": 0.15,
+      "plife": 11,
+      "size": 0.35,
+      "tex": "cloud",
+      "when": "cast",
+      "width": 0.34,
+      "y": -0.9
+    }
+  ],
+  "primitive": "move"
+}

@@ -1,0 +1,62 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minefruit:cutlass",
+          "type": "minecraft:item",
+          "weight": 150
+        },
+        {
+          "name": "minefruit:water_kung_fu_scroll",
+          "type": "minecraft:item",
+          "weight": 80
+        },
+        {
+          "name": "minefruit:rare_mystery_fruit",
+          "type": "minecraft:item",
+          "weight": 50
+        },
+        {
+          "name": "minefruit:sharkman_karate_scroll",
+          "type": "minecraft:item",
+          "weight": 40
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 300
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 380
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minefruit:any_fruit",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 900
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

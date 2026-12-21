@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "P": {
+      "item": "minecraft:book"
+    },
+    "S": {
+      "item": "minecraft:nautilus_shell"
+    },
+    "T": {
+      "item": "minecraft:heart_of_the_sea"
+    }
+  },
+  "pattern": [
+    "FTF",
+    "SPS",
+    "FSF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:sharkman_karate_scroll"
+  },
+  "type": "minecraft:crafting_shaped"
+}

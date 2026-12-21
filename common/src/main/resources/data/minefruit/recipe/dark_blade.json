@@ -1,0 +1,27 @@
+{
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:netherite_sword"
+    },
+    "C": {
+      "item": "minecraft:nether_star"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "F": {
+      "item": "minefruit:fragment"
+    }
+  },
+  "pattern": [
+    " FE",
+    "FCF",
+    "BF "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:dark_blade"
+  },
+  "type": "minecraft:crafting_shaped"
+}

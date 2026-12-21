@@ -1,0 +1,71 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:ice_fruit",
+          "type": "minecraft:item",
+          "weight": 350
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 650
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:wando",
+          "type": "minecraft:item",
+          "weight": 80
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 920
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:blizzard_fruit",
+          "type": "minecraft:item",
+          "weight": 40
+        },
+        {
+          "name": "minefruit:yeti_fruit",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 940
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

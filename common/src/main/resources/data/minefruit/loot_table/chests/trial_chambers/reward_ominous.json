@@ -1,0 +1,57 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minefruit:electric_claw_scroll",
+          "type": "minecraft:item",
+          "weight": 40
+        },
+        {
+          "name": "minefruit:pole",
+          "type": "minecraft:item",
+          "weight": 50
+        },
+        {
+          "name": "minefruit:lightning_fruit",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 200
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 705
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minefruit:any_fruit",
+          "weight": 50
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 950
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

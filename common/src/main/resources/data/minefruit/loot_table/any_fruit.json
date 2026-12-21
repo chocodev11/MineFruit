@@ -1,0 +1,40 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "expand": true,
+          "name": "minefruit:fruits/common",
+          "type": "minecraft:tag",
+          "weight": 543
+        },
+        {
+          "expand": true,
+          "name": "minefruit:fruits/uncommon",
+          "type": "minecraft:tag",
+          "weight": 467
+        },
+        {
+          "expand": true,
+          "name": "minefruit:fruits/rare",
+          "type": "minecraft:tag",
+          "weight": 300
+        },
+        {
+          "expand": true,
+          "name": "minefruit:fruits/legendary",
+          "type": "minecraft:tag",
+          "weight": 100
+        },
+        {
+          "expand": true,
+          "name": "minefruit:fruits/mythical",
+          "type": "minecraft:tag",
+          "weight": 45
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

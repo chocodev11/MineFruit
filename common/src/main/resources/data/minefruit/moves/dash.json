@@ -1,0 +1,51 @@
+{
+  "mesh": [
+    {
+      "c1": "A8C4E0",
+      "c2": "FFFFFF",
+      "kind": "ring",
+      "len": 0.01,
+      "life": 8,
+      "size": 1.5,
+      "when": "cast",
+      "width": 0.21
+    },
+    {
+      "alpha": 0.8,
+      "c1": "A8C4E0",
+      "c2": "FFFFFF",
+      "kind": "emit",
+      "len": 0.16,
+      "n": 8,
+      "pitch": 0.25,
+      "plife": 12,
+      "size": 0.4,
+      "tex": "cloud",
+      "when": "cast",
+      "width": 0.38,
+      "y": -0.7
+    },
+    {
+      "c1": "A8C4E0",
+      "c2": "FFFFFF",
+      "kind": "streaks",
+      "life": 9,
+      "n": 6,
+      "pitch": 0.4,
+      "size": 1.6,
+      "when": "cast",
+      "y": -0.4
+    },
+    {
+      "c1": "9CC4E8",
+      "c2": "FFFFFF",
+      "kind": "trail",
+      "life": 9,
+      "n": 3,
+      "size": 0.09,
+      "when": "cast",
+      "width": 0.6
+    }
+  ],
+  "primitive": "move"
+}

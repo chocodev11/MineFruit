@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "O": {
+      "item": "minecraft:crying_obsidian"
+    }
+  },
+  "pattern": [
+    "AEA",
+    "FOF",
+    "OOO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:awakening_altar"
+  },
+  "type": "minecraft:crafting_shaped"
+}

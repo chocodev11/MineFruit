@@ -1,0 +1,30 @@
+{
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "X": {
+      "item": "minefruit:shisui"
+    },
+    "Y": {
+      "item": "minefruit:saddi"
+    },
+    "Z": {
+      "item": "minefruit:wando"
+    }
+  },
+  "pattern": [
+    "XYZ",
+    "FNF",
+    " F "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:true_triple_katana"
+  },
+  "type": "minecraft:crafting_shaped"
+}

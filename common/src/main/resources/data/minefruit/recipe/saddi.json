@@ -1,0 +1,27 @@
+{
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minefruit:katana"
+    },
+    "C": {
+      "item": "minecraft:diamond_block"
+    },
+    "E": {
+      "item": "minecraft:redstone_block"
+    },
+    "F": {
+      "item": "minefruit:fragment"
+    }
+  },
+  "pattern": [
+    " FE",
+    "FCF",
+    "BF "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:saddi"
+  },
+  "type": "minecraft:crafting_shaped"
+}

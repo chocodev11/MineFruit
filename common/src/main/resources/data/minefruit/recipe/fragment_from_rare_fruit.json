@@ -1,0 +1,14 @@
+{
+  "category": "misc",
+  "group": "minefruit_fragment",
+  "ingredients": [
+    {
+      "tag": "minefruit:fruits/rare"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "minefruit:fragment"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

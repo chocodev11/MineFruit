@@ -1,0 +1,76 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 8,
+                "min": 4
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:pole",
+          "type": "minecraft:item",
+          "weight": 300
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 700
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:electric_scroll",
+          "type": "minecraft:item",
+          "weight": 250
+        },
+        {
+          "name": "minefruit:electric_claw_scroll",
+          "type": "minecraft:item",
+          "weight": 120
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 630
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:light_fruit",
+          "type": "minecraft:item",
+          "weight": 100
+        },
+        {
+          "name": "minefruit:lightning_fruit",
+          "type": "minecraft:item",
+          "weight": 50
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 850
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

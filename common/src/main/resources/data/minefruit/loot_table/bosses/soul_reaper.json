@@ -1,0 +1,81 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 7,
+                "min": 3
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:hallow_scythe",
+          "type": "minecraft:item",
+          "weight": 200
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 800
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:shisui",
+          "type": "minecraft:item",
+          "weight": 120
+        },
+        {
+          "name": "minefruit:death_step_scroll",
+          "type": "minecraft:item",
+          "weight": 120
+        },
+        {
+          "name": "minefruit:sanguine_art_scroll",
+          "type": "minecraft:item",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 720
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:sound_fruit",
+          "type": "minecraft:item",
+          "weight": 50
+        },
+        {
+          "name": "minefruit:shadow_fruit",
+          "type": "minecraft:item",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 920
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

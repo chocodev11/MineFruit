@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "P": {
+      "item": "minecraft:book"
+    },
+    "S": {
+      "item": "minecraft:bone_block"
+    },
+    "T": {
+      "item": "minecraft:wither_skeleton_skull"
+    }
+  },
+  "pattern": [
+    "FTF",
+    "SPS",
+    "FSF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:death_step_scroll"
+  },
+  "type": "minecraft:crafting_shaped"
+}

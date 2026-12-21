@@ -1,0 +1,18 @@
+{
+  "providers": [
+    {
+      "file": "minefruit:be_vietnam_medium.ttf",
+      "oversample": 5.0,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "size": 6.5,
+      "type": "ttf"
+    },
+    {
+      "id": "minecraft:default",
+      "type": "reference"
+    }
+  ]
+}

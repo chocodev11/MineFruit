@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "P": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "S": {
+      "item": "minecraft:gold_block"
+    },
+    "T": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "pattern": [
+    "FTF",
+    "SPS",
+    "FSF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:conqueror_crest"
+  },
+  "type": "minecraft:crafting_shaped"
+}

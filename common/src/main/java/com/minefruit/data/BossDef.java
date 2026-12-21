@@ -1,0 +1,69 @@
+package com.minefruit.data;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record BossDef(
+        String id,
+        String structure,
+        double health,
+        double armor,
+        double damage,
+        double speed,
+        double scale,
+        String nav,
+        List<Move> moves,
+        String lootTable,
+        int xp,
+        long bounty,
+        int respawnTicks
+) {
+    /**
+     * One attack: an animation and the skills it sets off on the way. The boss follows its target until the turn tick and then
+     * strikes where the target stood. Opener moves start the second phase and are played once.
+     */
+    public record Move(String id, double min, double max, double hpBelow, int weight, int cooldown, int length, int turn, boolean opener, List<Hit> hits) {
+    }
+
+    public record Hit(int tick, SkillDef skill) {
+    }
+
+    public static BossDef fromJson(String id, JsonObject obj) {
+        String structure = obj.get("structure").getAsString();
+        double health = obj.get("health").getAsDouble();
+        double armor = obj.has("armor") ? obj.get("armor").getAsDouble() : 0.0;
+        double damage = obj.get("damage").getAsDouble();
+        double speed = obj.has("speed") ? obj.get("speed").getAsDouble() : 0.3;
+        double scale = obj.has("scale") ? obj.get("scale").getAsDouble() : 1.0;
+        String nav = obj.has("nav") ? obj.get("nav").getAsString() : "ground";
+        String lootTable = obj.get("lootTable").getAsString();
+        int xp = obj.has("xp") ? obj.get("xp").getAsInt() : 100;
+        long bounty = obj.has("bounty") ? obj.get("bounty").getAsLong() : 500L;
+        int respawnTicks = obj.has("respawnTicks") ? obj.get("respawnTicks").getAsInt() : 72000;
+
+        List<Move> moves = new ArrayList<>();
+        for (JsonElement el : obj.getAsJsonArray("moves")) {
+            JsonObject mo = el.getAsJsonObject();
+            List<Hit> hits = new ArrayList<>();
+            for (JsonElement hit : mo.getAsJsonArray("hits")) {
+                JsonObject ho = hit.getAsJsonObject();
+                hits.add(new Hit(ho.get("t").getAsInt(), SkillDef.fromJson(ho.getAsJsonObject("skill"))));
+            }
+            moves.add(new Move(
+                    mo.get("id").getAsString(),
+                    mo.has("min") ? mo.get("min").getAsDouble() : 0.0,
+                    mo.get("max").getAsDouble(),
+                    mo.has("hpBelow") ? mo.get("hpBelow").getAsDouble() : 1.0,
+                    mo.has("weight") ? mo.get("weight").getAsInt() : 1,
+                    mo.get("cooldown").getAsInt(),
+                    mo.get("length").getAsInt(),
+                    mo.get("turn").getAsInt(),
+                    mo.has("opener"),
+                    hits));
+        }
+        return new BossDef(id, structure, health, armor, damage, speed, scale, nav, moves, lootTable, xp, bounty, respawnTicks);
+    }
+}

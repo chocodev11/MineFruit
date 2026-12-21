@@ -1,0 +1,26 @@
+{
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "S": {
+      "item": "minecraft:redstone_block"
+    },
+    "T": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "pattern": [
+    "FTF",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:electric_scroll"
+  },
+  "type": "minecraft:crafting_shaped"
+}

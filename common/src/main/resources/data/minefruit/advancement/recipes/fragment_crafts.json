@@ -1,0 +1,68 @@
+{
+  "criteria": {
+    "has_fragment": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minefruit:fragment"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_fruit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#minefruit:fruits"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_fragment",
+      "has_fruit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minefruit:awakening_altar",
+      "minefruit:mystery_fruit",
+      "minefruit:rare_mystery_fruit",
+      "minefruit:observation_manual",
+      "minefruit:armament_manual",
+      "minefruit:skyjump_manual",
+      "minefruit:conqueror_crest",
+      "minefruit:dual_katana",
+      "minefruit:pole",
+      "minefruit:saber",
+      "minefruit:shisui",
+      "minefruit:saddi",
+      "minefruit:wando",
+      "minefruit:tushita",
+      "minefruit:dark_blade",
+      "minefruit:hallow_scythe",
+      "minefruit:true_triple_katana",
+      "minefruit:dark_step_scroll",
+      "minefruit:electric_scroll",
+      "minefruit:water_kung_fu_scroll",
+      "minefruit:dragon_breath_scroll",
+      "minefruit:superhuman_scroll",
+      "minefruit:death_step_scroll",
+      "minefruit:sharkman_karate_scroll",
+      "minefruit:electric_claw_scroll",
+      "minefruit:dragon_talon_scroll",
+      "minefruit:godhuman_scroll",
+      "minefruit:sanguine_art_scroll",
+      "minefruit:fragment_from_common_fruit",
+      "minefruit:fragment_from_uncommon_fruit",
+      "minefruit:fragment_from_rare_fruit",
+      "minefruit:fragment_from_legendary_fruit",
+      "minefruit:fragment_from_mythical_fruit"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 4,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:water_kung_fu_scroll",
+          "type": "minecraft:item",
+          "weight": 350
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 650
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:sharkman_karate_scroll",
+          "type": "minecraft:item",
+          "weight": 120
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 880
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:quake_fruit",
+          "type": "minecraft:item",
+          "weight": 80
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 920
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

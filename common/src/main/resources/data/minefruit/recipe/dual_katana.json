@@ -1,0 +1,23 @@
+{
+  "category": "equipment",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "F": {
+      "item": "minefruit:fragment"
+    },
+    "K": {
+      "item": "minefruit:katana"
+    }
+  },
+  "pattern": [
+    "KFK",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:dual_katana"
+  },
+  "type": "minecraft:crafting_shaped"
+}

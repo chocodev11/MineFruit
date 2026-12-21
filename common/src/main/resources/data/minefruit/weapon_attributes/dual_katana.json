@@ -1,0 +1,39 @@
+{
+  "attributes": {
+    "attacks": [
+      {
+        "angle": 150,
+        "animation": "bettercombat:dual_handed_slash_cross",
+        "damage_multiplier": 1.0,
+        "hitbox": "HORIZONTAL_PLANE",
+        "swing_sound": {
+          "id": "bettercombat:sword_slash"
+        },
+        "upswing": 0.5
+      },
+      {
+        "angle": 150,
+        "animation": "bettercombat:dual_handed_slash_uncross",
+        "damage_multiplier": 1.0,
+        "hitbox": "HORIZONTAL_PLANE",
+        "swing_sound": {
+          "id": "bettercombat:sword_slash"
+        },
+        "upswing": 0.5
+      },
+      {
+        "angle": 0,
+        "animation": "bettercombat:dual_handed_stab",
+        "damage_multiplier": 1.15,
+        "hitbox": "FORWARD_BOX",
+        "swing_sound": {
+          "id": "bettercombat:sword_slash"
+        },
+        "upswing": 0.5
+      }
+    ],
+    "category": "twin_blade",
+    "range_bonus": 0.0,
+    "two_handed": true
+  }
+}

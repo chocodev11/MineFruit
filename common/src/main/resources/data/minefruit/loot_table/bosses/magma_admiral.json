@@ -1,0 +1,71 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 5,
+                "min": 2
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:dragon_breath_scroll",
+          "type": "minecraft:item",
+          "weight": 350
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 650
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:dragon_talon_scroll",
+          "type": "minecraft:item",
+          "weight": 120
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 880
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:magma_fruit",
+          "type": "minecraft:item",
+          "weight": 100
+        },
+        {
+          "name": "minefruit:flame_fruit",
+          "type": "minecraft:item",
+          "weight": 120
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 780
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

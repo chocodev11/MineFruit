@@ -1,0 +1,66 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 5,
+                "min": 2
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minefruit:fragment",
+          "type": "minecraft:item",
+          "weight": 1000
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:saber",
+          "type": "minecraft:item",
+          "weight": 300
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 700
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:saddi",
+          "type": "minecraft:item",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 900
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minefruit:spider_fruit",
+          "type": "minecraft:item",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 900
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

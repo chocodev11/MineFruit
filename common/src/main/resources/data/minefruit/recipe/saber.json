@@ -1,0 +1,27 @@
+{
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minefruit:cutlass"
+    },
+    "C": {
+      "item": "minecraft:diamond"
+    },
+    "E": {
+      "item": "minecraft:gold_block"
+    },
+    "F": {
+      "item": "minefruit:fragment"
+    }
+  },
+  "pattern": [
+    " FE",
+    "FCF",
+    "BF "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:saber"
+  },
+  "type": "minecraft:crafting_shaped"
+}

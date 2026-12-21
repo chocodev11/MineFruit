@@ -1,0 +1,14 @@
+{
+  "category": "misc",
+  "group": "minefruit_fragment",
+  "ingredients": [
+    {
+      "tag": "minefruit:fruits/legendary"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "minefruit:fragment"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

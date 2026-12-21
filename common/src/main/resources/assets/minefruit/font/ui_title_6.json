@@ -1,0 +1,18 @@
+{
+  "providers": [
+    {
+      "file": "minefruit:be_vietnam_bold.ttf",
+      "oversample": 6.0,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "size": 12.0,
+      "type": "ttf"
+    },
+    {
+      "id": "minecraft:default",
+      "type": "reference"
+    }
+  ]
+}

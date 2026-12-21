@@ -1,0 +1,4 @@
+# Asset files must keep LF line endings
+* text=auto eol=lf
+*.bat text eol=crlf
+*.bin binary

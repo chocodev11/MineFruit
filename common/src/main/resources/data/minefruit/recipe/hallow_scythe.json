@@ -1,0 +1,27 @@
+{
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:netherite_hoe"
+    },
+    "C": {
+      "item": "minecraft:echo_shard"
+    },
+    "E": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "F": {
+      "item": "minefruit:fragment"
+    }
+  },
+  "pattern": [
+    " FE",
+    "FCF",
+    "BF "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minefruit:hallow_scythe"
+  },
+  "type": "minecraft:crafting_shaped"
+}
