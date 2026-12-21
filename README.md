@@ -1,6 +1,6 @@
 # MineFruit
 
-![MineFruit logo: a bitten purple fruit with glowing eyes next to the name of the mod](docs/banner.png)
+![MineFruit logo: a bitten purple fruit with glowing eyes next to the name of the mod](https://github.com/chocodev11/MineFruit/raw/main/docs/banner.png)
 
 ![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-3C8527)
 ![Fabric](https://img.shields.io/badge/loader-Fabric-DBB69B)
@@ -16,8 +16,8 @@ Hold a fruit and you have its five skills. Everything is found, fought for, trad
 
 | | |
 |---|---|
-| ![Ice Fruit skills with the skill list on screen](docs/ice_hud.jpg) | ![Gravity Fruit pulling a meteor from the sky](docs/gravity.jpg) |
-| ![The Cinder Admiral erupting in a Nether Fortress](docs/cinder_admiral.jpg) | ![Flying over the sea with the wings of the Flame Fruit](docs/flame_flight.jpg) |
+| ![Ice Fruit skills with the skill list on screen](https://github.com/chocodev11/MineFruit/raw/main/docs/ice_hud.jpg) | ![Gravity Fruit pulling a meteor from the sky](https://github.com/chocodev11/MineFruit/raw/main/docs/gravity.jpg) |
+| ![The Cinder Admiral erupting in a Nether Fortress](https://github.com/chocodev11/MineFruit/raw/main/docs/cinder_admiral.jpg) | ![Flying over the sea with the wings of the Flame Fruit](https://github.com/chocodev11/MineFruit/raw/main/docs/flame_flight.jpg) |
 
 *Recorded in game with the Complementary Reimagined shader pack, which is not part of the mod.*
 
