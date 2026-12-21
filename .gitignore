@@ -18,3 +18,12 @@ bin/
 .claude/
 .mcp.json
 /previews/
+*.log
+
+# Local notes and scripts
+/dev-tools.zip
+/tools/
+/PLAN.md
+/TRAILER_PLAN.md
+/docs/PUBLISH.md
+/docs/description.vi.md

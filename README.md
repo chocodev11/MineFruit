@@ -12,6 +12,8 @@ A mod with 41 fruit powers, beast forms, fighting styles, swords and bosses in v
 
 Hold a fruit and you have its five skills. Everything is found, fought for, traded or crafted in a normal survival world, and your level grows with the vanilla experience you already collect. It works in singleplayer and multiplayer.
 
+[![Watch the MineFruit trailer on YouTube](https://img.youtube.com/vi/YxT84ySJCJ0/maxresdefault.jpg)](https://youtu.be/YxT84ySJCJ0)
+
 | | |
 |---|---|
 | ![Ice Fruit skills with the skill list on screen](docs/ice_hud.jpg) | ![Gravity Fruit pulling a meteor from the sky](docs/gravity.jpg) |
