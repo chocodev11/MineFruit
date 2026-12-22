@@ -1,7 +1,7 @@
 package com.minefruit.neoforge;
 
 import com.minefruit.MineFruit;
-import com.minefruit.neoforge.client.MineFruitNeoForgeClient;
+import com.minefruit.client.MineFruitClient;
 import dev.architectury.utils.Env;
 import dev.architectury.utils.EnvExecutor;
 import net.neoforged.fml.common.Mod;
@@ -10,6 +10,6 @@ import net.neoforged.fml.common.Mod;
 public final class MineFruitNeoForge {
     public MineFruitNeoForge() {
         MineFruit.init();
-        EnvExecutor.runInEnv(Env.CLIENT, () -> MineFruitNeoForgeClient::init);
+        EnvExecutor.runInEnv(Env.CLIENT, () -> MineFruitClient::init);
     }
 }

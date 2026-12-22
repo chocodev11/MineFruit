@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Runs the mesh effects. Each loader calls render() from its own world render event. */
+/** Runs the mesh effects. They are drawn after the rest of the world. */
 public final class FxRenderer {
     private static final int MAX_ACTIVE = 400;
     private static final List<Fx> ACTIVE = new ArrayList<>();

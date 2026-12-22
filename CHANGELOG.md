@@ -21,6 +21,7 @@
 - The knock-ups of one skill no longer add up on players, who were thrown 25 blocks up and lost most of their health in the fall
 - Projectiles aimed at the head of a player no longer fly through
 - The Farsight Aura only dodges attacks, gives one more dodge with each tier, and also avoids the knockback
+- Skill effects are no longer hidden behind the ground with Fabulous graphics on NeoForge
 - The HUD takes far fewer draw calls, which cost more time than everything else in the mod
 - Effects no longer draw the parts that nobody can see, and their textures are coloured before the first cast
 - The Particles setting of the game now also thins out the skill effects; Minimal drops their glow as well
