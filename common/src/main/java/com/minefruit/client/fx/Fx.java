@@ -162,9 +162,14 @@ final class Fx {
         Vec3 at = e == null ? pos : e.position().add(fwd.x * step.num(SIDE, 0), step.num(Y, e.getBbHeight() * 0.5f), fwd.z * step.num(SIDE, 0));
         bits.tick(at);
         int since = age - delay - 1;
-        float rate = step.num(RATE, 0);
+        float share = switch (Minecraft.getInstance().options.particles().get()) {
+            case ALL -> 1.0f;
+            case DECREASED -> 0.5f;
+            case MINIMAL -> 0.25f;
+        };
+        float rate = step.num(RATE, 0) * share;
         if (since == 0) {
-            bits.emit(level.random, at, fwd, (int) step.num(N, 0));
+            bits.emit(level.random, at, fwd, Mth.ceil((int) step.num(N, 0) * share));
         }
         if (rate > 0 && since >= 0 && since < life) {
             bits.emit(level.random, at, fwd, (int) (rate * (since + 1)) - (int) (rate * since));
@@ -250,7 +255,7 @@ final class Fx {
                 return;
             }
             BufferBuilder out = layer(cv, step.tex(), step.glow() ? Pass.GLOW : Pass.BLEND);
-            bits.render(cv, out, FxTextures.frames(step.tex()), cam, pt);
+            bits.render(cv, out, FxTextures.sheet(step.tex()), cam, pt);
             return;
         }
         float time = age - delay + pt;
@@ -317,12 +322,16 @@ final class Fx {
         if (tail > 0) {
             FxCanvas.revolve(body, shaft(o, -1), new float[]{r * 0.96f, r * 0.8f, r * 0.5f, r * 0.12f}, new float[]{0, tail * 0.25f, tail * 0.6f, tail},
                     new float[]{0.95f, 0.8f, 0.45f, 0}, 10, 2, spin, tail * 0.5f, time * 0.22f, 0.04f);
-            FxCanvas.revolve(haze, shaft(o, -1), new float[]{r * 1.25f, r, r * 0.2f}, new float[]{0, tail * 0.4f, tail * 1.15f},
-                    new float[]{0.28f, 0.2f, 0}, 10, 2, -spin, tail * 0.5f, time * 0.3f, 0);
+            if (cv.halo) {
+                FxCanvas.revolve(haze, shaft(o, -1), new float[]{r * 1.25f, r, r * 0.2f}, new float[]{0, tail * 0.4f, tail * 1.15f},
+                        new float[]{0.28f, 0.2f, 0}, 10, 2, -spin, tail * 0.5f, time * 0.3f, 0);
+            }
         }
         FxCanvas.sphere(body, m, r, spin, spin, 1);
-        FxCanvas.sphere(haze, m, r * 1.28f, -spin * 2, spin, 0.28f);
-        cv.billboard(layer(cv, "glow", Pass.GLOW), o.x, o.y, o.z, r * 2.8f, 0, 0, 1, 0.32f);
+        if (cv.halo) {
+            FxCanvas.sphere(haze, m, r * 1.28f, -spin * 2, spin, 0.28f);
+            glow(cv, o, r * 2.8f, 0.32f);
+        }
     }
 
     private void prop(FxCanvas cv, Vector3f o, float time, float t) {
@@ -337,8 +346,8 @@ final class Fx {
                 .rotateZ((step.num(TILT, 0) + step.num(SPIN, 0) * time) * Mth.DEG_TO_RAD)
                 .scale(s);
         FxModels.emit(cv, step.tex(), m, time, t * 1.6f, step.c1(), step.c2(), step.glow() ? 0.02f + s * 0.012f : 0);
-        if (step.glow()) {
-            cv.billboard(layer(cv, "glow", Pass.GLOW), at.x, at.y, at.z, s * 1.1f, 0, 0, 1, 0.2f);
+        if (step.glow() && cv.halo) {
+            glow(cv, at, s * 1.1f, 0.2f);
         }
     }
 
@@ -350,8 +359,10 @@ final class Fx {
         float flow = time * 0.35f;
         FxCanvas.revolve(layer(cv, step.tex(), Pass.BLEND), m, new float[]{w * 0.35f, w, w, w, w * 0.5f}, ys,
                 new float[]{0.9f, 0.95f, 0.95f, 0.95f, 0.8f}, 12, 2, time * 0.05f, reach * 0.4f, flow, 0.05f);
-        FxCanvas.revolve(layer(cv, step.tex(), Pass.GLOW), m, new float[]{w * 0.5f, w * 1.45f, w * 1.35f, w * 1.45f, w * 0.6f}, ys,
-                new float[]{0.15f, 0.28f, 0.28f, 0.28f, 0}, 12, 2, -time * 0.08f, reach * 0.25f, flow * 1.6f, -0.08f);
+        if (cv.halo) {
+            FxCanvas.revolve(layer(cv, step.tex(), Pass.GLOW), m, new float[]{w * 0.5f, w * 1.45f, w * 1.35f, w * 1.45f, w * 0.6f}, ys,
+                    new float[]{0.15f, 0.28f, 0.28f, 0.28f, 0}, 12, 2, -time * 0.08f, reach * 0.25f, flow * 1.6f, -0.08f);
+        }
         FxCanvas.revolve(layer(cv, "glow_core", Pass.BLEND), m, new float[]{w * 0.2f, w * 0.55f, w * 0.55f, w * 0.55f, 0}, ys,
                 new float[]{1, 1, 1, 1, 1}, 10, 1, 0, 1, 0, 0);
         int rings = (int) step.num(N, 0);
@@ -363,9 +374,15 @@ final class Fx {
                 FxCanvas.revolve(rb, m, new float[]{r * 0.75f, r * 1.25f}, new float[]{y, y + 0.1f}, new float[]{0.9f, 0.9f}, 16, 3, time * 0.1f, 1, 0, 0);
             }
         }
-        BufferBuilder glow = layer(cv, "glow", Pass.GLOW);
-        cv.billboard(glow, o.x, o.y, o.z, w * 2.6f, 0, 0, 1, 0.7f);
-        cv.billboard(glow, o.x + fwd.x * reach, o.y + fwd.y * reach, o.z + fwd.z * reach, w * 3.4f, 0, 0, 1, 0.8f);
+        if (cv.halo) {
+            glow(cv, o, w * 2.6f, 0.7f);
+            glow(cv, new Vector3f(fwd).mul(reach).add(o), w * 3.4f, 0.8f);
+        }
+    }
+
+    /** Soft round light around a point. */
+    private void glow(FxCanvas cv, Vector3f at, float half, float alpha) {
+        cv.billboard(layer(cv, "glow", Pass.GLOW), at.x, at.y, at.z, half, 0, FxTextures.sheet("glow"), 0, alpha);
     }
 
     private void ring(FxCanvas cv, Vector3f o, float time, float t) {
@@ -393,7 +410,9 @@ final class Fx {
         Matrix4f m = new Matrix4f().translation(o).rotateY(step.num(SPIN, 3) * time * Mth.DEG_TO_RAD);
         float flow = time * 0.03f;
         FxCanvas.sphere(layer(cv, step.tex(), step.glow() ? Pass.GLOW : Pass.BLEND), m, r, flow, flow, a);
-        FxCanvas.sphere(layer(cv, step.tex(), Pass.GLOW), m.rotateY(1.3f), r * 1.04f, -flow, flow * 2, a * 0.4f);
+        if (cv.halo) {
+            FxCanvas.sphere(layer(cv, step.tex(), Pass.GLOW), m.rotateY(1.3f), r * 1.04f, -flow, flow * 2, a * 0.4f);
+        }
     }
 
     private void slash(FxCanvas cv, Vector3f o, float t) {
@@ -429,7 +448,9 @@ final class Fx {
         }
         crescent(dark, m, r * 0.965f, arc, width * 1.25f, sign, tail, head, a * 0.55f);
         crescent(layer(cv, "slash", Pass.BLEND), m, r, arc, width, sign, tail, head, a);
-        crescent(layer(cv, "slash", Pass.GLOW), m, r * 1.03f, arc, width * 0.8f, sign, tail, head, a * 0.35f);
+        if (cv.halo) {
+            crescent(layer(cv, "slash", Pass.GLOW), m, r * 1.03f, arc, width * 0.8f, sign, tail, head, a * 0.35f);
+        }
     }
 
     /** Crescent in the local xz plane whose width swells in the middle of the visible part. */
@@ -504,7 +525,7 @@ final class Fx {
             boolean black = rnd(i * 5 + 4) < ink;
             FxCanvas.ribbon(black ? dark : body, a, mid, 0, w, 0, 0.3f, 1, 1);
             FxCanvas.ribbon(black ? dark : body, mid, b, w, 0, 0.3f, 1, 1, 1);
-            if (!black) {
+            if (!black && cv.halo) {
                 FxCanvas.ribbon(glow, a, b, w * 1.6f, 0, 0, 1, 0.35f, 0.1f);
             }
         }
@@ -515,16 +536,16 @@ final class Fx {
         float s = step.num(SIZE, 2) * easeBack(time / 5.0f) * Mth.lerp(t, 1, step.num(GROW, 1));
         float a = fadeEdges(t);
         float roll = step.num(SPIN, 0) * time * Mth.DEG_TO_RAD + (step.num(FLOW, 0) > 0 ? 0 : rnd(1) * Mth.TWO_PI);
-        int frames = FxTextures.frames(step.tex());
-        int frame = (int) (time * 0.5f) % frames;
+        FxTextures.Sheet sheet = FxTextures.sheet(step.tex());
+        int frame = (int) (time * 0.5f) % sheet.frames();
         BufferBuilder out = layer(cv, step.tex(), step.glow() ? Pass.GLOW : Pass.BLEND);
         if (step.num(FLOW, 0) > 0) {
-            cv.billboard(out, o.x, o.y, o.z, s, roll, frame, frames, a);
+            cv.billboard(out, o.x, o.y, o.z, s, roll, sheet, frame, a);
             return;
         }
         Matrix4f m = new Matrix4f().translation(o).rotateY(entityId >= 0 ? -yaw * Mth.DEG_TO_RAD : (float) Mth.atan2(fwd.x, fwd.z))
                 .rotateX(step.num(PITCH, 0) * Mth.DEG_TO_RAD).rotateZ(step.num(TILT, 0) * Mth.DEG_TO_RAD).rotateY(roll);
-        flat(out, m, s, frame, frames, a);
+        flat(out, m, s, sheet, frame, a);
     }
 
     private void pillar(FxCanvas cv, Vector3f o, float time, float t) {
@@ -552,8 +573,10 @@ final class Fx {
         Matrix4f m = new Matrix4f().translation(o).rotateY(step.num(SPIN, 10) * time * Mth.DEG_TO_RAD);
         float flow = time * 0.16f;
         FxCanvas.revolve(layer(cv, step.tex(), Pass.BLEND), m, rad, ys, solid, 18, 4, 0, h * 0.30f, flow, 0.035f);
-        FxCanvas.revolve(layer(cv, step.tex(), Pass.GLOW), m, wide, ys, soft, 18, 3, 0.4f, h * 0.22f, flow * 1.4f, 0.06f);
-        FxCanvas.revolve(layer(cv, "glow_core", Pass.GLOW), m, thin, ys, soft, 12, 1, 0, 1, 0, 0);
+        if (cv.halo) {
+            FxCanvas.revolve(layer(cv, step.tex(), Pass.GLOW), m, wide, ys, soft, 18, 3, 0.4f, h * 0.22f, flow * 1.4f, 0.06f);
+            FxCanvas.revolve(layer(cv, "glow_core", Pass.GLOW), m, thin, ys, soft, 12, 1, 0, 1, 0, 0);
+        }
         int bands = (int) step.num(N, 0);
         if (bands > 0) {
             BufferBuilder sb = layer(cv, "slash", Pass.BLEND);
@@ -571,25 +594,37 @@ final class Fx {
         float r = step.num(SIZE, 4) * easeBack(time / 5.0f);
         float a = fadeEdges(t);
         BufferBuilder body = layer(cv, step.tex(), Pass.BLEND);
-        int frames = FxTextures.frames(step.tex());
-        int frame = (int) (time * 0.4f) % frames;
+        FxTextures.Sheet sheet = FxTextures.sheet(step.tex());
+        int frame = (int) (time * 0.4f) % sheet.frames();
         float spin = step.num(SPIN, 0);
         Matrix4f m = new Matrix4f().translation(o.x, o.y + 0.045f + 0.01f * rnd(1), o.z)
                 .rotateY(spin == 0 ? rnd(2) * Mth.TWO_PI : spin * time * Mth.DEG_TO_RAD);
-        flat(body, m, r, frame, frames, a);
-        if (step.glow()) {
-            flat(layer(cv, step.tex(), Pass.GLOW), m.translate(0, 0.012f, 0), r, frame, frames, a * 0.45f);
+        flat(body, m, r, sheet, frame, a);
+        if (step.glow() && cv.halo) {
+            flat(layer(cv, step.tex(), Pass.GLOW), m.translate(0, 0.012f, 0), r, sheet, frame, a * 0.45f);
         }
     }
 
-    private static void flat(BufferBuilder b, Matrix4f m, float r, int frame, int frames, float a) {
-        float v0 = (float) frame / frames;
-        float v1 = (frame + 1.0f) / frames;
+    private static void flat(BufferBuilder b, Matrix4f m, float r, FxTextures.Sheet sheet, int frame, float a) {
+        if (a < FxCanvas.CUT) {
+            return;
+        }
+        int crop = sheet.crop(frame, a);
+        float u0 = sheet.crops()[crop];
+        float v0 = sheet.crops()[crop + 1];
+        float u1 = sheet.crops()[crop + 2];
+        float v1 = sheet.crops()[crop + 3];
+        float left = r * (2 * u0 - 1);
+        float right = r * (2 * u1 - 1);
+        float back = r * (2 * v0 - 1);
+        float front = r * (2 * v1 - 1);
+        v0 = (frame + v0) / sheet.frames();
+        v1 = (frame + v1) / sheet.frames();
         int col = FxCanvas.white(a);
-        b.addVertex(m, -r, 0, -r).setUv(0, v0).setColor(col);
-        b.addVertex(m, -r, 0, r).setUv(0, v1).setColor(col);
-        b.addVertex(m, r, 0, r).setUv(1, v1).setColor(col);
-        b.addVertex(m, r, 0, -r).setUv(1, v0).setColor(col);
+        b.addVertex(m, left, 0, back).setUv(u0, v0).setColor(col);
+        b.addVertex(m, left, 0, front).setUv(u0, v1).setColor(col);
+        b.addVertex(m, right, 0, front).setUv(u1, v1).setColor(col);
+        b.addVertex(m, right, 0, back).setUv(u1, v0).setColor(col);
     }
 
     /** RISE 1 strikes down from the sky, otherwise the arcs run along the cast direction. */
@@ -614,7 +649,9 @@ final class Fx {
                 int s = k * 101 + i * 7 + flick * 1009;
                 Vector3f next = new Vector3f(axis).mul(len * q).add(start).add((rnd(s) - 0.5f) * j, (rnd(s + 1) - 0.5f) * j, (rnd(s + 2) - 0.5f) * j);
                 FxCanvas.ribbon(body, last, next, w, w, q, q + 0.1f, 1, 1);
-                FxCanvas.ribbon(glow, last, next, w * 2.6f, w * 2.6f, q, q + 0.1f, 0.22f, 0.22f);
+                if (cv.halo) {
+                    FxCanvas.ribbon(glow, last, next, w * 2.6f, w * 2.6f, q, q + 0.1f, 0.22f, 0.22f);
+                }
                 if (rnd(s + 3) > 0.72f) {
                     Vector3f twig = new Vector3f(next).add((rnd(s + 4) - 0.5f) * len * 0.3f, (rnd(s + 5) - 0.6f) * len * 0.2f, (rnd(s + 6) - 0.5f) * len * 0.3f);
                     FxCanvas.ribbon(body, next, twig, w * 0.6f, 0.01f, q, q + 0.1f, 1, 0.6f);
@@ -710,12 +747,15 @@ final class Fx {
 
     private void flash(FxCanvas cv, Vector3f o, float t) {
         BufferBuilder body = layer(cv, step.tex(), Pass.BLEND);
-        int frames = FxTextures.frames(step.tex());
+        FxTextures.Sheet sheet = FxTextures.sheet(step.tex());
+        int frames = sheet.frames();
         float s = step.num(SIZE, 2) * (0.7f + 0.5f * easeOut(t * 1.5f));
         float tilt = step.num(TILT, -1);
         float near = FxCanvas.nearFade(o.x, o.y, o.z, s);
-        cv.billboard(body, o.x, o.y, o.z, s, tilt < 0 ? rnd(3) * Mth.TWO_PI : tilt * Mth.DEG_TO_RAD, Math.min(frames - 1, (int) (t * frames)), frames, near * Math.min(1.0f, (1 - t) * 3));
-        cv.billboard(layer(cv, "glow", Pass.GLOW), o.x, o.y, o.z, s * 1.5f, 0, 0, 1, near * 0.4f * (1 - t));
+        cv.billboard(body, o.x, o.y, o.z, s, tilt < 0 ? rnd(3) * Mth.TWO_PI : tilt * Mth.DEG_TO_RAD, sheet, Math.min(frames - 1, (int) (t * frames)), near * Math.min(1.0f, (1 - t) * 3));
+        if (cv.halo) {
+            glow(cv, o, s * 1.5f, near * 0.4f * (1 - t));
+        }
     }
 
     private void trail(FxCanvas cv, Vec3 cam) {
@@ -736,7 +776,9 @@ final class Fx {
                     float a1 = 1 - (float) i / trail.size();
                     float near = FxCanvas.nearFade(q.x, q.y, q.z, 2.5f);
                     FxCanvas.ribbon(body, last, q, w * a0, w * a1, 1 - a0, 1 - a1, a0 * near, a1 * near);
-                    FxCanvas.ribbon(glow, last, q, w * 2 * a0, w * 2 * a1, 1 - a0, 1 - a1, a0 * near * 0.25f, a1 * near * 0.25f);
+                    if (cv.halo) {
+                        FxCanvas.ribbon(glow, last, q, w * 2 * a0, w * 2 * a1, 1 - a0, 1 - a1, a0 * near * 0.25f, a1 * near * 0.25f);
+                    }
                 }
                 last = q;
                 i++;
@@ -758,13 +800,14 @@ final class Fx {
         Matrix4f m = new Matrix4f().translation(o).rotateY(time * 0.06f);
         FxCanvas.revolve(layer(cv, step.tex(), Pass.BLEND), m, new float[]{r, r * 1.15f, r * (0.95f + sway), r * 0.45f}, ys,
                 new float[]{a * 0.85f, a * 0.7f, a * 0.35f, 0}, 14, 4, 0, h * 0.6f, time * 0.12f, 0.02f);
-        FxCanvas.revolve(layer(cv, step.tex(), Pass.GLOW), m, new float[]{r * 1.2f, r * 1.35f, r * 1.1f, r * 0.6f}, ys,
-                new float[]{a * 0.4f, a * 0.35f, a * 0.15f, 0}, 14, 3, 0.3f, h * 0.5f, time * 0.18f, -0.02f);
-        BufferBuilder g = layer(cv, "glow", Pass.GLOW);
+        if (cv.halo) {
+            FxCanvas.revolve(layer(cv, step.tex(), Pass.GLOW), m, new float[]{r * 1.2f, r * 1.35f, r * 1.1f, r * 0.6f}, ys,
+                    new float[]{a * 0.4f, a * 0.35f, a * 0.15f, 0}, 14, 3, 0.3f, h * 0.5f, time * 0.18f, -0.02f);
+        }
         for (int i = 0; i < (int) step.num(N, 6); i++) {
             float q = (time * 0.035f + rnd(i)) % 1.0f;
             float ang = rnd(i * 3) * Mth.TWO_PI + time * 0.05f;
-            cv.billboard(g, o.x + Mth.cos(ang) * r * 1.2f, o.y + q * h * 1.2f, o.z + Mth.sin(ang) * r * 1.2f, 0.16f * (1 - q), 0, 0, 1, a);
+            glow(cv, new Vector3f(o).add(Mth.cos(ang) * r * 1.2f, q * h * 1.2f, Mth.sin(ang) * r * 1.2f), 0.16f * (1 - q), a);
         }
     }
 
@@ -783,7 +826,7 @@ final class Fx {
                 float x0 = -1 + 2.0f * i / cols;
                 float x1 = -1 + 2.0f * (i + 1) / cols;
                 waveQuad(body, m, half, h, x0, x1, j, flow, a, time);
-                if (j >= 2 && j < 5) {
+                if (cv.halo && j >= 2 && j < 5) {
                     waveQuad(glow, m, half, h * 1.04f, x0, x1, j, flow * 1.5f, a * 0.4f, time);
                 }
             }
@@ -811,11 +854,16 @@ final class Fx {
             Matrix4f m = new Matrix4f().translation(o.x, o.y + 1.15f, o.z).rotateY(-yaw * Mth.DEG_TO_RAD)
                     .translate(sign * 0.12f, 0, -0.28f).rotateY(sign * (0.55f + flap * 0.4f)).rotateZ(sign * flap);
             wing(body, m, sign * s, s, a);
-            wing(glow, m, sign * s, s, a * 0.35f);
+            if (cv.halo) {
+                wing(glow, m, sign * s, s, a * 0.35f);
+            }
         }
     }
 
     private static void wing(BufferBuilder b, Matrix4f m, float reach, float s, float a) {
+        if (a < FxCanvas.CUT) {
+            return;
+        }
         int col = FxCanvas.white(a);
         b.addVertex(m, 0, -s * 0.45f, 0).setUv(0, 1).setColor(col);
         b.addVertex(m, reach, -s * 0.45f, 0).setUv(1, 1).setColor(col);

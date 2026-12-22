@@ -22,6 +22,8 @@
 - Projectiles aimed at the head of a player no longer fly through
 - The Farsight Aura only dodges attacks, gives one more dodge with each tier, and also avoids the knockback
 - The HUD takes far fewer draw calls, which cost more time than everything else in the mod
+- Effects no longer draw the parts that nobody can see, and their textures are coloured before the first cast
+- The Particles setting of the game now also thins out the skill effects; Minimal drops their glow as well
 
 ## 0.1.0
 

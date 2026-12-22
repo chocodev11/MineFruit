@@ -8,6 +8,7 @@ import com.minefruit.net.FxStopPayload;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -51,6 +52,7 @@ public final class FxRenderer {
 
     public static void tick(Minecraft mc) {
         enter(mc.level);
+        FxTextures.tick();
         if (!mc.isPaused()) {
             CameraShake.tick();
         }
@@ -74,6 +76,7 @@ public final class FxRenderer {
         Vec3 cam = camera.getPosition();
         CANVAS.camRight.set(camera.getLeftVector()).negate();
         CANVAS.camUp.set(camera.getUpVector());
+        CANVAS.halo = Minecraft.getInstance().options.particles().get() != ParticleStatus.MINIMAL;
         PoseStack pose = new PoseStack();
         MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         for (Fx fx : ACTIVE) {

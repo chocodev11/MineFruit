@@ -20,6 +20,8 @@ import java.util.Map;
 public final class FxModels {
     private static final ResourceLocation BLANK = MineFruit.id("textures/fx/blank.png");
     private static final int LIT = 4;
+    /** Height of a pixel per block of distance on a full HD screen; a thinner rim is not worth its vertices. */
+    private static final float PIXEL = 0.0013f;
     private static Map<String, Model> models = Map.of();
     private static float[] scratch = new float[0];
     private static int[] colors = new int[0];
@@ -97,8 +99,8 @@ public final class FxModels {
             float ny = scratch[p + 4];
             float nz = scratch[p + 5];
             float light = 0.5f + 0.5f * (0.25f * nx + 0.90f * ny - 0.35f * nz);
-            float far = Mth.invSqrt(scratch[p] * scratch[p] + scratch[p + 1] * scratch[p + 1] + scratch[p + 2] * scratch[p + 2] + 1.0e-6f);
-            float facing = Math.abs((nx * scratch[p] + ny * scratch[p + 1] + nz * scratch[p + 2]) * far);
+            float near = Mth.invSqrt(scratch[p] * scratch[p] + scratch[p + 1] * scratch[p + 1] + scratch[p + 2] * scratch[p + 2] + 1.0e-6f);
+            float facing = Math.abs((nx * scratch[p] + ny * scratch[p + 1] + nz * scratch[p + 2]) * near);
             float rim = Math.max(0.0f, 0.55f - facing);
             int mat = m.mat[i];
             int shade = (mat & LIT) != 0 ? 172 : Mth.clamp((int) (72 + 118 * light + 130 * rim) + m.tone[i], 0, 255);
@@ -119,7 +121,8 @@ public final class FxModels {
                         .setUv(m.uv[i * 2], m.uv[i * 2 + 1] + flow).setColor(wrapped ? lights[i] : colors[i]);
             }
         }
-        if (outline > 0) {
+        float far = Mth.sqrt(pose.m30() * pose.m30() + pose.m31() * pose.m31() + pose.m32() * pose.m32());
+        if (cv.halo && outline > far * PIXEL) {
             rim(m, plain, outline, 0xFF000000 | second[170]);
         }
     }

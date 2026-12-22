@@ -1,6 +1,7 @@
 package com.minefruit.client;
 
 import com.minefruit.client.Ui.Size;
+import com.minefruit.client.fx.FxTextures;
 import com.minefruit.client.render.ClientFormCache;
 import com.minefruit.data.MineFruitConfig;
 import com.minefruit.data.ModComponents;
@@ -168,6 +169,7 @@ public final class MineFruitHud {
             Arrays.fill(COOLING, false);
             Arrays.fill(READY_SINCE, 0);
         }
+        FxTextures.prepare(source.id);
         int[] needs = SkillUi.masteryReqs(source.id);
         int height = HEAD + needs.length * (ROW_H + GAP);
         int x = g.guiWidth() - PANEL;

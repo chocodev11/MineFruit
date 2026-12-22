@@ -131,7 +131,8 @@ final class FxEmitter {
         return view.isVisible(new AABB(x0, y0, z0, x1, y1, z1).inflate(step.num(WIDTH, 0.5f) * 2 * Math.max(1, step.num(GROW, 1))));
     }
 
-    void render(FxCanvas cv, BufferBuilder out, int frames, Vec3 cam, float pt) {
+    void render(FxCanvas cv, BufferBuilder out, FxTextures.Sheet sheet, Vec3 cam, float pt) {
+        int frames = sheet.frames();
         float grow = step.num(GROW, 1);
         float stretch = step.num(STRETCH, 0);
         float alpha = step.num(ALPHA, 1);
@@ -151,7 +152,7 @@ final class FxEmitter {
             }
             int frame = Math.min(frames - 1, (int) (t * frames));
             float a = near * alpha * (frames > 1 ? Math.min(1, (1 - t) * 6) : Math.min(1, Math.min(t * 8, (1 - t) * 3)));
-            cv.billboard(out, x, y, z, s, b.roll + b.turn * pt, frame, frames, a);
+            cv.billboard(out, x, y, z, s, b.roll + b.turn * pt, sheet, frame, a);
         }
     }
 }
