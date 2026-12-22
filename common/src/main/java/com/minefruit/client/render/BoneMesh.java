@@ -105,6 +105,24 @@ final class BoneMesh {
         }
     }
 
+    /** Position in pixels and uv for each corner of the base faces. */
+    float[] corners() {
+        float[] out = new float[base.length / FACE * 20];
+        for (int i = 0; i < out.length; i++) {
+            out[i] = base[i / 20 * FACE + 3 + i % 20] * (i % 5 < 3 ? 16 : 1);
+        }
+        return out;
+    }
+
+    /** Three numbers for each base face. */
+    float[] normals() {
+        float[] out = new float[base.length / FACE * 3];
+        for (int i = 0; i < out.length; i++) {
+            out[i] = base[i / 3 * FACE + i % 3];
+        }
+        return out;
+    }
+
     void draw(PoseStack.Pose pose, VertexConsumer out, boolean glowing, int light, int overlay, int colour) {
         float[] f = glowing ? glow : base;
         Matrix4f m = pose.pose();
