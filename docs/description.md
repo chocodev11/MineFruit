@@ -23,6 +23,7 @@ You do not need a new dimension, a shop or a quest line. A glowing fruit may dro
 
 - Requires **Architectury API** and **GeckoLib**. The Fabric version also needs **Fabric API**.
 - Install it on the client **and** on the server. Fabric and NeoForge players cannot join each other.
+- Works well with [Small Ships](https://modrinth.com/mod/small-ships): fruit users cannot swim, but they are safe on board.
 - This is an early version. Back up your world, and expect balance changes.
 - **Photosensitivity warning:** many skills use bright flashes and fast moving light.
 

@@ -64,6 +64,9 @@ Hold a fruit and you have its five skills. Everything is found, fought for, trad
 | [Architectury API](https://modrinth.com/mod/architectury-api) | 13.0.12 or newer | 13.0.12 or newer |
 | [GeckoLib](https://modrinth.com/mod/geckolib) | 4.8 or newer | 4.8 or newer |
 | [Better Combat](https://modrinth.com/mod/better-combat) | optional | optional |
+| [Small Ships](https://modrinth.com/mod/small-ships) | optional | optional |
+
+Small Ships adds sailing ships with cannons. It fits well because fruit users cannot swim, and nobody on board is touched by the curse of the sea.
 
 Fabric clients can only join Fabric servers, and NeoForge clients only NeoForge servers.
 
