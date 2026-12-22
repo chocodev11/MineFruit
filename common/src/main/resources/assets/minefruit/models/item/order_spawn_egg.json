@@ -1,3 +1,14 @@
 {
-  "parent": "minecraft:item/template_spawn_egg"
+  "overrides": [
+    {
+      "model": "minefruit:item/order_spawn_egg_held",
+      "predicate": {
+        "custom_model_data": 1
+      }
+    }
+  ],
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefruit:item/order_spawn_egg"
+  }
 }

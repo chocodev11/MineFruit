@@ -9,7 +9,6 @@ import com.minefruit.client.render.BloxBossRenderer;
 import com.minefruit.client.render.CastPose;
 import com.minefruit.client.render.ClientFormCache;
 import com.minefruit.client.render.SwingPose;
-import com.minefruit.fruit.ModItems;
 import com.minefruit.net.BountyTopPayload;
 import com.minefruit.net.FormPayload;
 import com.minefruit.net.FxPayload;
@@ -24,7 +23,6 @@ import dev.architectury.event.events.client.ClientTooltipEvent;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.registry.ReloadListenerRegistry;
 import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
-import dev.architectury.registry.client.rendering.ColorHandlerRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -40,8 +38,6 @@ public final class MineFruitClient {
 
     public static void init() {
         EntityRendererRegistry.register(ModEntities.BLOX_BOSS, BloxBossRenderer::new);
-        ModItems.BOSS_EGGS.forEach((boss, egg) -> ColorHandlerRegistry.registerItemColors(
-                (stack, layer) -> 0xFF000000 | (layer == 0 ? boss.eggColor : boss.spotColor), egg));
         ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, new FxAssets(), MineFruit.id("fx"));
         FxParticle.init();
         ModKeybinds.init();

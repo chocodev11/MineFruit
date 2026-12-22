@@ -28,20 +28,21 @@ public final class StyleManager {
         if (def == null) {
             return false;
         }
+        Component name = Component.translatable("style.minefruit." + styleId);
         if (data.hasStyle(styleId)) {
-            player.sendSystemMessage(Component.translatable("message.minefruit.style_owned", styleId)
+            player.sendSystemMessage(Component.translatable("message.minefruit.style_owned", name)
                     .withStyle(ChatFormatting.YELLOW));
             return false;
         }
         if (!meetsPrereqs(data, def)) {
-            player.sendSystemMessage(Component.translatable("message.minefruit.style_prereq_fail", styleId)
+            player.sendSystemMessage(Component.translatable("message.minefruit.style_prereq_fail", name)
                     .withStyle(ChatFormatting.RED));
             return false;
         }
         data.styles.put(styleId, 0);
         data.activeStyle = styleId;
         data.markDirty();
-        player.sendSystemMessage(Component.translatable("message.minefruit.style_unlocked", styleId)
+        player.sendSystemMessage(Component.translatable("message.minefruit.style_unlocked", name)
                 .withStyle(ChatFormatting.GOLD));
         return true;
     }

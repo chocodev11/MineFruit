@@ -39,7 +39,7 @@ public class StyleScrollItem extends Item {
         StyleDef def = DefinitionRegistry.getStyle(styleId);
         if (def != null && !def.prereqs().isEmpty()) {
             for (StyleDef.Prereq pre : def.prereqs()) {
-                tooltip.add(Component.translatable("tooltip.minefruit.prereq", pre.style(), pre.mastery())
+                tooltip.add(Component.translatable("tooltip.minefruit.prereq", Component.translatable("style.minefruit." + pre.style()), pre.mastery())
                         .withStyle(ChatFormatting.GRAY));
             }
         }

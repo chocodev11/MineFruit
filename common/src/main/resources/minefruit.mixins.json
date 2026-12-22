@@ -10,6 +10,7 @@
     "GameRendererMixin",
     "ItemInHandLayerMixin",
     "ItemInHandRendererMixin",
+    "ItemRendererMixin",
     "KeyboardHandlerMixin",
     "KeyboardInputMixin",
     "LocalPlayerMixin",
