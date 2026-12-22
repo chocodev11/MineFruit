@@ -40,6 +40,7 @@ Hold a fruit and you have its five skills. Everything is found, fought for, trad
 
 - **41 fruits in five rarities.** Each has five skills and its own left click combo. Some also give a passive trait, such as walking on water, climbing walls or taking no fall damage.
 - **10 beast forms.** Dragon, Kitsune, Venom, Phoenix, T-Rex, Tiger, Yeti, Mammoth, Eagle and Buddha replace your body and your attacks. The dragon has a western and an eastern shape.
+- **The curse of the sea.** With a fruit in your hand or in beast form you sink and drown in deep water at once. Put the fruit away before you go in, or take a boat.
 - **12 fighting styles.** Fight with an empty hand and unlock stronger styles by training the ones before them.
 - **12 swords.** Each has two or three skills. They work with vanilla combat and support Better Combat.
 - **11 bosses.** Each guards one kind of vanilla structure and an arena of its own, and gains health for every extra player nearby. Everybody who deals at least 10% of the damage gets loot.
@@ -130,6 +131,7 @@ The file `config/minefruit.json` is created on first start.
 | `announceNaturalSpawnCoords` | false | Show the coordinates of a wild fruit in chat |
 | `bossRespawnTicks` | 72000 | Time until a boss returns, only for bosses without their own `respawnTicks`. The 11 built-in bosses all set it in their files |
 | `bossBreaksArena` | true | The strongest bosses break the blocks of their hall. With false, or with the game rule `mobGriefing` off, only the effects and the damage remain |
+| `fruitsDrown` | true | Players with a fruit in their hand or in beast form sink and drown in deep water |
 | `disableBetterCombatInForm` | true | No sword skills while in beast form |
 | `bountyRanks` | 6 ranks | Names of the ranks and the bounty they need |
 | `pvpSkillDamage` | 0.35 | Share of its damage a skill does to other players |

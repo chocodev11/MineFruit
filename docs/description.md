@@ -13,6 +13,7 @@ MineFruit adds 41 fruits that each carry five active skills, along with fighting
 - **Auras, dash and sky jump** for dodging, harder hits and movement
 - **Levels and stats** that grow with vanilla experience without spending it
 - **A bounty system** with ranks and a leaderboard for multiplayer
+- **The curse of the sea**: with a fruit in your hand you sink and drown in deep water, so take a boat
 
 ## Why play it
 

@@ -28,6 +28,8 @@ public final class MineFruitConfig {
     public int bossRespawnTicks = 72000;
     /** The halls of the strongest bosses break during the fight and are repaired after it; without this, or with mobGriefing off, only the effects show. */
     public boolean bossBreaksArena = true;
+    /** Whoever holds a fruit or wears its form sinks and drowns in deep water. */
+    public boolean fruitsDrown = true;
     /** Share of its damage a skill does to players, who have 20 health and not the hundreds of a boss. */
     public double pvpSkillDamage = 0.35;
     /** Share of a skill hit on a player that armor and Protection do not reduce. */

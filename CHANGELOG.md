@@ -9,6 +9,7 @@
 - The eastern dragon is a new model: a long serpent with a mane of fire and a pearl in its claw, with moves of its own
 - The western dragon is a new model too: a heavy green beast with golden plates, a crown of horns and wings of ember that it folds on the ground and beats in the air, with moves of its own
 - Fire and eyes of both dragons and the slime of Venom shine in the dark
+- With a fruit in your hand or in beast form you sink and drown in deep water at once. `fruitsDrown` in the config turns it off
 - Every beast form now moves for all five of its skills instead of two
 - PvP balance: skills do 35% and swords of the mod 75% of their damage to players, stats and auras count for less against them, and armor protects from 70% of a skill hit. All of it can be changed in the config
 - Skills stun players for half a second, freezing skills for a second, and nobody is stunned twice in a row

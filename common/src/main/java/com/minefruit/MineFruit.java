@@ -13,6 +13,7 @@ import com.minefruit.data.ModComponents;
 import com.minefruit.form.FormManager;
 import com.minefruit.fruit.FruitTrait;
 import com.minefruit.fruit.ModItems;
+import com.minefruit.fruit.SeaCurse;
 import com.minefruit.fx.FxParticles;
 import com.minefruit.haki.HakiManager;
 import com.minefruit.net.ModNetworking;
@@ -145,6 +146,7 @@ public final class MineFruit {
             FormManager.tickServer(server);
             PvpManager.tickServer(server);
             FruitTrait.tickServer(server);
+            SeaCurse.tickServer(server);
             NaturalFruitSpawner.tickServer(server);
             StructureBossSpawner.tickServer(server);
             CreativeProgress.tickServer(server);

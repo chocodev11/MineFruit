@@ -20,6 +20,13 @@ public final class ModEffects {
             }
     );
 
+    /** Sinks in water and cannot swim, see SeaCurse. */
+    private static final RegistrySupplier<MobEffect> SEA_CURSE = EFFECTS.register(
+            "sea_curse",
+            () -> new MobEffect(MobEffectCategory.HARMFUL, 0x226CBE) {
+            }
+    );
+
     private ModEffects() {
     }
 
@@ -30,5 +37,9 @@ public final class ModEffects {
     /** Entities keep their effects under the holder of the registry, which is not the supplier. */
     public static Holder<MobEffect> stun() {
         return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(STUN.get());
+    }
+
+    public static Holder<MobEffect> seaCurse() {
+        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(SEA_CURSE.get());
     }
 }

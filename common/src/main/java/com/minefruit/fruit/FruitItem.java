@@ -61,6 +61,7 @@ public class FruitItem extends Item {
         if (trait != null) {
             tooltip.add(trait.copy().withStyle(ChatFormatting.GREEN));
         }
+        tooltip.add(Component.translatable("tooltip.minefruit.sea_curse").withStyle(ChatFormatting.BLUE));
         tooltip.add(Component.translatable("tooltip.minefruit.mastery", getMastery(stack))
                 .withStyle(ChatFormatting.YELLOW));
         if (isAwakened(stack)) {
