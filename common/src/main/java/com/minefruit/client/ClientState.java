@@ -38,6 +38,7 @@ public final class ClientState {
     public static boolean obsActive = false;
     public static boolean armActive = false;
 
+    public static boolean pvp = true;
     public static long bounty = 0L;
     public static String rank = "Rookie";
     public static List<BountyTopPayload.Entry> bountyTop = List.of();
@@ -66,6 +67,7 @@ public final class ClientState {
         skyTier = p.skyTier();
         obsActive = p.obsActive();
         armActive = p.armActive();
+        pvp = p.pvp();
         bounty = p.bounty();
         rank = p.rank();
     }
@@ -118,6 +120,7 @@ public final class ClientState {
         skyTier = 0;
         obsActive = false;
         armActive = false;
+        pvp = true;
         bounty = 0L;
         rank = "Rookie";
         bountyTop = List.of();

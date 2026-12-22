@@ -48,7 +48,19 @@ public final class CooldownTracker {
                 .put(key(sourceId, slot), new Entry(nowTick + durationTicks, durationTicks));
     }
 
-    public void clearPlayer(UUID playerId) {
-        cooldowns.remove(playerId);
+    public Map<String, Entry> of(UUID playerId) {
+        return cooldowns.getOrDefault(playerId, Map.of());
+    }
+
+    /** Players keep their cooldowns when they leave, or coming back would reset them. */
+    public void dropFinished(long nowTick) {
+        cooldowns.values().removeIf(map -> {
+            map.values().removeIf(entry -> entry.readyTick() <= nowTick);
+            return map.isEmpty();
+        });
+    }
+
+    public void clear() {
+        cooldowns.clear();
     }
 }

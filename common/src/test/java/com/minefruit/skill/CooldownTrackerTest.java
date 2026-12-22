@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CooldownTrackerTest {
     @Test
-    void tracksPerSourceAndSlotAndClearsOnLogout() {
+    void tracksPerSourceAndSlotAndSurvivesLogout() {
         CooldownTracker tracker = new CooldownTracker();
         UUID player = UUID.randomUUID();
         UUID other = UUID.randomUUID();
@@ -27,8 +27,9 @@ class CooldownTrackerTest {
         assertTrue(tracker.isReady(other, "flame", 0, 120));
         assertTrue(tracker.isReady(player, "flame", 0, 145));
 
-        tracker.clearPlayer(player);
-        assertTrue(tracker.isReady(player, "flame", 0, 120));
-        assertEquals(0, tracker.remaining(player, "flame", 0, 120));
+        tracker.dropFinished(120);
+        assertEquals(25, tracker.remaining(player, "flame", 0, 120));
+        tracker.dropFinished(145);
+        assertTrue(tracker.of(player).isEmpty());
     }
 }

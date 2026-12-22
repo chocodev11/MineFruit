@@ -29,6 +29,7 @@ public record SyncPlayerDataPayload(
         int skyTier,
         boolean obsActive,
         boolean armActive,
+        boolean pvp,
         long bounty,
         String rank
 ) implements CustomPacketPayload {
@@ -56,6 +57,7 @@ public record SyncPlayerDataPayload(
                 data.skyTier,
                 data.obsActive,
                 data.armActive,
+                data.pvp,
                 data.bounty,
                 data.rank
         );
@@ -84,6 +86,7 @@ public record SyncPlayerDataPayload(
         buf.writeVarInt(p.skyTier);
         buf.writeBoolean(p.obsActive);
         buf.writeBoolean(p.armActive);
+        buf.writeBoolean(p.pvp);
         buf.writeVarLong(p.bounty);
         buf.writeUtf(p.rank, 64);
     }
@@ -111,13 +114,14 @@ public record SyncPlayerDataPayload(
         int skyTier = buf.readVarInt();
         boolean obsActive = buf.readBoolean();
         boolean armActive = buf.readBoolean();
+        boolean pvp = buf.readBoolean();
         long bounty = buf.readVarLong();
         String rank = buf.readUtf(64);
         return new SyncPlayerDataPayload(
                 level, xp, xpNeeded, unspent, melee, defense, sword, ranged, fruit,
                 activeStyle, activeStyleMastery, unlocked,
                 obsTier, armTier, conTier, skyTier, obsActive, armActive,
-                bounty, rank
+                pvp, bounty, rank
         );
     }
 

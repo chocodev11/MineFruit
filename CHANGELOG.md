@@ -9,6 +9,16 @@
 - The western dragon is a new model too: a heavy green beast with golden plates, a crown of horns and wings of ember that it folds on the ground and beats in the air, with moves of its own
 - Fire and eyes of both dragons and the slime of Venom shine in the dark
 - Every beast form now moves for all five of its skills instead of two
+- PvP balance: skills do 35% and swords of the mod 75% of their damage to players, stats and auras count for less against them, and armor protects from 70% of a skill hit. All of it can be changed in the config
+- Skills stun players for half a second, freezing skills for a second, and nobody is stunned twice in a row
+- Every hit of a volley counts against players instead of being lost to the half second of safety after a hit
+- Leaving during a fight counts as a defeat, and cooldowns no longer reset when you come back
+- The last attacker gets the bounty when a player falls, burns or is poisoned to death
+- PvP switch in the bounty tab of the menu, and safe zones with `/safezone`
+- Knockback and the Sovereign Aura no longer affect teammates or players with PvP off
+- The knock-ups of one skill no longer add up on players, who were thrown 25 blocks up and lost most of their health in the fall
+- Projectiles aimed at the head of a player no longer fly through
+- The Farsight Aura only dodges attacks, gives one more dodge with each tier, and also avoids the knockback
 
 ## 0.1.0
 

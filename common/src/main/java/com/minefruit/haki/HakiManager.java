@@ -3,6 +3,7 @@ package com.minefruit.haki;
 import com.minefruit.data.BloxSavedData;
 import com.minefruit.data.PlayerData;
 import com.minefruit.net.ModNetworking;
+import com.minefruit.pvp.PvpManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -11,6 +12,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,13 +31,16 @@ public final class HakiManager {
     public static final int TYPE_CON = 2;
     public static final int TYPE_SKY = 3;
 
-    private static final int OBS_MAX_DODGES = 3;
+    private static final int OBS_BASE_DODGES = 2; // and one more with every tier
+    private static final int OBS_DODGE_TICKS = 5; // one sidestep avoids everything that lands this close together
     private static final long OBS_WINDOW_TICKS = 600L; // 30s
     private static final long CON_COOLDOWN_TICKS = 2400L; // 120s
     private static final long CON_BUFF_TICKS = 100L; // 5s
 
-    private static final Map<UUID, Long> OBS_WINDOW_START = new HashMap<>();
-    private static final Map<UUID, Integer> OBS_DODGES_USED = new HashMap<>();
+    private record Dodges(long windowStart, int used, long until) {
+    }
+
+    private static final Map<UUID, Dodges> OBS_DODGES = new HashMap<>();
     private static final Map<UUID, Long> CON_READY_TICK = new HashMap<>();
     private static final Map<UUID, Long> CON_BUFF_UNTIL = new HashMap<>();
 
@@ -146,7 +152,8 @@ public final class HakiManager {
                     2, 0.3, 0.2, 0.3, 0.05);
         }
         AABB box = player.getBoundingBox().inflate(12.0);
-        List<LivingEntity> victims = level.getEntitiesOfClass(LivingEntity.class, box, e -> e != player && e.isAlive());
+        List<LivingEntity> victims = level.getEntitiesOfClass(LivingEntity.class, box,
+                e -> e != player && e.isAlive() && PvpManager.canHarm(player, e));
         for (LivingEntity e : victims) {
             e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 1));
             e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
@@ -194,7 +201,12 @@ public final class HakiManager {
         return mult;
     }
 
-    public static boolean tryObservationDodge(ServerPlayer victim) {
+    /** Dodges the attacks of players and mobs; fire, poison, falls and the void are not attacks. */
+    public static boolean tryObservationDodge(ServerPlayer victim, DamageSource source, float amount) {
+        if (amount <= 0.0f || !(source.getEntity() instanceof LivingEntity attacker) || attacker == victim
+                || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return false;
+        }
         MinecraftServer server = victim.getServer();
         if (server == null) {
             return false;
@@ -205,27 +217,30 @@ public final class HakiManager {
         }
         long now = server.overworld().getGameTime();
         UUID uuid = victim.getUUID();
-        long start = OBS_WINDOW_START.getOrDefault(uuid, -OBS_WINDOW_TICKS);
-        int used = OBS_DODGES_USED.getOrDefault(uuid, 0);
-        if (now - start >= OBS_WINDOW_TICKS) {
-            start = now;
-            used = 0;
+        Dodges last = OBS_DODGES.get(uuid);
+        if (last != null && now < last.until) {
+            return true;
         }
-        if (used >= OBS_MAX_DODGES) {
+        if (victim.invulnerableTime > 10) {
+            return false; // still safe from the last hit, a dodge would be wasted
+        }
+        boolean fresh = last == null || now - last.windowStart >= OBS_WINDOW_TICKS;
+        int used = fresh ? 0 : last.used;
+        if (used >= dodges(data.obsTier)) {
             return false;
         }
-        OBS_WINDOW_START.put(uuid, start);
-        OBS_DODGES_USED.put(uuid, used + 1);
+        OBS_DODGES.put(uuid, new Dodges(fresh ? now : last.windowStart, used + 1, now + OBS_DODGE_TICKS));
 
         // Sidestep slightly and emit crisp dodge particles.
+        ServerLevel level = victim.serverLevel();
         Vec3 right = victim.getLookAngle().cross(new Vec3(0, 1, 0));
         if (right.lengthSqr() > 1.0e-4) {
             Vec3 step = right.normalize().scale((used % 2 == 0 ? 1 : -1) * 0.75);
             victim.setDeltaMovement(step.x, 0.15, step.z);
             victim.hurtMarked = true;
         }
-        victim.serverLevel().sendParticles(ParticleTypes.CLOUD, victim.getX(), victim.getY() + 1.0, victim.getZ(), 10, 0.3, 0.5, 0.3, 0.05);
-        victim.serverLevel().playSound(null, victim.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.5f, 1.8f);
+        level.sendParticles(ParticleTypes.CLOUD, victim.getX(), victim.getY() + 1.0, victim.getZ(), 10, 0.3, 0.5, 0.3, 0.05);
+        level.playSound(null, victim.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.5f, 1.8f);
         data.obsXp++;
         BloxSavedData.get(server).markChanged();
         if (data.obsTier < 3 && data.obsXp >= data.obsTier * 50) {
@@ -237,10 +252,26 @@ public final class HakiManager {
         return true;
     }
 
-    public static void clearPlayer(UUID uuid) {
-        OBS_WINDOW_START.remove(uuid);
-        OBS_DODGES_USED.remove(uuid);
-        CON_READY_TICK.remove(uuid);
-        CON_BUFF_UNTIL.remove(uuid);
+    /** Dodges of a tier until they all come back at once. */
+    public static int dodges(int obsTier) {
+        return OBS_BASE_DODGES + obsTier;
+    }
+
+    public static boolean isDodging(ServerPlayer player) {
+        Dodges last = OBS_DODGES.get(player.getUUID());
+        return last != null && player.server.overworld().getGameTime() < last.until;
+    }
+
+    /** Leaving does not bring back used dodges or the burst. */
+    public static void dropFinished(long now) {
+        OBS_DODGES.values().removeIf(dodges -> now - dodges.windowStart >= OBS_WINDOW_TICKS);
+        CON_READY_TICK.values().removeIf(ready -> ready <= now);
+        CON_BUFF_UNTIL.values().removeIf(until -> until <= now);
+    }
+
+    public static void reset() {
+        OBS_DODGES.clear();
+        CON_READY_TICK.clear();
+        CON_BUFF_UNTIL.clear();
     }
 }

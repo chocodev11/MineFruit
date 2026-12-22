@@ -47,6 +47,7 @@ Hold a fruit and you have its five skills. Everything is found, fought for, trad
 - **Auras and movement.** Dodge hits, strike harder, burst with raw will and jump in mid-air. Dash is available from the start.
 - **Levels and stats.** Collecting vanilla experience also raises your MineFruit level, up to 300. Your vanilla experience is not spent.
 - **Bounty.** Defeating players and bosses raises your bounty and rank. Repeated kills of the same player pay less and less.
+- **PvP.** Skills hit players for less than bosses, armor counts and a hit stuns for a moment, so fights are about combos. Leaving in the middle of a fight costs bounty.
 
 ## Install
 
@@ -82,9 +83,9 @@ Item tooltips list where each fruit, sword and scroll comes from. Creative mode 
 | `Q` | Dash. Sneak + `Q`, or `Q` with any other item in hand, still drops the item |
 | Jump in mid-air | Sky Jump, once learned from a manual |
 | `G` | Ironward Aura: 25 / 50 / 75% more damage by tier, and your melee hits reach elemental fruit users |
-| `H` | Farsight Aura: outlines nearby creatures and dodges up to 3 hits every 30 seconds |
+| `H` | Farsight Aura: outlines nearby creatures and dodges 3, 4 or 5 attacks every 30 seconds by tier |
 | `B` | Sovereign Aura: weakens everything around you and doubles your damage for 5 seconds |
-| `K` | Menu with stats, styles, auras and the bounty ranking |
+| `K` | Menu with stats, styles, auras, the bounty ranking and your PvP switch |
 | `Left Alt` | Lock the follow camera, hold and scroll to zoom |
 
 Keys can be changed in the controls menu of Minecraft. Dash and Sky Jump use hunger, skills do not.
@@ -130,10 +131,17 @@ The file `config/minefruit.json` is created on first start.
 | `bossBreaksArena` | true | The strongest bosses break the blocks of their hall. With false, or with the game rule `mobGriefing` off, only the effects and the damage remain |
 | `disableBetterCombatInForm` | true | No sword skills while in beast form |
 | `bountyRanks` | 6 ranks | Names of the ranks and the bounty they need |
+| `pvpSkillDamage` | 0.35 | Share of its damage a skill does to other players |
+| `pvpArmorPierce` | 0.3 | Share of a skill hit on a player that armor and Protection do not reduce |
+| `pvpSwordDamage` | 0.75 | Like `pvpSkillDamage`, for plain hits with a sword of the mod |
+| `pvpStatBonus` | 0.25 | How much of the damage bonus from stats, auras and forms counts against players |
+| `pvpStunSeconds` | 0.5 | Stun after a skill hits a player, twice as long for freezing skills. 0 turns it off |
+| `combatTagSeconds` | 15 | How long a fight lasts after the last hit. Leaving, falling or burning in that time counts as a kill for the last attacker. 0 turns it off |
+| `allowPvpToggle` | true | Players can switch PvP off for themselves in the menu |
 | `followCamera`, `cameraDistance` | true, 5.0 | Client: third person camera |
 | `hudX`, `hudY` | 6, 6 | Client: position of the player card |
 
-Skills, bosses, styles and loot are JSON files under `data/minefruit`, so a data pack can rebalance them.
+Skills, bosses, styles and loot are JSON files under `data/minefruit`, so a data pack can rebalance them. `stunSeconds` in the parameters of a skill sets its own stun.
 
 ### Commands
 
@@ -143,6 +151,9 @@ Skills, bosses, styles and loot are JSON files under `data/minefruit`, so a data
 | `/bounty top` | everyone | Shows the ten highest bounties |
 | `/bounty set <player> <amount>` | level 2 | Sets a bounty |
 | `/bounty reset <player>` | level 2 | Clears a bounty |
+| `/safezone add <radius>` | level 2 | Makes a round area without PvP around you, from bedrock to sky |
+| `/safezone remove` | level 2 | Removes the safe zones you stand in |
+| `/safezone list` | level 2 | Lists all safe zones |
 
 ## Building from source
 

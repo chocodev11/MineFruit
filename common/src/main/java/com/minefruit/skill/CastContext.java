@@ -9,6 +9,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
 public final class CastContext {
     /** A player or a boss. */
     public final LivingEntity caster;
@@ -17,6 +21,8 @@ public final class CastContext {
     public final int slot;
     public final SkillDef skill;
     public final double statMult;
+    /** Players this cast has already hit. */
+    final Set<UUID> struck = new HashSet<>();
 
     public CastContext(LivingEntity caster,
                        ServerLevel level,

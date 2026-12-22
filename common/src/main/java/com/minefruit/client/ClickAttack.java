@@ -6,6 +6,7 @@ import com.minefruit.MineFruit;
 import com.minefruit.client.render.ClientFormCache;
 import com.minefruit.client.render.SwingPose;
 import com.minefruit.net.ClickAttackPayload;
+import com.minefruit.pvp.PvpManager;
 import com.minefruit.skill.ClickCombat;
 import com.minefruit.sword.BloxSwordItem;
 import dev.architectury.networking.NetworkManager;
@@ -91,7 +92,7 @@ public final class ClickAttack {
 
     private static void strike(LocalPlayer player, String source) {
         long now = Util.getMillis();
-        if (now < readyAt) {
+        if (now < readyAt || PvpManager.isStunned(player)) {
             return;
         }
         Strike[] combo = combos.get(source);

@@ -9,6 +9,7 @@ import com.minefruit.fx.Vfx;
 import com.minefruit.fx.VfxStep;
 import com.minefruit.mixin.LivingEntityAccessor;
 import com.minefruit.net.ModNetworking;
+import com.minefruit.pvp.PvpManager;
 import com.minefruit.sword.BloxSwordItem;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -51,7 +52,7 @@ public final class ClickCombat {
 
     public static void handle(ServerPlayer player, int step) {
         MinecraftServer server = player.getServer();
-        if (server == null || !player.isAlive() || player.isSpectator() || player.isUsingItem()) {
+        if (server == null || !player.isAlive() || player.isSpectator() || player.isUsingItem() || PvpManager.isStunned(player)) {
             return;
         }
         SkillSource source = SkillEngine.resolveSource(player, BloxSavedData.get(server).getOrCreate(player.getUUID()));

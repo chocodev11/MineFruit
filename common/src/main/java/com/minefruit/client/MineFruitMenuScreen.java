@@ -9,6 +9,7 @@ import com.minefruit.net.BountyTopPayload;
 import com.minefruit.net.RequestBountyTopPayload;
 import com.minefruit.net.SetStylePayload;
 import com.minefruit.net.ToggleHakiPayload;
+import com.minefruit.net.TogglePvpPayload;
 import com.minefruit.style.StyleId;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.Util;
@@ -90,6 +91,8 @@ public class MineFruitMenuScreen extends Screen {
                     () -> NetworkManager.sendToServer(new ToggleHakiPayload(type)))
                     .selectedWhen(() -> index == 0 ? ClientState.armActive : index == 1 && ClientState.obsActive));
         }
+        page(3, new UiButton(Look.SWITCH, inner + innerWidth - 28, top + 12, 28, 14, Component.literal("PvP"),
+                () -> NetworkManager.sendToServer(new TogglePvpPayload())).selectedWhen(() -> ClientState.pvp));
         updateWidgets();
     }
 
@@ -194,6 +197,7 @@ public class MineFruitMenuScreen extends Screen {
     }
 
     private void renderBounty(GuiGraphics g) {
+        Ui.right(g, "PvP", inner + innerWidth - 34, top + 15, Size.NORMAL, ClientState.pvp ? Ui.WHITE : Ui.MUTED);
         Ui.row(g, inner, top + 34, innerWidth, 30);
         Ui.text(g, String.format(Locale.ROOT, "%,d", ClientState.bounty), inner + 9, top + 46, Size.TITLE, 0xFF000000 | Ui.GOLD);
         Ui.right(g, ClientState.rank, inner + innerWidth - 9, top + 45, Size.NORMAL, Ui.WHITE);

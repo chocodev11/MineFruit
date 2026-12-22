@@ -4,6 +4,7 @@ import com.minefruit.bounty.BountyManager;
 import com.minefruit.data.BloxSavedData;
 import com.minefruit.data.PlayerData;
 import com.minefruit.haki.HakiManager;
+import com.minefruit.pvp.PvpManager;
 import com.minefruit.skill.ClickCombat;
 import com.minefruit.skill.Mobility;
 import com.minefruit.skill.SkillEngine;
@@ -84,6 +85,13 @@ public final class ModNetworking {
                 (payload, context) -> context.queue(() -> {
                     if (context.getPlayer() instanceof ServerPlayer player) {
                         HakiManager.handleToggle(player, payload.hakiType());
+                    }
+                }));
+
+        NetworkManager.registerReceiver(NetworkManager.Side.C2S, TogglePvpPayload.TYPE, TogglePvpPayload.CODEC,
+                (payload, context) -> context.queue(() -> {
+                    if (context.getPlayer() instanceof ServerPlayer player) {
+                        PvpManager.handleToggle(player);
                     }
                 }));
 

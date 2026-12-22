@@ -1,9 +1,11 @@
 package com.minefruit.level;
 
 import com.minefruit.data.BloxSavedData;
+import com.minefruit.data.MineFruitConfig;
 import com.minefruit.data.PlayerData;
 import com.minefruit.haki.HakiManager;
 import com.minefruit.skill.ClickCombat;
+import com.minefruit.sword.BloxSwordItem;
 import com.minefruit.sword.BloxSwordTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -24,6 +26,11 @@ public final class StatMath {
     public static double defenseReduction(int stat) {
         int s = Math.max(0, stat);
         return (0.6 * s) / (s + SCALE_PIVOT);
+    }
+
+    /** Stats multiply damage for bosses with hundreds of health; against a player only a part of that bonus counts. */
+    public static double pvpMult(double mult) {
+        return 1.0 + (mult - 1.0) * MineFruitConfig.get().pvpStatBonus;
     }
 
     /** Share of the hunger a dash or sky jump costs; melee training is what gives stamina. */
@@ -56,8 +63,11 @@ public final class StatMath {
             } else {
                 statIndex = PlayerData.STAT_MELEE;
             }
-            scaled *= damageMult(atkData.getStat(statIndex));
-            scaled *= HakiManager.attackMultiplier(attacker) * ClickCombat.share();
+            double mult = damageMult(atkData.getStat(statIndex)) * HakiManager.attackMultiplier(attacker);
+            scaled *= (victim instanceof ServerPlayer ? pvpMult(mult) : mult) * ClickCombat.share();
+            if (!ranged && victim instanceof ServerPlayer && attacker.getMainHandItem().getItem() instanceof BloxSwordItem) {
+                scaled *= MineFruitConfig.get().pvpSwordDamage;
+            }
         }
 
         if (victim instanceof ServerPlayer defender) {

@@ -69,7 +69,7 @@ Bosses gain health for every extra player nearby. Everybody who deals at least 1
 <details>
 <summary>For server owners</summary>
 
-Level cap, experience rate, fruit spawns and bounty ranks are set in `config/minefruit.json`. Skills, bosses and their respawn time, styles and loot are JSON files that a data pack can change. Operators can use `/bounty set` and `/bounty reset`.
+Level cap, experience rate, fruit spawns and bounty ranks are set in `config/minefruit.json`. Skills, bosses and their respawn time, styles and loot are JSON files that a data pack can change. PvP damage, stuns and the combat timer are in the same config, and players can switch PvP off for themselves unless you forbid it. Operators can use `/bounty set`, `/bounty reset` and `/safezone add <radius>`.
 
 </details>
 

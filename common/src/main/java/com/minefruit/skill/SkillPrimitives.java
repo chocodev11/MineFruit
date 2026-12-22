@@ -4,6 +4,8 @@ import com.minefruit.fx.FxMesh;
 import com.minefruit.fx.FxMesh.Motion;
 import com.minefruit.fx.Vfx;
 import com.minefruit.fx.VfxStep;
+import com.minefruit.haki.HakiManager;
+import com.minefruit.pvp.PvpManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -103,7 +105,10 @@ public final class SkillPrimitives {
         );
         double rSq = radius * radius;
         return level.getEntitiesOfClass(LivingEntity.class, box, e ->
-                e != owner && !(owner instanceof Enemy && e instanceof Enemy) && e.isAlive() && !e.isSpectator() && e.distanceToSqr(center) <= rSq
+                e != owner && !(owner instanceof Enemy && e instanceof Enemy) && e.isAlive() && !e.isSpectator()
+                        // measured to the nearest height of the body: from the feet, a shot at the head of a player missed
+                        && e.distanceToSqr(center.x, e.getY() + center.y - Mth.clamp(center.y, e.getY(), e.getBoundingBox().maxY), center.z) <= rSq
+                        && PvpManager.canHarm(owner, e)
         );
     }
 
@@ -122,7 +127,7 @@ public final class SkillPrimitives {
         double best = -2.0;
         for (LivingEntity e : ctx.level.getEntitiesOfClass(LivingEntity.class, ctx.caster.getBoundingBox().inflate(range), e ->
                 e != ctx.caster && e.isAlive() && !e.isSpectator() && !e.isPassengerOfSameVehicle(ctx.caster)
-                        && !(e instanceof OwnableEntity pet && ctx.caster.getUUID().equals(pet.getOwnerUUID())))) {
+                        && !(e instanceof OwnableEntity pet && ctx.caster.getUUID().equals(pet.getOwnerUUID())) && PvpManager.canHarm(ctx.caster, e))) {
             AABB box = e.getBoundingBox();
             Vec3 at = eye.add(look.scale(Math.min(range, eye.distanceTo(box.getCenter()))));
             Vec3 way = new Vec3(Mth.clamp(at.x, box.minX, box.maxX), Mth.clamp(at.y, box.minY, box.maxY), Mth.clamp(at.z, box.minZ, box.maxZ)).subtract(eye);
@@ -153,12 +158,16 @@ public final class SkillPrimitives {
         }
     }
 
-    private static void applyKnockback(LivingEntity target, Vec3 dir, double strength, double knockUp) {
-        if (strength <= 0.0 && knockUp <= 0.0) {
+    private static void applyKnockback(CastContext ctx, LivingEntity target, Vec3 dir, double strength, double knockUp) {
+        if (strength <= 0.0 && knockUp <= 0.0 || target instanceof ServerPlayer player && HakiManager.isDodging(player)) {
             return;
         }
         Vec3 norm = dir.lengthSqr() < 1.0e-4 ? new Vec3(0, 0.35, 0) : dir.normalize();
-        target.push(norm.x * strength, Math.max(knockUp, norm.y * strength + 0.18), norm.z * strength);
+        double lift = Math.max(knockUp, norm.y * strength + 0.18);
+        if (target instanceof ServerPlayer && ctx.caster instanceof ServerPlayer) {
+            lift = Math.max(0.0, lift - Math.max(0.0, target.getDeltaMovement().y));     // the hits of one skill would add up to a flight, and the fall to most of the health
+        }
+        target.push(norm.x * strength, lift, norm.z * strength);
         target.hurtMarked = true;
     }
 
@@ -207,7 +216,7 @@ public final class SkillPrimitives {
                         SoundEvents.GENERIC_EXPLODE.value(), ctx.caster.getSoundSource(), ctx.slot == ClickCombat.SLOT ? 0.2f : 0.65f, ctx.slot == ClickCombat.SLOT ? 1.8f : 1.2f);
                 for (LivingEntity target : findTargets(ctx.level, ctx.caster, hitPos, radius)) {
                     SkillEngine.dealSkillDamage(ctx, target, damage);
-                    applyKnockback(target, target.position().subtract(hitPos), knockback, knockUp);
+                    applyKnockback(ctx, target, target.position().subtract(hitPos), knockback, knockUp);
                 }
                 return false;
             }
@@ -248,7 +257,7 @@ public final class SkillPrimitives {
             for (LivingEntity target : targets) {
                 if (hit.add(target.getUUID())) {
                     SkillEngine.dealSkillDamage(ctx, target, damage);
-                    applyKnockback(target, dir, knockback, knockUp);
+                    applyKnockback(ctx, target, dir, knockback, knockUp);
                     if (!pierce) {
                         Vfx.once(ctx, VfxStep.When.IMPACT, target.position().add(0, 0.9, 0), dir);
                         return;
@@ -275,7 +284,7 @@ public final class SkillPrimitives {
 
         for (LivingEntity target : findTargets(ctx.level, ctx.caster, center, radius)) {
             SkillEngine.dealSkillDamage(ctx, target, damage);
-            applyKnockback(target, target.position().subtract(center), knockback, knockUp);
+            applyKnockback(ctx, target, target.position().subtract(center), knockback, knockUp);
         }
     }
 
@@ -308,7 +317,7 @@ public final class SkillPrimitives {
             for (LivingEntity target : findTargets(ctx.level, ctx.caster, ctx.caster.position().add(0, 0.8, 0), radius)) {
                 if (hit.add(target.getUUID())) {
                     SkillEngine.dealSkillDamage(ctx, target, damage);
-                    applyKnockback(target, dir, 1.0, knockUp);
+                    applyKnockback(ctx, target, dir, 1.0, knockUp);
                     Vfx.once(ctx, VfxStep.When.IMPACT, target.position().add(0, 0.9, 0), dir);
                 }
             }
@@ -451,7 +460,7 @@ public final class SkillPrimitives {
                 SkillEngine.dealSkillDamage(ctx, target, damage);
             }
             Vec3 delta = pull ? center.subtract(target.position()) : target.position().subtract(center);
-            applyKnockback(target, delta, strength, knockUp);
+            applyKnockback(ctx, target, delta, strength, knockUp);
         }
     }
 
@@ -509,7 +518,7 @@ public final class SkillPrimitives {
                         boolean firstHit = hit.add(target.getUUID());
                         if (firstHit || tick[0] % 12 == 0) {
                             SkillEngine.dealSkillDamage(ctx, target, firstHit ? damage : damage * 0.5f);
-                            applyKnockback(target, new Vec3(0, 1, 0), 0.15, knockUp);
+                            applyKnockback(ctx, target, new Vec3(0, 1, 0), 0.15, knockUp);
                         }
                     }
                 }
@@ -566,7 +575,7 @@ public final class SkillPrimitives {
                             SoundEvents.GENERIC_EXPLODE.value(), ctx.caster.getSoundSource(), 1.0f, count == 1 ? 0.7f : 1.1f);
                     for (LivingEntity target : findTargets(ctx.level, ctx.caster, landing.add(0, 0.8, 0), impactR)) {
                         SkillEngine.dealSkillDamage(ctx, target, damage);
-                        applyKnockback(target, target.position().subtract(landing), knockback, knockUp);
+                        applyKnockback(ctx, target, target.position().subtract(landing), knockback, knockUp);
                     }
                     return false;
                 }
@@ -611,7 +620,7 @@ public final class SkillPrimitives {
                 ctx.level.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_EXPLODE.value(), ctx.caster.getSoundSource(), 1.0f, 0.65f);
                 for (LivingEntity target : findTargets(ctx.level, ctx.caster, center, radius)) {
                     SkillEngine.dealSkillDamage(ctx, target, damage);
-                    applyKnockback(target, target.position().subtract(center), knockback, knockUp);
+                    applyKnockback(ctx, target, target.position().subtract(center), knockback, knockUp);
                 }
                 return false;
             }
@@ -657,7 +666,7 @@ public final class SkillPrimitives {
                 for (LivingEntity target : findTargets(ctx.level, ctx.caster, waveCenter, width * 0.85)) {
                     if (hit.add(target.getUUID())) {
                         SkillEngine.dealSkillDamage(ctx, target, damage);
-                        applyKnockback(target, forward, knockback, knockUp);
+                        applyKnockback(ctx, target, forward, knockback, knockUp);
                     }
                 }
             }
@@ -688,7 +697,7 @@ public final class SkillPrimitives {
         Vfx.once(ctx, VfxStep.When.IMPACT, hitCenter, dir);
         for (LivingEntity target : findTargets(ctx.level, ctx.caster, hitCenter, radius)) {
             SkillEngine.dealSkillDamage(ctx, target, damage);
-            applyKnockback(target, dir, knockback, knockUp);
+            applyKnockback(ctx, target, dir, knockback, knockUp);
         }
     }
 

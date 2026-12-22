@@ -16,6 +16,9 @@ import com.minefruit.fruit.ModItems;
 import com.minefruit.fx.FxParticles;
 import com.minefruit.haki.HakiManager;
 import com.minefruit.net.ModNetworking;
+import com.minefruit.pvp.ModEffects;
+import com.minefruit.pvp.PvpManager;
+import com.minefruit.pvp.SafeZoneCommands;
 import com.minefruit.skill.SkillEngine;
 import com.minefruit.spawn.FruitLootInjector;
 import com.minefruit.spawn.NaturalFruitSpawner;
@@ -51,6 +54,7 @@ public final class MineFruit {
         ModComponents.init();
         ModBlocks.init();
         ModItems.init();
+        ModEffects.init();
         ModEntities.init();
         FxParticles.init();
         DefinitionRegistry.init();
@@ -58,6 +62,7 @@ public final class MineFruit {
         FruitLootInjector.init();
         ModTrades.init();
         BountyCommands.init();
+        SafeZoneCommands.init();
         registerEvents();
         LOGGER.info("MineFruit initialized");
     }
@@ -69,6 +74,7 @@ public final class MineFruit {
                 var data = BloxSavedData.get(server).getOrCreate(player.getUUID());
                 BountyManager.syncScoreboard(player, data.bounty);
                 ModNetworking.syncPlayerData(player, data);
+                SkillEngine.sendCooldowns(player);
                 FormManager.restoreOnJoin(player);
                 FormManager.syncAllTo(player);
             }
@@ -96,7 +102,10 @@ public final class MineFruit {
             }
         });
 
-        PlayerEvent.PLAYER_QUIT.register(SkillEngine::clearPlayer);
+        PlayerEvent.PLAYER_QUIT.register(player -> {
+            PvpManager.handleQuit(player);
+            SkillEngine.clearPlayer(player);
+        });
 
         EntityEvent.LIVING_HURT.register((entity, source, amount) -> {
             if (!entity.level().isClientSide()) {
@@ -107,7 +116,7 @@ public final class MineFruit {
                 if (source.is(DamageTypeTags.IS_FALL) && entity instanceof Player player && FruitTrait.has(player, FruitTrait.SOFT_LANDING)) {
                     return EventResult.interruptFalse();
                 }
-                if (entity instanceof ServerPlayer victim && HakiManager.tryObservationDodge(victim)) {
+                if (entity instanceof ServerPlayer victim && HakiManager.tryObservationDodge(victim, source, amount)) {
                     return EventResult.interruptFalse();
                 }
                 if (SkillEngine.shouldCancelLogiaMelee(entity, source)) {
@@ -125,10 +134,8 @@ public final class MineFruit {
         });
 
         EntityEvent.LIVING_DEATH.register((entity, source) -> {
-            if (!entity.level().isClientSide()
-                    && entity instanceof ServerPlayer victim
-                    && source.getEntity() instanceof ServerPlayer killer) {
-                BountyManager.handlePlayerKill(killer, victim);
+            if (entity instanceof ServerPlayer victim) {
+                PvpManager.handleDeath(victim, source.getEntity());
             }
             return EventResult.pass();
         });
@@ -136,6 +143,7 @@ public final class MineFruit {
         TickEvent.SERVER_POST.register(server -> {
             SkillEngine.tickServer(server);
             FormManager.tickServer(server);
+            PvpManager.tickServer(server);
             FruitTrait.tickServer(server);
             NaturalFruitSpawner.tickServer(server);
             StructureBossSpawner.tickServer(server);
@@ -143,7 +151,10 @@ public final class MineFruit {
             ModNetworking.flushDirty(server);
         });
 
-        LifecycleEvent.SERVER_STARTING.register(server -> NaturalFruitSpawner.reset());
+        LifecycleEvent.SERVER_STARTING.register(server -> {
+            NaturalFruitSpawner.reset();
+            SkillEngine.reset();
+        });
         LifecycleEvent.SERVER_STARTED.register(BountyManager::ensureObjective);
     }
 }

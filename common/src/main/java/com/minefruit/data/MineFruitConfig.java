@@ -28,6 +28,18 @@ public final class MineFruitConfig {
     public int bossRespawnTicks = 72000;
     /** The halls of the strongest bosses break during the fight and are repaired after it; without this, or with mobGriefing off, only the effects show. */
     public boolean bossBreaksArena = true;
+    /** Share of its damage a skill does to players, who have 20 health and not the hundreds of a boss. */
+    public double pvpSkillDamage = 0.35;
+    /** Share of a skill hit on a player that armor and Protection do not reduce. */
+    public double pvpArmorPierce = 0.3;
+    /** Like pvpSkillDamage, for plain hits with a sword of the mod; at 0.75 the best ones beat a netherite sword. */
+    public double pvpSwordDamage = 0.75;
+    /** How much of the bonus from stats, auras and forms counts against players. */
+    public double pvpStatBonus = 0.25;
+    /** Skills that freeze stun twice as long; 0 turns stuns off. */
+    public double pvpStunSeconds = 0.5;
+    public int combatTagSeconds = 15;
+    public boolean allowPvpToggle = true;
     public boolean followCamera = true;
     public float cameraDistance = 5.0f;
     /** Corner of the player card; negative values count from the right and the bottom edge. */

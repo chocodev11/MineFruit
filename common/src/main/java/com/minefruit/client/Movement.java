@@ -3,6 +3,7 @@ package com.minefruit.client;
 import com.minefruit.client.render.ClientFormCache;
 import com.minefruit.client.render.SwingPose;
 import com.minefruit.net.MovePayload;
+import com.minefruit.pvp.PvpManager;
 import com.minefruit.skill.Mobility;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.ChatFormatting;
@@ -41,7 +42,7 @@ public final class Movement {
     }
 
     static void dash(LocalPlayer player) {
-        if (cooldown > 0 || !fed(player)) {
+        if (cooldown > 0 || PvpManager.isStunned(player) || !fed(player)) {
             return;
         }
         cooldown = Mobility.DASH_COOLDOWN_TICKS;
@@ -57,6 +58,12 @@ public final class Movement {
         }
         if (cooldown > 0) {
             cooldown--;
+        }
+        if (PvpManager.isStunned(player)) {
+            input.forwardImpulse = 0;
+            input.leftImpulse = 0;
+            input.jumping = false;
+            dashTicks = 0;
         }
         if (dashTicks > 0) {
             dashTicks--;

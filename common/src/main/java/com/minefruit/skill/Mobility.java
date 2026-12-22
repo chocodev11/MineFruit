@@ -8,6 +8,7 @@ import com.minefruit.fx.FxMesh;
 import com.minefruit.fx.VfxStep;
 import com.minefruit.level.StatMath;
 import com.minefruit.net.ModNetworking;
+import com.minefruit.pvp.PvpManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -44,7 +45,7 @@ public final class Mobility {
 
     public static void handle(ServerPlayer player, int jump, float course) {
         MinecraftServer server = player.getServer();
-        if (server == null || !player.isAlive() || player.isSpectator() || !hasEnergy(player)) {
+        if (server == null || !player.isAlive() || player.isSpectator() || PvpManager.isStunned(player) || !hasEnergy(player)) {
             return;
         }
         PlayerData data = BloxSavedData.get(server).getOrCreate(player.getUUID());

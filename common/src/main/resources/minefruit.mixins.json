@@ -23,7 +23,8 @@
     "LivingEntityAccessor",
     "LivingEntityMixin",
     "PlayerMixin",
-    "ServerGamePacketListenerImplAccessor"
+    "ServerGamePacketListenerImplAccessor",
+    "ServerPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

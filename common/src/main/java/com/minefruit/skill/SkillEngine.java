@@ -1,5 +1,6 @@
 package com.minefruit.skill;
 
+import com.minefruit.MineFruit;
 import com.minefruit.data.BloxSavedData;
 import com.minefruit.data.DefinitionRegistry;
 import com.minefruit.data.FruitDef;
@@ -17,9 +18,12 @@ import com.minefruit.haki.HakiManager;
 import com.minefruit.level.StatMath;
 import com.minefruit.mixin.ServerGamePacketListenerImplAccessor;
 import com.minefruit.net.ModNetworking;
+import com.minefruit.pvp.PvpManager;
 import com.minefruit.sword.BloxSwordItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.network.chat.Component;
@@ -29,6 +33,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -46,8 +51,12 @@ import java.util.function.BooleanSupplier;
 public final class SkillEngine {
     public static final int GLOBAL_CAST_LOCK_TICKS = 8;
     public static final int MAX_TASKS_PER_PLAYER = 48;
+    /** Between players: armor counts, unlike with the magic that hits everything else. */
+    private static final ResourceKey<DamageType> PVP_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, MineFruit.id("skill"));
+    private static final double NEXT_HIT_SHARE = 0.2;
 
     private static final ThreadLocal<Boolean> APPLYING_SKILL_DAMAGE = ThreadLocal.withInitial(() -> Boolean.FALSE);
+    private static DamageSource piercing;
 
     private static final CooldownTracker COOLDOWNS = new CooldownTracker();
     private static final Map<UUID, Long> GLOBAL_LOCK_UNTIL = new HashMap<>();
@@ -67,6 +76,11 @@ public final class SkillEngine {
 
     public static boolean isApplyingSkillDamage() {
         return APPLYING_SKILL_DAMAGE.get();
+    }
+
+    /** Share of the running hit that armor does not reduce: skills between players have one, clicks and everything else do not. */
+    public static float armorPierce(DamageSource source) {
+        return source == piercing ? (float) MineFruitConfig.get().pvpArmorPierce : 0.0f;
     }
 
     public static SkillSource resolveSource(ServerPlayer player, PlayerData data) {
@@ -131,7 +145,7 @@ public final class SkillEngine {
     }
 
     public static void handleCast(ServerPlayer player, int slot) {
-        if (slot < 0 || slot > 4 || !player.isAlive() || player.isSpectator()) {
+        if (slot < 0 || slot > 4 || !player.isAlive() || player.isSpectator() || PvpManager.isStunned(player)) {
             return;
         }
         MinecraftServer server = player.getServer();
@@ -215,20 +229,33 @@ public final class SkillEngine {
             ClickCombat.openGuard(target);
         }
         MinecraftServer server = ctx.level.getServer();
-        double finalDamage = baseDamage * ctx.statMult;
+        boolean pvp = ctx.caster instanceof ServerPlayer && target instanceof ServerPlayer;
+        double finalDamage = baseDamage * (pvp ? StatMath.pvpMult(ctx.statMult) : ctx.statMult);
+        if (pvp) {
+            if (ctx.slot != ClickCombat.SLOT) {
+                finalDamage *= MineFruitConfig.get().pvpSkillDamage;
+            }
+            // the first hit of every skill lands in full, so combos work; a volley adds a little with each of its other hits
+            if (!ctx.struck.add(target.getUUID()) && target.invulnerableTime > 10) {
+                finalDamage *= NEXT_HIT_SHARE;
+            }
+            ClickCombat.openGuard(target);
+        }
         if (target instanceof ServerPlayer victimPlayer) {
             PlayerData victimData = BloxSavedData.get(server).getOrCreate(victimPlayer.getUUID());
             finalDamage *= (1.0 - StatMath.defenseReduction(victimData.getStat(PlayerData.STAT_DEFENSE)));
         }
 
-        DamageSource src = ctx.caster instanceof ServerPlayer
-                ? ctx.level.damageSources().indirectMagic(ctx.caster, ctx.caster)
+        DamageSource src = pvp ? new DamageSource(ctx.level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(PVP_DAMAGE), ctx.caster, ctx.caster)
+                : ctx.caster instanceof ServerPlayer ? ctx.level.damageSources().indirectMagic(ctx.caster, ctx.caster)
                 : ctx.level.damageSources().mobAttack(ctx.caster);
         boolean hurt;
         APPLYING_SKILL_DAMAGE.set(Boolean.TRUE);
+        piercing = pvp && ctx.slot != ClickCombat.SLOT ? src : null;
         try {
             hurt = target.hurt(src, (float) Math.max(0.5, finalDamage));
         } finally {
+            piercing = null;
             APPLYING_SKILL_DAMAGE.set(Boolean.FALSE);
         }
 
@@ -252,6 +279,10 @@ public final class SkillEngine {
             if (freezeSec > 0.0f) {
                 target.setTicksFrozen(target.getTicksRequiredToFreeze() + (int) (freezeSec * 20));
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) (freezeSec * 20), 2, false, false, true));
+            }
+            if (pvp) {
+                double stun = ctx.slot == ClickCombat.SLOT ? 0.0 : MineFruitConfig.get().pvpStunSeconds * (freezeSec > 0.0f ? 2.0 : 1.0);
+                PvpManager.stun((ServerPlayer) target, ctx.skill.param("stunSeconds", stun));
             }
             double lifesteal = ctx.skill.param("lifesteal", 0.0);
             if (lifesteal > 0.0) {
@@ -393,15 +424,34 @@ public final class SkillEngine {
         }
     }
 
+    public static void sendCooldowns(ServerPlayer player) {
+        long now = player.server.overworld().getGameTime();
+        COOLDOWNS.of(player.getUUID()).forEach((key, entry) -> {
+            int split = key.lastIndexOf('#');
+            if (entry.readyTick() > now) {
+                ModNetworking.sendCooldown(player, key.substring(0, split), Integer.parseInt(key.substring(split + 1)),
+                        (int) (entry.readyTick() - now), entry.totalTicks());
+            }
+        });
+    }
+
     public static void clearPlayer(ServerPlayer player) {
         UUID playerId = player.getUUID();
-        COOLDOWNS.clearPlayer(playerId);
+        long now = player.server.overworld().getGameTime();
+        COOLDOWNS.dropFinished(now);
         GLOBAL_LOCK_UNTIL.remove(playerId);
         ACTIVE_TASKS.remove(playerId);
         PENDING_TASKS.remove(playerId);
         FLIGHTS.remove(playerId);
         ClickCombat.clearPlayer(playerId);
         FormManager.clearOnQuit(player);
-        HakiManager.clearPlayer(playerId);
+        HakiManager.dropFinished(now);
+    }
+
+    /** Another world counts its ticks from another start. */
+    public static void reset() {
+        COOLDOWNS.clear();
+        HakiManager.reset();
+        PvpManager.reset();
     }
 }

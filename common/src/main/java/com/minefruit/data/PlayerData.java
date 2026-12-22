@@ -37,6 +37,8 @@ public final class PlayerData {
 
     public boolean obsActive = false;
     public boolean armActive = false;
+    /** Whether the player takes part in PvP. */
+    public boolean pvp = true;
 
     public long bounty = 0L;
     public String rank = "Rookie";
@@ -133,6 +135,7 @@ public final class PlayerData {
             tag.put("survival", survival);
         }
 
+        tag.putBoolean("pvp", pvp);
         tag.putLong("bounty", bounty);
         tag.putString("rank", rank);
 
@@ -192,6 +195,7 @@ public final class PlayerData {
             data.survival = tag.getCompound("survival");
         }
 
+        data.pvp = !tag.contains("pvp") || tag.getBoolean("pvp");
         data.bounty = Math.max(0L, tag.getLong("bounty"));
         String savedRank = tag.getString("rank");
         data.rank = savedRank.isEmpty() ? "Rookie" : savedRank;
