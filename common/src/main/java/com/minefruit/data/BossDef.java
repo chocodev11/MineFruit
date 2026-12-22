@@ -2,13 +2,16 @@ package com.minefruit.data;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/** The boss lives in a vanilla structure and, if it has one, in the hall of its own arena. */
 public record BossDef(
         String id,
         String structure,
+        @Nullable String arena,
         double health,
         double armor,
         double damage,
@@ -33,6 +36,7 @@ public record BossDef(
 
     public static BossDef fromJson(String id, JsonObject obj) {
         String structure = obj.get("structure").getAsString();
+        String arena = obj.has("arena") ? obj.get("arena").getAsString() : null;
         double health = obj.get("health").getAsDouble();
         double armor = obj.has("armor") ? obj.get("armor").getAsDouble() : 0.0;
         double damage = obj.get("damage").getAsDouble();
@@ -64,6 +68,6 @@ public record BossDef(
                     mo.has("opener"),
                     hits));
         }
-        return new BossDef(id, structure, health, armor, damage, speed, scale, nav, moves, lootTable, xp, bounty, respawnTicks);
+        return new BossDef(id, structure, arena, health, armor, damage, speed, scale, nav, moves, lootTable, xp, bounty, respawnTicks);
     }
 }

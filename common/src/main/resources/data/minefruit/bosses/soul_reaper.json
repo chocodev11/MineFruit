@@ -2187,5 +2187,6 @@
   "scale": 1.55,
   "speed": 0.32,
   "structure": "minecraft:ancient_city",
-  "xp": 560
+  "xp": 560,
+  "arena": "minefruit:ancient_arena"
 }

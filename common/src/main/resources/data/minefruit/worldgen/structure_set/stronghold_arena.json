@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "salt": 1741205397,
+    "separation": 10,
+    "spacing": 40,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "minefruit:stronghold_arena",
+      "weight": 1
+    }
+  ]
+}

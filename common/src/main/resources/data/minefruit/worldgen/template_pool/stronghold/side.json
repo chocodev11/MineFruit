@@ -1,0 +1,68 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minefruit:stronghold/cells",
+        "processors": "minefruit:stronghold_arena",
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minefruit:stronghold/study",
+        "processors": "minefruit:stronghold_arena",
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minefruit:stronghold/armory",
+        "processors": "minefruit:stronghold_arena",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minefruit:stronghold/store",
+        "processors": "minefruit:stronghold_arena",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minefruit:stronghold/bunks",
+        "processors": "minefruit:stronghold_arena",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minefruit:stronghold/den",
+        "processors": "minefruit:stronghold_arena",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minefruit:stronghold/plug",
+        "processors": "minefruit:stronghold_arena",
+        "projection": "rigid"
+      },
+      "weight": 2
+    }
+  ],
+  "fallback": "minefruit:stronghold/plug"
+}

@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:savanna",
+    "minecraft:taiga",
+    "minecraft:grove",
+    {
+      "id": "#minecraft:has_structure/pillager_outpost",
+      "required": false
+    }
+  ]
+}

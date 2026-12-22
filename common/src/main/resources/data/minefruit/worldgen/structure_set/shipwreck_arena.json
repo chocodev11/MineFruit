@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "salt": 1741205396,
+    "separation": 8,
+    "spacing": 32,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "minefruit:shipwreck_arena",
+      "weight": 1
+    }
+  ]
+}

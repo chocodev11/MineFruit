@@ -3078,5 +3078,6 @@
   "scale": 1.45,
   "speed": 0.28,
   "structure": "minecraft:fortress",
-  "xp": 380
+  "xp": 380,
+  "arena": "minefruit:fortress_arena"
 }

@@ -1384,5 +1384,6 @@
   "scale": 1.45,
   "speed": 0.31,
   "structure": "minecraft:monument",
-  "xp": 260
+  "xp": 260,
+  "arena": "minefruit:monument_arena"
 }

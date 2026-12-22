@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:nether_wastes",
+    "minecraft:soul_sand_valley",
+    "minecraft:crimson_forest",
+    "minecraft:warped_forest",
+    {
+      "id": "#minecraft:has_structure/bastion_remnant",
+      "required": false
+    }
+  ]
+}

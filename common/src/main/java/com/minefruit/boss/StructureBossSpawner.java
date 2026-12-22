@@ -3,25 +3,25 @@ package com.minefruit.boss;
 import com.minefruit.data.BossDef;
 import com.minefruit.data.DefinitionRegistry;
 import com.minefruit.data.MineFruitConfig;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Comparator;
 import java.util.Map;
 
 public final class StructureBossSpawner {
@@ -45,25 +45,15 @@ public final class StructureBossSpawner {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             ServerLevel level = player.serverLevel();
             BlockPos pos = player.blockPosition();
-            Registry<Structure> reg = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
 
             for (BossDef def : bosses.values()) {
-                ResourceLocation structLoc = ResourceLocation.tryParse(def.structure());
-                if (structLoc == null) {
-                    continue;
+                BoundingBox hall = null;
+                StructureStart start = startAt(level, def.structure(), pos);
+                if (start == null && def.arena() != null) {
+                    start = startAt(level, def.arena(), pos);
+                    hall = start == null ? null : hall(start).getBoundingBox();
                 }
-                Structure structure = reg.get(ResourceKey.create(Registries.STRUCTURE, structLoc));
-                if (structure == null) {
-                    continue;
-                }
-                StructureStart start = null;
-                for (StructureStart s : level.structureManager().startsForStructure(SectionPos.of(pos), structure)) {
-                    if (s.getBoundingBox().inflatedBy(BESIDE).isInside(pos)) {
-                        start = s;
-                        break;
-                    }
-                }
-                if (start == null) {
+                if (start == null || hall != null && !hall.isInside(pos)) {
                     continue;
                 }
                 String key = level.dimension().location() + "|" + def.id() + "|"
@@ -77,11 +67,12 @@ public final class StructureBossSpawner {
                 }
                 int nearby = level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(48.0)).size();
                 boss.applyBossDef(def.id(), Math.max(1, nearby));
-                Vec3 spot = findSpot(level, boss, pos, start.getBoundingBox());
+                Vec3 spot = hall != null ? middle(level, boss, hall) : findSpot(level, boss, pos, start.getBoundingBox());
                 if (spot == null) {
                     continue;
                 }
-                boss.moveTo(spot.x, spot.y, spot.z, 0.0f, 0.0f);
+                boss.moveTo(spot);
+                boss.lookAt(EntityAnchorArgument.Anchor.EYES, player.getEyePosition());
                 level.addFreshEntity(boss);
                 int respawn = def.respawnTicks() > 0 ? def.respawnTicks() : MineFruitConfig.get().bossRespawnTicks;
                 saved.markSpawned(key, now, respawn);
@@ -89,9 +80,45 @@ public final class StructureBossSpawner {
         }
     }
 
+    private static StructureStart startAt(ServerLevel level, String id, BlockPos pos) {
+        ResourceLocation location = ResourceLocation.tryParse(id);
+        Structure structure = location == null ? null : level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(location);
+        if (structure == null) {
+            return null;
+        }
+        for (StructureStart start : level.structureManager().startsForStructure(SectionPos.of(pos), structure)) {
+            if (start.getBoundingBox().inflatedBy(BESIDE).isInside(pos)) {
+                return start;
+            }
+        }
+        return null;
+    }
+
+    /** The hall of an arena is its widest piece. */
+    private static StructurePiece hall(StructureStart start) {
+        return start.getPieces().stream()
+                .max(Comparator.comparingInt(piece -> piece.getBoundingBox().getXSpan() * piece.getBoundingBox().getZSpan())).orElseThrow();
+    }
+
+    private static Vec3 middle(ServerLevel level, BloxBossEntity boss, BoundingBox hall) {
+        BlockPos center = hall.getCenter();
+        for (int y = hall.minY() + 1; y < hall.maxY(); y++) {
+            BlockPos at = center.atY(y);
+            if (isFree(level, boss, at)) {
+                return Vec3.atBottomCenterOf(at);
+            }
+        }
+        return null;
+    }
+
+    private static boolean isFree(ServerLevel level, BloxBossEntity boss, BlockPos at) {
+        BlockPos floor = at.below();
+        return level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP)
+                && level.noCollision(boss, boss.getDimensions(Pose.STANDING).makeBoundingBox(Vec3.atBottomCenterOf(at)));
+    }
+
     /** Free ground a few steps from the player, inside or right beside the structure; null while the player stands in a narrow place. */
     private static Vec3 findSpot(ServerLevel level, BloxBossEntity boss, BlockPos near, BoundingBox bb) {
-        EntityDimensions size = boss.getDimensions(Pose.STANDING);
         for (int i = 0; i < 64; i++) {
             float angle = level.random.nextFloat() * Mth.TWO_PI;
             int dist = 6 + level.random.nextInt(14);
@@ -101,10 +128,9 @@ public final class StructureBossSpawner {
                 continue;
             }
             for (int y = near.getY() + 4; y >= near.getY() - 8; y--) {
-                BlockPos floor = new BlockPos(x, y - 1, z);
-                Vec3 spot = Vec3.atBottomCenterOf(floor.above());
-                if (level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) && level.noCollision(boss, size.makeBoundingBox(spot))) {
-                    return spot;
+                BlockPos at = new BlockPos(x, y, z);
+                if (isFree(level, boss, at)) {
+                    return Vec3.atBottomCenterOf(at);
                 }
             }
         }

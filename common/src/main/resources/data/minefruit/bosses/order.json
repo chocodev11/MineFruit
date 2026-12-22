@@ -2839,5 +2839,6 @@
   "scale": 1.45,
   "speed": 0.34,
   "structure": "minecraft:trial_chambers",
-  "xp": 620
+  "xp": 620,
+  "arena": "minefruit:trial_arena"
 }

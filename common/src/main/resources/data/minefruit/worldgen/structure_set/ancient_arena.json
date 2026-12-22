@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "salt": 1741205399,
+    "separation": 6,
+    "spacing": 24,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "minefruit:ancient_arena",
+      "weight": 1
+    }
+  ]
+}

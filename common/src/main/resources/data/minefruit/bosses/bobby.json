@@ -1342,5 +1342,6 @@
   "scale": 1.25,
   "speed": 0.3,
   "structure": "minecraft:pillager_outpost",
-  "xp": 190
+  "xp": 190,
+  "arena": "minefruit:outpost_arena"
 }

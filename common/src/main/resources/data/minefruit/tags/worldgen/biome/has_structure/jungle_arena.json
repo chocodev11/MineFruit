@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:sparse_jungle",
+    {
+      "id": "#minecraft:has_structure/jungle_temple",
+      "required": false
+    }
+  ]
+}

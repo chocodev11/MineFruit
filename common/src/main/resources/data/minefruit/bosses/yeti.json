@@ -2197,5 +2197,6 @@
   "scale": 1.5,
   "speed": 0.27,
   "structure": "minecraft:igloo",
-  "xp": 200
+  "xp": 200,
+  "arena": "minefruit:igloo_arena"
 }

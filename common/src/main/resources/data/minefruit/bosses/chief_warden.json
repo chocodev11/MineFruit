@@ -1939,5 +1939,6 @@
   "scale": 1.5,
   "speed": 0.29,
   "structure": "minecraft:stronghold",
-  "xp": 460
+  "xp": 460,
+  "arena": "minefruit:stronghold_arena"
 }

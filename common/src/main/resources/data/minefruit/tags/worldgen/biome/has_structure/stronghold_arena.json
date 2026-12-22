@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:windswept_hills",
+    "minecraft:stony_shore",
+    "minecraft:swamp",
+    {
+      "id": "#minecraft:has_structure/stronghold",
+      "required": false
+    }
+  ]
+}

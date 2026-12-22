@@ -1942,5 +1942,6 @@
   "scale": 1.65,
   "speed": 0.36,
   "structure": "minecraft:end_city",
-  "xp": 950
+  "xp": 950,
+  "arena": "minefruit:end_arena"
 }

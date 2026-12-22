@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:end_highlands",
+    {
+      "id": "#minecraft:has_structure/end_city",
+      "required": false
+    }
+  ]
+}

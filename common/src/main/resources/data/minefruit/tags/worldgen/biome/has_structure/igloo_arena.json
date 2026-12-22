@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:snowy_slopes",
+    "minecraft:ice_spikes",
+    {
+      "id": "#minecraft:has_structure/igloo",
+      "required": false
+    }
+  ]
+}

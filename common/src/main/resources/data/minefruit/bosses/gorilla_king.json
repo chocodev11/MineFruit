@@ -1266,5 +1266,6 @@
   "scale": 1.35,
   "speed": 0.28,
   "structure": "minecraft:jungle_pyramid",
-  "xp": 160
+  "xp": 160,
+  "arena": "minefruit:jungle_arena"
 }

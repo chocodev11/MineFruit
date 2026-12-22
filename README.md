@@ -42,7 +42,7 @@ Hold a fruit and you have its five skills. Everything is found, fought for, trad
 - **10 beast forms.** Dragon, Kitsune, Venom, Phoenix, T-Rex, Tiger, Yeti, Mammoth, Eagle and Buddha replace your body and your attacks. The dragon has a western and an eastern shape.
 - **12 fighting styles.** Fight with an empty hand and unlock stronger styles by training the ones before them.
 - **12 swords.** Each has two or three skills. They work with vanilla combat and support Better Combat.
-- **11 bosses.** Each guards one kind of vanilla structure and gains health for every extra player nearby. Everybody who deals at least 10% of the damage gets loot.
+- **11 bosses.** Each guards one kind of vanilla structure and an arena of its own, and gains health for every extra player nearby. Everybody who deals at least 10% of the damage gets loot.
 - **Awakening.** Bring a fruit and enough Fruit Fragments to the Awakening Altar to upgrade its skills. 12 fruits can be awakened.
 - **Auras and movement.** Dodge hits, strike harder, burst with raw will and jump in mid-air. Dash is available from the start.
 - **Levels and stats.** Collecting vanilla experience also raises your MineFruit level, up to 300. Your vanilla experience is not spent.
@@ -104,6 +104,8 @@ Keys can be changed in the controls menu of Minecraft. Dash and Sky Jump use hun
 | Gravetide Reaper | Ancient City | 780 |
 | Sentinel Prime | Trial Chambers | 840 |
 | Void Regent | End City | 1200 |
+
+Every boss also has an arena, a building in the style of its structure with a hall made for the fight and a treasury behind it. Arenas are structures of their own, so they still generate when another mod changes or removes the vanilla ones. `/locate structure minefruit:end_arena` finds the nearest, the others are `jungle`, `outpost`, `igloo`, `monument`, `shipwreck`, `fortress`, `bastion`, `stronghold`, `ancient` and `trial` with the same ending.
 
 A boss returns to its structure one hour after it last appeared.
 
