@@ -5,7 +5,7 @@ MineFruit adds 41 fruits that each carry five active skills, along with fighting
 ## What it adds
 
 - **41 fruits in five rarities**, each with five skills, a left click combo and its own effects
-- **9 beast forms**: Dragon, Kitsune, Phoenix, T-Rex, Tiger, Yeti, Mammoth, Eagle and Buddha
+- **10 beast forms**: Dragon, Kitsune, Venom, Phoenix, T-Rex, Tiger, Yeti, Mammoth, Eagle and Buddha
 - **12 fighting styles** for the empty hand, unlocked by training the ones before them
 - **12 swords** with two or three skills each, with support for Better Combat
 - **11 bosses** in vanilla structures, from the Jungle Temple to the End City

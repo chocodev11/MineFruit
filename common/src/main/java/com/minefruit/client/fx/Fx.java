@@ -47,7 +47,7 @@ final class Fx {
     final int group;
     private final MeshStep step;
     private final FxKind kind;
-    private final int entityId;
+    private int entityId;
     private final float rayLen;
     private final int seed;
     private final int delay;
@@ -134,6 +134,12 @@ final class Fx {
         Entity e = entityId < 0 ? null : level.getEntity(entityId);
         if (entityId >= 0 && e == null) {
             return false;
+        }
+        if (e != null && age > delay && step.num(FOLLOW, 0) < 0) {      // left behind on the floor by the runner
+            pos = floor(level, e.position().add(new Vec3(side).scale(step.num(SIDE, 0))));
+            prev = pos;
+            entityId = -1;
+            e = null;
         }
         if (bits != null) {
             emit(level, e);

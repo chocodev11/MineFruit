@@ -46,7 +46,7 @@ public enum FruitId {
     TREX("trex", FruitRarity.MYTHICAL, false, true, 0x3F8C46, 0xF59E0B),
     DOUGH("dough", FruitRarity.MYTHICAL, true, false, 0xF5EFE6, 0xEAB308),
     SHADOW("shadow", FruitRarity.MYTHICAL, false, false, 0x1E1B2E, 0xC084FC),
-    VENOM("venom", FruitRarity.MYTHICAL, false, false, 0x7E22CE, 0xE879F9),
+    VENOM("venom", FruitRarity.MYTHICAL, false, true, 0x7E22CE, 0xE879F9),
     GAS("gas", FruitRarity.MYTHICAL, true, false, 0x5EEAD4, 0xA855F7),
     SPIRIT("spirit", FruitRarity.MYTHICAL, false, false, 0xF97316, 0x60A5FA),
     TIGER("tiger", FruitRarity.MYTHICAL, false, true, 0xEA580C, 0xFEF08A),

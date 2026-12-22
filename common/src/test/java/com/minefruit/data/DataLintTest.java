@@ -27,14 +27,14 @@ class DataLintTest {
         assertEquals(12, lintSkillsDir(DATA_DIR.resolve("styles"), "style", 5));
         assertEquals(12, lintSkillsDir(DATA_DIR.resolve("swords"), "sword", 2));
         assertEquals(12, countJsonFiles(DATA_DIR.resolve("weapon_attributes")));
-        assertEquals(41 + 12 + 10 - 1, lintClicks());
+        assertEquals(41 + 12 + 11 - 1, lintClicks());
         assertEquals(11, lintBosses(DATA_DIR.resolve("bosses")));
         assertEquals(11, countJsonFiles(DATA_DIR.resolve("loot_table/bosses")));
         for (String chest : FruitLootInjector.CHESTS) {
             assertTrue(Files.exists(DATA_DIR.resolve("loot_table/chests/" + chest + ".json")), "no loot for chest " + chest);
         }
         assertEquals(11, countJsonFiles(ASSETS_DIR.resolve("geo/boss")));
-        assertEquals(10, countJsonFiles(ASSETS_DIR.resolve("geo/form")));
+        assertEquals(11, countJsonFiles(ASSETS_DIR.resolve("geo/form")));
 
         JsonObject dragonObj = GSON.fromJson(Files.readString(DATA_DIR.resolve("fruits/dragon.json"), StandardCharsets.UTF_8), JsonObject.class);
         FruitDef dragon = FruitDef.fromJson("dragon", dragonObj);

@@ -48,6 +48,13 @@ final class BoneMesh {
         return out;
     }
 
+    /** For a model without a glow mask. */
+    static Map<GeoBone, BoneMesh> bake(BakedGeoModel model) {
+        Map<GeoBone, BoneMesh> out = new IdentityHashMap<>();
+        bake(model.topLevelBones(), new Skin(1, 1, new byte[]{BASE}), out);
+        return out;
+    }
+
     private static void bake(List<GeoBone> bones, Skin skin, Map<GeoBone, BoneMesh> out) {
         for (GeoBone bone : bones) {
             FloatArrayList base = new FloatArrayList();

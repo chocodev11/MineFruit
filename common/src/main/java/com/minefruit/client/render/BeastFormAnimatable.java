@@ -45,6 +45,9 @@ public class BeastFormAnimatable implements GeoReplacedEntity {
         controllers.add(new AnimationController<>(this, "action", 0, state -> PlayState.STOP)
                 .triggerableAnim("cast_0", CAST_0)
                 .triggerableAnim("cast_1", CAST_1)
+                .triggerableAnim("cast_2", CAST_1)
+                .triggerableAnim("cast_3", CAST_1)
+                .triggerableAnim("cast_4", CAST_0)
                 .triggerableAnim("click_0", CLICK_0)
                 .triggerableAnim("click_1", CLICK_1)
                 .triggerableAnim("click_2", CLICK_2));

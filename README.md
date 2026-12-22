@@ -39,7 +39,7 @@ Hold a fruit and you have its five skills. Everything is found, fought for, trad
 ## Features
 
 - **41 fruits in five rarities.** Each has five skills and its own left click combo. Some also give a passive trait, such as walking on water, climbing walls or taking no fall damage.
-- **9 beast forms.** Dragon, Kitsune, Phoenix, T-Rex, Tiger, Yeti, Mammoth, Eagle and Buddha replace your body and your skills. The dragon has a western and an eastern shape.
+- **10 beast forms.** Dragon, Kitsune, Venom, Phoenix, T-Rex, Tiger, Yeti, Mammoth, Eagle and Buddha replace your body and your attacks. The dragon has a western and an eastern shape.
 - **12 fighting styles.** Fight with an empty hand and unlock stronger styles by training the ones before them.
 - **12 swords.** Each has two or three skills. They work with vanilla combat and support Better Combat.
 - **11 bosses.** Each guards one kind of vanilla structure and gains health for every extra player nearby. Everybody who deals at least 10% of the damage gets loot.

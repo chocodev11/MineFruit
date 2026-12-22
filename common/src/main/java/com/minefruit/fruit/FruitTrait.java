@@ -27,7 +27,8 @@ public enum FruitTrait {
     FIREPROOF(MobEffects.FIRE_RESISTANCE, 0),
     SWIFT(MobEffects.MOVEMENT_SPEED, 1),
     HIGH_JUMP(MobEffects.JUMP, 1),
-    NIGHT_EYES(MobEffects.NIGHT_VISION, 0);
+    NIGHT_EYES(MobEffects.NIGHT_VISION, 0),
+    POISON_PROOF;
 
     private static final int EFFECT_INTERVAL = 10;
     private static final int REGROW_INTERVAL = 80;
@@ -47,7 +48,8 @@ public enum FruitTrait {
             Map.entry(FruitId.EAGLE, List.of(SOFT_LANDING)),
             Map.entry(FruitId.SPIDER, List.of(WALL_CLIMB)),
             Map.entry(FruitId.DARK, List.of(NIGHT_EYES)),
-            Map.entry(FruitId.SHADOW, List.of(NIGHT_EYES))
+            Map.entry(FruitId.SHADOW, List.of(NIGHT_EYES)),
+            Map.entry(FruitId.VENOM, List.of(POISON_PROOF))
     );
 
     private final Holder<MobEffect> effect;
@@ -109,6 +111,8 @@ public enum FruitTrait {
             if (player.getKnownMovement().y > -0.2) {
                 player.resetFallDistance();             // only the client knows that it is sliding down a wall
             }
+        } else if (this == POISON_PROOF) {
+            player.removeEffect(MobEffects.POISON);
         } else if (this == ICE_WALK || this == MAGMA_WALK) {
             SurfaceWalk.tick(player, this == MAGMA_WALK);
         }
