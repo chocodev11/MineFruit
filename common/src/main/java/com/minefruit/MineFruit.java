@@ -78,6 +78,8 @@ public final class MineFruit {
                 SkillEngine.sendCooldowns(player);
                 FormManager.restoreOnJoin(player);
                 FormManager.syncAllTo(player);
+                HakiManager.syncLooksTo(player);
+                HakiManager.syncDodges(player, false);
             }
         });
 
@@ -106,6 +108,7 @@ public final class MineFruit {
         PlayerEvent.PLAYER_QUIT.register(player -> {
             PvpManager.handleQuit(player);
             SkillEngine.clearPlayer(player);
+            HakiManager.forgetLook(player.getUUID());
         });
 
         EntityEvent.LIVING_HURT.register((entity, source, amount) -> {

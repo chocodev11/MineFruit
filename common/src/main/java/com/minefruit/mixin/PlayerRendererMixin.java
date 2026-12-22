@@ -6,8 +6,10 @@ import com.minefruit.client.render.BeastFormRenderer;
 import com.minefruit.client.render.ClientFormCache;
 import com.minefruit.client.render.MouthBladeLayer;
 import com.minefruit.client.render.MultiBlade;
+import com.minefruit.client.render.SenseEyes;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -25,6 +27,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     @Unique
     private EntityRendererProvider.Context minefruit$rendererCtx;
+    @Unique
+    private ArmamentHakiLayer minefruit$haki;
 
     private PlayerRendererMixin(EntityRendererProvider.Context context, PlayerModel<AbstractClientPlayer> model, float shadowRadius) {
         super(context, model, shadowRadius);
@@ -33,8 +37,18 @@ public abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractC
     @Inject(method = "<init>", at = @At("TAIL"))
     private void minefruit$onInit(EntityRendererProvider.Context context, boolean useSlimModel, CallbackInfo ci) {
         this.minefruit$rendererCtx = context;
-        this.addLayer(new ArmamentHakiLayer((PlayerRenderer) (Object) this));
+        this.minefruit$haki = new ArmamentHakiLayer((PlayerRenderer) (Object) this, context, useSlimModel);
+        this.addLayer(this.minefruit$haki);
+        this.addLayer(new SenseEyes((PlayerRenderer) (Object) this));
         this.addLayer(new MouthBladeLayer((PlayerRenderer) (Object) this));
+    }
+
+    @Inject(method = "renderHand", cancellable = true, at = @At(value = "INVOKE", ordinal = 0,
+            target = "Lnet/minecraft/client/model/geom/ModelPart;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V"))
+    private void minefruit$coatHand(PoseStack poseStack, MultiBufferSource buffer, int light, AbstractClientPlayer player, ModelPart arm, ModelPart sleeve, CallbackInfo ci) {
+        if (this.minefruit$haki.renderHand(poseStack, buffer, light, player, arm)) {
+            ci.cancel();
+        }
     }
 
     @Inject(method = "getArmPose", at = @At("HEAD"), cancellable = true)

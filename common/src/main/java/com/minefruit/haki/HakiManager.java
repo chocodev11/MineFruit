@@ -2,9 +2,14 @@ package com.minefruit.haki;
 
 import com.minefruit.data.BloxSavedData;
 import com.minefruit.data.PlayerData;
+import com.minefruit.fx.FxParticles;
+import com.minefruit.net.DodgePayload;
+import com.minefruit.net.HakiLookPayload;
 import com.minefruit.net.ModNetworking;
 import com.minefruit.pvp.PvpManager;
+import dev.architectury.networking.NetworkManager;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -34,6 +39,7 @@ public final class HakiManager {
     private static final int OBS_BASE_DODGES = 2; // and one more with every tier
     private static final int OBS_DODGE_TICKS = 5; // one sidestep avoids everything that lands this close together
     private static final long OBS_WINDOW_TICKS = 600L; // 30s
+    private static final double SEEN_FROM = 64.0;
     private static final long CON_COOLDOWN_TICKS = 2400L; // 120s
     private static final long CON_BUFF_TICKS = 100L; // 5s
 
@@ -43,6 +49,7 @@ public final class HakiManager {
     private static final Map<UUID, Dodges> OBS_DODGES = new HashMap<>();
     private static final Map<UUID, Long> CON_READY_TICK = new HashMap<>();
     private static final Map<UUID, Long> CON_BUFF_UNTIL = new HashMap<>();
+    private static final Map<UUID, HakiLookPayload> LOOKS = new HashMap<>();       // what the clients know
 
     private HakiManager() {
     }
@@ -97,6 +104,8 @@ public final class HakiManager {
                 saved.markChanged();
                 player.displayClientMessage(Component.translatable(
                         data.obsActive ? "message.minefruit.obs_on" : "message.minefruit.obs_off").withStyle(ChatFormatting.AQUA), true);
+                player.serverLevel().playSound(null, player.blockPosition(), data.obsActive ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.AMETHYST_BLOCK_CHIME,
+                        SoundSource.PLAYERS, 1.0f, data.obsActive ? 1.5f : 0.6f);
             }
             case TYPE_ARM -> {
                 if (data.armTier <= 0) {
@@ -135,6 +144,47 @@ public final class HakiManager {
             }
         }
         ModNetworking.syncPlayerData(player, data);
+    }
+
+    public static void setColor(ServerPlayer player, int color) {
+        BloxSavedData saved = BloxSavedData.get(player.server);
+        PlayerData data = saved.getOrCreate(player.getUUID());
+        data.armColor = HakiColor.of(color).ordinal();
+        saved.markChanged();
+        showLook(player, data);
+    }
+
+    /** Tells everybody how the Ironward Aura of a player looks, if that is news. */
+    public static void showLook(ServerPlayer player, PlayerData data) {
+        HakiLookPayload look = HakiLookPayload.of(player.getUUID(), data);
+        if (!look.equals(LOOKS.put(player.getUUID(), look))) {
+            NetworkManager.sendToPlayers(player.server.getPlayerList().getPlayers(), look);
+        }
+    }
+
+    public static void syncLooksTo(ServerPlayer viewer) {
+        LOOKS.values().forEach(look -> NetworkManager.sendToPlayer(viewer, look));
+    }
+
+    public static void forgetLook(UUID playerId) {
+        LOOKS.remove(playerId);
+    }
+
+    /** Sparks in the colour of the Ironward Aura where a hit lands. */
+    public static void strikeSparks(ServerPlayer attacker, LivingEntity target) {
+        if (!hasArmament(attacker)) {
+            return;
+        }
+        HakiColor color = HakiColor.of(BloxSavedData.get(attacker.server).getOrCreate(attacker.getUUID()).armColor);
+        ParticleOptions spark = FxParticles.parse("minefruit:spark#%06X@1.3".formatted(color.rgb));
+        Vec3 way = target.position().subtract(attacker.position()).normalize().scale(target.getBbWidth() * 0.5);
+        double x = target.getX() - way.x;
+        double y = target.getY(0.6);
+        double z = target.getZ() - way.z;
+        ServerLevel level = attacker.serverLevel();
+        level.sendParticles(spark, x, y, z, 9, 0.12, 0.2, 0.12, 0.28);
+        level.sendParticles(FxParticles.parse("minefruit:burst#%06X@0.9".formatted(color.rgb)), x, y, z, 1, 0, 0, 0, 0);
+        level.playSound(null, x, y, z, SoundEvents.NETHERITE_BLOCK_HIT, SoundSource.PLAYERS, 0.5f, 0.75f + level.random.nextFloat() * 0.2f);
     }
 
     private static void triggerConqueror(ServerPlayer player) {
@@ -231,16 +281,21 @@ public final class HakiManager {
         }
         OBS_DODGES.put(uuid, new Dodges(fresh ? now : last.windowStart, used + 1, now + OBS_DODGE_TICKS));
 
-        // Sidestep slightly and emit crisp dodge particles.
+        // the image that stays behind has to be taken before the player moves
         ServerLevel level = victim.serverLevel();
+        NetworkManager.sendToPlayers(level.getPlayers(viewer -> viewer != victim && viewer.distanceToSqr(victim) < SEEN_FROM * SEEN_FROM),
+                new DodgePayload(victim.getId(), true, 0, 0));
+        syncDodges(victim, true);
+
+        // Sidestep slightly.
         Vec3 right = victim.getLookAngle().cross(new Vec3(0, 1, 0));
         if (right.lengthSqr() > 1.0e-4) {
             Vec3 step = right.normalize().scale((used % 2 == 0 ? 1 : -1) * 0.75);
             victim.setDeltaMovement(step.x, 0.15, step.z);
             victim.hurtMarked = true;
         }
-        level.sendParticles(ParticleTypes.CLOUD, victim.getX(), victim.getY() + 1.0, victim.getZ(), 10, 0.3, 0.5, 0.3, 0.05);
         level.playSound(null, victim.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.5f, 1.8f);
+        level.playSound(null, victim.blockPosition(), SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.PLAYERS, 0.6f, 1.6f);
         data.obsXp++;
         BloxSavedData.get(server).markChanged();
         if (data.obsTier < 3 && data.obsXp >= data.obsTier * 50) {
@@ -255,6 +310,15 @@ public final class HakiManager {
     /** Dodges of a tier until they all come back at once. */
     public static int dodges(int obsTier) {
         return OBS_BASE_DODGES + obsTier;
+    }
+
+    /** Tells a player how many dodges are used up. */
+    public static void syncDodges(ServerPlayer player, boolean stepped) {
+        Dodges last = OBS_DODGES.get(player.getUUID());
+        if (last != null) {
+            int refill = (int) Math.max(0L, last.windowStart + OBS_WINDOW_TICKS - player.server.overworld().getGameTime());
+            NetworkManager.sendToPlayer(player, new DodgePayload(player.getId(), stepped, last.used, refill));
+        }
     }
 
     public static boolean isDodging(ServerPlayer player) {
@@ -273,5 +337,6 @@ public final class HakiManager {
         OBS_DODGES.clear();
         CON_READY_TICK.clear();
         CON_BUFF_UNTIL.clear();
+        LOOKS.clear();
     }
 }

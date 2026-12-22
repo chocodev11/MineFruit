@@ -21,6 +21,9 @@
 - The knock-ups of one skill no longer add up on players, who were thrown 25 blocks up and lost most of their health in the fall
 - Projectiles aimed at the head of a player no longer fly through
 - The Farsight Aura only dodges attacks, gives one more dodge with each tier, and also avoids the knockback
+- The Ironward Aura has a new look with shaders of its own: black metal with arcs and a glow that spreads from the fists, flares up with every strike and trails behind you when you dash. Each tier covers more, up to armor and weapon, everybody sees it, and there are eight colors in the menu. The last tier comes on with white wind and a burst of flames in your color, which then keep burning low around you
+- The Farsight Aura has a look of its own as well: a wave lights up whoever it reaches, enemies are red and all others blue even behind walls, the world turns paler around them, your eyes glow for other players, and a dodge leaves an image of you behind. The HUD shows the dodges you have left
+- The effects of both auras follow the video settings of the game: Graphics decides how much detail they have, Particles how many embers, and Hide Lightning Flashes and Distortion Effects in the accessibility settings weaken the flashes and the color of the world
 - Skill effects are no longer hidden behind the ground with Fabulous graphics on NeoForge
 - The HUD takes far fewer draw calls, which cost more time than everything else in the mod
 - Effects no longer draw the parts that nobody can see, and their textures are coloured before the first cast

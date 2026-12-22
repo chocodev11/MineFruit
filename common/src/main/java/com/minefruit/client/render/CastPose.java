@@ -39,6 +39,8 @@ public final class CastPose {
             Map.entry("pull", new Pose(true, false, k(0, -88, 20, 10, -88, -20, -10, 0), k(3, -92, 32, 10, -92, -32, -10, 0), k(7, -48, -34, 16, -48, 34, -16, 0), k(16, -44, -32, 16, -44, 32, -16, 0))),
             Map.entry("power", new Pose(false, true, k(0, -70, -52, 0, -70, 52, 0, 0, 0, 0), k(5, -84, -58, 0, -84, 58, 0, 0, 0, 0), k(7, 14, 0, 52, 14, 0, -52, 0, -16, 16), k(18, 10, 0, 46, 10, 0, -46, 0, -14, 14))),
             Map.entry("snap", new Pose(false, false, k(0, -60, -20, 0, 10, 0, -10, 0), k(2, -138, -38, 0, 14, 0, -12, -10), k(10, -134, -38, 0, 12, 0, -10, -8))),
+            Map.entry("clench", new Pose(false, false, k(0, -30, -10, 8, 8, 0, -8, 8), k(4, -88, -46, 4, 18, 0, -14, 16), k(10, -96, -50, 4, 20, 0, -16, 18), k(13, 24, 0, 30, 16, 0, -26, -10),
+                    k(22, 12, 0, 16, 10, 0, -14, -4))),
             Map.entry("kick", new Pose(false, true, k(0, 10, 0, 30, -30, 0, -30, -20, 46, -10), k(2, 14, 0, 40, -40, 0, -40, -26, 54, -14), k(5, 40, 0, 46, -64, 0, -30, 30, -108, 12), k(8, 40, 0, 46, -64, 0, -30, 30, -104, 12), k(15, 20, 0, 30, -30, 0, -20, 10, -20, 6))));
 
     private static final Map<UUID, Running> RUNNING = new HashMap<>();
@@ -56,8 +58,14 @@ public final class CastPose {
             return;
         }
         SwingPose.stop(player.getUUID());
+        HakiLooks.strike(player.getUUID());
         RUNNING.put(player.getUUID(), new Running(pose, player.tickCount));
         player.yBodyRot = player.getYHeadRot();
+    }
+
+    static boolean busy(UUID id, float age) {
+        Running now = RUNNING.get(id);
+        return now != null && age - now.start < now.pose.length();
     }
 
     static void stop(UUID id) {

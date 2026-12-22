@@ -1,6 +1,7 @@
 package com.minefruit.client.fx;
 
 import com.minefruit.MineFruit;
+import com.minefruit.client.render.HakiLooks;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -43,5 +44,6 @@ public final class FxAssets extends SimplePreparableReloadListener<FxAssets.Load
     protected void apply(Loaded loaded, ResourceManager manager, ProfilerFiller profiler) {
         FxTextures.use(loaded.sheets);
         FxModels.use(loaded.models);
+        HakiLooks.reload();
     }
 }

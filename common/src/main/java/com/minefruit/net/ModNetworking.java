@@ -29,6 +29,8 @@ public final class ModNetworking {
             NetworkManager.registerS2CPayloadType(SyncCooldownPayload.TYPE, SyncCooldownPayload.CODEC);
             NetworkManager.registerS2CPayloadType(BountyTopPayload.TYPE, BountyTopPayload.CODEC);
             NetworkManager.registerS2CPayloadType(FormPayload.TYPE, FormPayload.CODEC);
+            NetworkManager.registerS2CPayloadType(HakiLookPayload.TYPE, HakiLookPayload.CODEC);
+            NetworkManager.registerS2CPayloadType(DodgePayload.TYPE, DodgePayload.CODEC);
             NetworkManager.registerS2CPayloadType(PlayAnimPayload.TYPE, PlayAnimPayload.CODEC);
             NetworkManager.registerS2CPayloadType(FxPayload.TYPE, FxPayload.CODEC);
             NetworkManager.registerS2CPayloadType(FxStopPayload.TYPE, FxStopPayload.CODEC);
@@ -91,6 +93,13 @@ public final class ModNetworking {
                     }
                 }));
 
+        NetworkManager.registerReceiver(NetworkManager.Side.C2S, SetHakiColorPayload.TYPE, SetHakiColorPayload.CODEC,
+                (payload, context) -> context.queue(() -> {
+                    if (context.getPlayer() instanceof ServerPlayer player) {
+                        HakiManager.setColor(player, payload.color());
+                    }
+                }));
+
         NetworkManager.registerReceiver(NetworkManager.Side.C2S, TogglePvpPayload.TYPE, TogglePvpPayload.CODEC,
                 (payload, context) -> context.queue(() -> {
                     if (context.getPlayer() instanceof ServerPlayer player) {
@@ -130,6 +139,7 @@ public final class ModNetworking {
     public static void syncPlayerData(ServerPlayer player, PlayerData data) {
         data.dirty = false;
         NetworkManager.sendToPlayer(player, SyncPlayerDataPayload.from(data));
+        HakiManager.showLook(player, data);
     }
 
     public static void flushDirty(MinecraftServer server) {

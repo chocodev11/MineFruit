@@ -3,10 +3,12 @@ package com.minefruit.client;
 import com.minefruit.client.Ui.Size;
 import com.minefruit.client.fx.FxTextures;
 import com.minefruit.client.render.ClientFormCache;
+import com.minefruit.client.render.Senses;
 import com.minefruit.data.MineFruitConfig;
 import com.minefruit.data.ModComponents;
 import com.minefruit.fruit.FruitId;
 import com.minefruit.fruit.FruitItem;
+import com.minefruit.haki.HakiManager;
 import com.minefruit.sword.BloxSwordItem;
 import dev.architectury.event.events.client.ClientGuiEvent;
 import net.minecraft.Util;
@@ -112,18 +114,27 @@ public final class MineFruitHud {
 
         int y = top + 37;
         if (ClientState.armActive) {
-            y = aura(g, "armor", left, y);
+            y = aura(g, "armor", left, y, 0);
         }
         if (ClientState.obsActive) {
-            aura(g, "sense", left, y);
+            aura(g, "sense", left, y, HakiManager.dodges(ClientState.obsTier));
         }
     }
 
-    /** Name of an aura, only while it is switched on. */
-    private static int aura(GuiGraphics g, String name, int x, int y) {
+    /** Name of an aura, only while it is switched on, and a dot for every dodge it has. Used ones fill up again. */
+    private static int aura(GuiGraphics g, String name, int x, int y, int dodges) {
         Component label = Component.translatable("aura.minefruit." + name);
-        Ui.row(g, x, y, Ui.width(label, Size.SMALL) + 16, 13);
+        int width = Ui.width(label, Size.SMALL);
+        Ui.row(g, x, y, width + 16 + (dodges == 0 ? 0 : dodges * 7 + 3), 13);
         Ui.text(g, label, x + 8, y + 2, Size.SMALL, Ui.WHITE);
+        for (int i = 0; i < dodges; i++) {
+            int dot = x + width + 13 + i * 7;
+            boolean left = i < dodges - ClientState.dodgesUsed();
+            Ui.round(g, dot, y + 4, 5, 5, left ? 0xFF000000 | Senses.COLOR : 0x38FFFFFF);
+            if (!left) {
+                Ui.roundPart(g, dot, y + 4, 5, 5, ClientState.dodgeRefill(), 0x90000000 | Senses.COLOR);
+            }
+        }
         return y + 16;
     }
 

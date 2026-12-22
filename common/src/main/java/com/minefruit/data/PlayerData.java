@@ -38,6 +38,9 @@ public final class PlayerData {
 
     public boolean obsActive = false;
     public boolean armActive = false;
+    /** Position in HakiColor. */
+    public int armColor = 0;
+
     /** Whether the player takes part in PvP. */
     public boolean pvp = true;
 
@@ -148,6 +151,7 @@ public final class PlayerData {
             tag.put("survival", survival);
         }
 
+        tag.putInt("armColor", armColor);
         tag.putBoolean("pvp", pvp);
         tag.putLong("bounty", bounty);
         tag.putString("rank", rank);
@@ -208,6 +212,7 @@ public final class PlayerData {
             data.survival = tag.getCompound("survival");
         }
 
+        data.armColor = tag.getInt("armColor");
         data.pvp = !tag.contains("pvp") || tag.getBoolean("pvp");
         data.bounty = Math.max(0L, tag.getLong("bounty"));
         String savedRank = tag.getString("rank");

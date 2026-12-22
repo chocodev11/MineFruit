@@ -1,10 +1,12 @@
 package com.minefruit.client;
 
 import com.minefruit.client.render.ClientFormCache;
+import com.minefruit.client.render.HakiLooks;
 import com.minefruit.net.BountyTopPayload;
 import com.minefruit.net.SyncCooldownPayload;
 import com.minefruit.net.SyncPlayerDataPayload;
 import com.minefruit.skill.CooldownTracker;
+import net.minecraft.Util;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -37,6 +39,9 @@ public final class ClientState {
     public static int skyTier = 0;
     public static boolean obsActive = false;
     public static boolean armActive = false;
+    private static int dodgesUsed = 0;
+    private static long dodgesFrom = 0L;            // the used dodges come back all at once between these two times
+    private static long dodgesUntil = 0L;
 
     public static boolean pvp = true;
     public static long bounty = 0L;
@@ -70,6 +75,24 @@ public final class ClientState {
         pvp = p.pvp();
         bounty = p.bounty();
         rank = p.rank();
+    }
+
+    public static void applyDodges(int used, int refillTicks) {
+        long now = Util.getMillis();
+        if (now >= dodgesUntil) {
+            dodgesFrom = now;
+        }
+        dodgesUsed = used;
+        dodgesUntil = now + refillTicks * 50L;
+    }
+
+    public static int dodgesUsed() {
+        return Util.getMillis() < dodgesUntil ? dodgesUsed : 0;
+    }
+
+    /** How much of the wait for the used dodges is over, from 0 to 1. */
+    public static float dodgeRefill() {
+        return (Util.getMillis() - dodgesFrom) / (float) Math.max(1L, dodgesUntil - dodgesFrom);
     }
 
     public static void applyCooldown(SyncCooldownPayload p) {
@@ -120,11 +143,13 @@ public final class ClientState {
         skyTier = 0;
         obsActive = false;
         armActive = false;
+        dodgesUntil = 0L;
         pvp = true;
         bounty = 0L;
         rank = "Rookie";
         bountyTop = List.of();
         COOLDOWNS.clear();
         ClientFormCache.clear();
+        HakiLooks.clear();
     }
 }

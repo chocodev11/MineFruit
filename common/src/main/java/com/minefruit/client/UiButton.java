@@ -11,9 +11,9 @@ import net.minecraft.util.Mth;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
-/** Button of the menu in one of four looks, with a short fade on hover and selection. */
+/** Button of the menu in one of five looks, with a short fade on hover and selection. */
 public final class UiButton extends AbstractButton {
-    public enum Look { TAB, PILL, TILE, SWITCH }
+    public enum Look { TAB, PILL, TILE, SWITCH, DOT }
 
     private final Look look;
     private final Runnable action;
@@ -81,6 +81,11 @@ public final class UiButton extends AbstractButton {
                 Ui.round(g, x, y, width, height, Ui.alpha(accent, on));
                 int knob = height - 4;
                 Ui.round(g, x + 2 + Math.round((width - 4 - knob) * on), y + 2, knob, knob, active ? 0xFFFFFFFF : Ui.FAINT);
+            }
+            case DOT -> {
+                Ui.round(g, x, y, width, height, Ui.alpha(0xFFFFFF, Math.max(on, 0.45f * hover)));
+                Ui.round(g, x + 1, y + 1, width - 2, height - 2, Ui.INK);
+                Ui.round(g, x + 2, y + 2, width - 4, height - 4, Ui.alpha(accent, active ? 1.0f : 0.3f));
             }
         }
     }

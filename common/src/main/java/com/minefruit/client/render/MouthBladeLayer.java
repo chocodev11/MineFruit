@@ -35,8 +35,10 @@ public class MouthBladeLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         poseStack.mulPose(Axis.ZP.rotationDegrees(82.0f));
         poseStack.scale(SIZE, SIZE, SIZE);
         poseStack.translate(0.0f, GRIP, 0.0f);
+        HakiBlade.hold(player, stack);
         Minecraft.getInstance().getItemRenderer().renderStatic(MultiBlade.single(stack, 2), ItemDisplayContext.NONE, packedLight,
                 OverlayTexture.NO_OVERLAY, poseStack, buffer, player.level(), player.getId());
+        HakiBlade.release();
         poseStack.popPose();
     }
 }

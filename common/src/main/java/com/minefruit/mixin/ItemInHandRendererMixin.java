@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.minefruit.client.render.ClientFormCache;
+import com.minefruit.client.render.HakiBlade;
 import com.minefruit.client.render.MultiBlade;
 import com.minefruit.client.render.SwingPose;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -51,6 +52,18 @@ public abstract class ItemInHandRendererMixin {
     private ItemStack minefruit$oneBladePerHand(ItemStack stack, LivingEntity entity, ItemStack held, ItemDisplayContext context, boolean leftArm,
                                                 PoseStack poseStack, MultiBufferSource buffer, int light) {
         return MultiBlade.inHand(entity, stack, leftArm);
+    }
+
+    @Inject(method = "renderItem", at = @At("HEAD"))
+    private void minefruit$coatBlade(LivingEntity entity, ItemStack stack, ItemDisplayContext context, boolean leftArm, PoseStack poseStack,
+                                     MultiBufferSource buffer, int light, CallbackInfo ci) {
+        HakiBlade.hold(entity, stack);
+    }
+
+    @Inject(method = "renderItem", at = @At("RETURN"))
+    private void minefruit$bladeDone(LivingEntity entity, ItemStack stack, ItemDisplayContext context, boolean leftArm, PoseStack poseStack,
+                                     MultiBufferSource buffer, int light, CallbackInfo ci) {
+        HakiBlade.release();
     }
 
     @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getOffhandItem()Lnet/minecraft/world/item/ItemStack;"))

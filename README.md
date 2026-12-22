@@ -87,8 +87,8 @@ Item tooltips list where each fruit, sword and scroll comes from. Creative mode 
 | Left click | Combo attacks. Sneak and click to mine as usual |
 | `Q` | Dash. Sneak + `Q`, or `Q` with any other item in hand, still drops the item |
 | Jump in mid-air | Sky Jump, once learned from a manual |
-| `G` | Ironward Aura: 25 / 50 / 75% more damage by tier, and your melee hits reach elemental fruit users |
-| `H` | Farsight Aura: outlines nearby creatures and dodges 3, 4 or 5 attacks every 30 seconds by tier |
+| `G` | Ironward Aura: 25 / 50 / 75% more damage by tier, and your melee hits reach elemental fruit users. It turns your arms, then your weapon and at the last tier all of you into black metal, in one of eight colors from the aura tab of the menu. The last tier comes on with a burst of flames and keeps burning low around you. |
+| `H` | Farsight Aura: a wave runs out from you and shows everybody within 32 blocks through walls, enemies in red and all others in blue, while the world around them loses some of its color. It also dodges 3, 4 or 5 attacks every 30 seconds by tier, and the dots in the HUD show how many are left |
 | `B` | Sovereign Aura: weakens everything around you and doubles your damage for 5 seconds |
 | `K` | Menu with stats, styles, auras, the bounty ranking and your PvP switch |
 | `Left Alt` | Lock the follow camera, hold and scroll to zoom |

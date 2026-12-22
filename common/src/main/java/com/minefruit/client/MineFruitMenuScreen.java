@@ -2,11 +2,14 @@ package com.minefruit.client;
 
 import com.minefruit.client.Ui.Size;
 import com.minefruit.client.UiButton.Look;
+import com.minefruit.client.render.HakiLooks;
+import com.minefruit.haki.HakiColor;
 import com.minefruit.haki.HakiManager;
 import com.minefruit.level.StatMath;
 import com.minefruit.net.AllocateStatPayload;
 import com.minefruit.net.BountyTopPayload;
 import com.minefruit.net.RequestBountyTopPayload;
+import com.minefruit.net.SetHakiColorPayload;
 import com.minefruit.net.SetStylePayload;
 import com.minefruit.net.ToggleHakiPayload;
 import com.minefruit.net.TogglePvpPayload;
@@ -91,6 +94,13 @@ public class MineFruitMenuScreen extends Screen {
                     () -> NetworkManager.sendToServer(new ToggleHakiPayload(type)))
                     .selectedWhen(() -> index == 0 ? ClientState.armActive : index == 1 && ClientState.obsActive));
         }
+        HakiColor[] colors = HakiColor.values();
+        for (int i = 0; i < colors.length; i++) {
+            final HakiColor color = colors[i];
+            page(2, new UiButton(Look.DOT, inner + innerWidth - 8 - (colors.length - i) * 14 + 2, auraY(0) + 34, 12, 12, Component.translatable(color.key()),
+                    () -> NetworkManager.sendToServer(new SetHakiColorPayload(color.ordinal())))
+                    .accent(color.rgb).selectedWhen(() -> HakiLooks.get(minecraft.player.getUUID()).color() == color));
+        }
         page(3, new UiButton(Look.SWITCH, inner + innerWidth - 28, top + 12, 28, 14, Component.literal("PvP"),
                 () -> NetworkManager.sendToServer(new TogglePvpPayload())).selectedWhen(() -> ClientState.pvp));
         updateWidgets();
@@ -132,6 +142,7 @@ public class MineFruitMenuScreen extends Screen {
         for (int i = 0; i < tiers.length; i++) {
             pages.get(2).get(i).active = tiers[i] > 0;
         }
+        pages.get(2).subList(tiers.length, pages.get(2).size()).forEach(b -> b.active = ClientState.armTier > 0);
         for (int i = 0; i < StyleId.ALL.size(); i++) {
             pages.get(1).get(i).active = ClientState.unlockedStyles.containsKey(StyleId.ALL.get(i).id);
         }

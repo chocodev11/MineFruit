@@ -9,11 +9,16 @@ import com.minefruit.client.render.BloxBossRenderer;
 import com.minefruit.client.render.CastPose;
 import com.minefruit.client.render.ClientFormCache;
 import com.minefruit.client.render.FemmeSaouleRenderer;
+import com.minefruit.client.render.HakiLooks;
+import com.minefruit.client.render.HakiShaders;
+import com.minefruit.client.render.Senses;
 import com.minefruit.client.render.SwingPose;
 import com.minefruit.net.BountyTopPayload;
+import com.minefruit.net.DodgePayload;
 import com.minefruit.net.FormPayload;
 import com.minefruit.net.FxPayload;
 import com.minefruit.net.FxStopPayload;
+import com.minefruit.net.HakiLookPayload;
 import com.minefruit.net.PlayAnimPayload;
 import com.minefruit.net.SaouleLinePayload;
 import com.minefruit.net.SyncCooldownPayload;
@@ -43,6 +48,7 @@ public final class MineFruitClient {
         EntityRendererRegistry.register(ModEntities.FEMME_SAOULE, FemmeSaouleRenderer::new);
         ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, new FxAssets(), MineFruit.id("fx"));
         FxParticle.init();
+        HakiShaders.init();
         ModKeybinds.init();
         MineFruitHud.init();
 
@@ -54,6 +60,10 @@ public final class MineFruitClient {
                 (payload, context) -> context.queue(() -> ClientState.bountyTop = payload.entries()));
         NetworkManager.registerReceiver(NetworkManager.Side.S2C, FormPayload.TYPE, FormPayload.CODEC,
                 (payload, context) -> context.queue(() -> ClientFormCache.setForm(payload.playerId(), payload.formId())));
+        NetworkManager.registerReceiver(NetworkManager.Side.S2C, HakiLookPayload.TYPE, HakiLookPayload.CODEC,
+                (payload, context) -> context.queue(() -> HakiLooks.set(payload)));
+        NetworkManager.registerReceiver(NetworkManager.Side.S2C, DodgePayload.TYPE, DodgePayload.CODEC,
+                (payload, context) -> context.queue(() -> Senses.dodge(payload)));
         NetworkManager.registerReceiver(NetworkManager.Side.S2C, PlayAnimPayload.TYPE, PlayAnimPayload.CODEC,
                 (payload, context) -> context.queue(() -> {
                     Minecraft mc = Minecraft.getInstance();
@@ -88,6 +98,7 @@ public final class MineFruitClient {
             }
         });
         ClientTickEvent.CLIENT_POST.register(FxRenderer::tick);
+        ClientTickEvent.CLIENT_POST.register(HakiLooks::tick);
         ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> {
             ClientState.reset();
             FxRenderer.clear();

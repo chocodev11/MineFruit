@@ -84,11 +84,16 @@ public final class SwingPose {
             return;
         }
         CastPose.stop(player.getUUID());
+        HakiLooks.strike(player.getUUID());
         Swing last = running(player.getUUID(), player.tickCount);
         float cut = last == null ? 0 : player.tickCount - last.start;
         Swing before = last == null ? null : new Swing(last.stroke, last.start, last.length, null, 0);
         RUNNING.put(player.getUUID(), new Swing(stroke, player.tickCount, ticks, before, cut));
         player.yBodyRot = player.getYHeadRot();
+    }
+
+    static boolean busy(UUID id, float age) {
+        return running(id, age) != null;
     }
 
     static void stop(UUID id) {

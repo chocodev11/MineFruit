@@ -3,8 +3,10 @@ package com.minefruit.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.minefruit.fruit.FruitTrait;
+import com.minefruit.haki.HakiManager;
 import com.minefruit.level.StatMath;
 import com.minefruit.skill.SkillEngine;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -29,6 +31,13 @@ public abstract class LivingEntityMixin {
             return amount;
         }
         return StatMath.applyCombatScaling((LivingEntity) (Object) this, source, amount);
+    }
+
+    @Inject(method = "hurt", at = @At("RETURN"))
+    private void minefruit$hakiSparks(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValue() && source.getEntity() instanceof ServerPlayer attacker && attacker == source.getDirectEntity()) {
+            HakiManager.strikeSparks(attacker, (LivingEntity) (Object) this);
+        }
     }
 
     @WrapOperation(method = "getDamageAfterArmorAbsorb", at = @At(value = "INVOKE",
