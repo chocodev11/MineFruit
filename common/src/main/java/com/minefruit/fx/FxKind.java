@@ -10,7 +10,9 @@ public enum FxKind {
     /** Spikes of light (and ink) shooting out of a point. */
     STREAKS,
     /** One spinning sprite lying in any plane: wind swirls, halos, gates. */
-    DISC;
+    DISC,
+    /** Shakes the view: size is how far it is felt, width how many degrees. */
+    SHAKE;
 
     /** Effects that ride on the caster even when the rest of the layer set stays where it was cast. */
     public boolean attached() {

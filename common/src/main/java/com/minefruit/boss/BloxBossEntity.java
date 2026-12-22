@@ -67,6 +67,8 @@ public class BloxBossEntity extends Monster implements GeoEntity {
     private final Map<UUID, Double> damageByPlayer = new HashMap<>();
     private double totalDamageTaken = 0.0;
     private boolean initialized = false;
+    private int ruinPhase = 0;
+    private ArenaRuin ruin;
 
     public BloxBossEntity(EntityType<? extends Monster> entityType, Level level) {
         super(entityType, level);
@@ -160,6 +162,21 @@ public class BloxBossEntity extends Monster implements GeoEntity {
         setAttr(Attributes.MOVEMENT_SPEED, getBossDef().speed() * 1.15);
     }
 
+    int ruinPhase() {
+        return ruinPhase;
+    }
+
+    /** The hall around the boss begins to fall apart (1) or goes down with everybody in it (2). */
+    void breakArena(int phase) {
+        if (ruin == null) {
+            ruin = ArenaRuin.of(this);
+        }
+        if (ruin != null) {
+            ruinPhase = Math.max(ruinPhase, phase);
+            ruin.begin(phase);
+        }
+    }
+
     /** Turns the whole body, at most by this many degrees. */
     void lookTowards(Vec3 point, float most) {
         Vec3 way = point.subtract(getEyePosition());
@@ -195,6 +212,9 @@ public class BloxBossEntity extends Monster implements GeoEntity {
     @Override
     public void die(DamageSource damageSource) {
         super.die(damageSource);
+        if (ruin != null) {
+            ruin.stop();
+        }
         if (this.level().isClientSide() || !(this.level() instanceof ServerLevel serverLevel)) {
             return;
         }
@@ -236,6 +256,15 @@ public class BloxBossEntity extends Monster implements GeoEntity {
         if (!initialized) {
             applyBossDef(getBossId(), 1);
         }
+        if (ruin == null && ruinPhase > 0 && tickCount % 40 == 0) {
+            ruin = ArenaRuin.of(this);
+            if (ruin != null) {
+                ruin.resume(ruinPhase);
+            }
+        }
+        if (ruin != null) {
+            ruin.tick();
+        }
         if (chasingInWater()) {
             Vec3 way = this.getTarget().position().subtract(this.position());
             if (way.lengthSqr() > 4.0) {
@@ -272,11 +301,13 @@ public class BloxBossEntity extends Monster implements GeoEntity {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("BossId", getBossId());
+        compound.putInt("RuinPhase", ruinPhase);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
+        this.ruinPhase = compound.getInt("RuinPhase");
         String id = compound.getString("BossId");
         if (!id.isEmpty()) {
             this.entityData.set(BOSS_ID, id);

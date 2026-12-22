@@ -1,4 +1,5 @@
 {
+  "arena": "minefruit:fortress_arena",
   "armor": 10,
   "bounty": 1200,
   "damage": 15.0,
@@ -3078,6 +3079,5 @@
   "scale": 1.45,
   "speed": 0.28,
   "structure": "minecraft:fortress",
-  "xp": 380,
-  "arena": "minefruit:fortress_arena"
+  "xp": 380
 }

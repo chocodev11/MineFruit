@@ -1,4 +1,5 @@
 {
+  "arena": "minefruit:monument_arena",
   "armor": 8,
   "bounty": 750,
   "damage": 12.0,
@@ -1384,6 +1385,5 @@
   "scale": 1.45,
   "speed": 0.31,
   "structure": "minecraft:monument",
-  "xp": 260,
-  "arena": "minefruit:monument_arena"
+  "xp": 260
 }

@@ -39,6 +39,7 @@ public final class StructureBossSpawner {
         if (bosses.isEmpty()) {
             return;
         }
+        server.getAllLevels().forEach(RuinSavedData::tick);
         long now = server.overworld().getGameTime();
         BossSavedData saved = BossSavedData.get(server);
 
@@ -60,6 +61,9 @@ public final class StructureBossSpawner {
                         + start.getChunkPos().x + "|" + start.getChunkPos().z;
                 if (!saved.canSpawn(key, now)) {
                     continue;
+                }
+                if (hall != null) {
+                    RuinSavedData.rebuild(level, hall);
                 }
                 BloxBossEntity boss = ModEntities.BLOX_BOSS.get().create(level);
                 if (boss == null) {
@@ -98,6 +102,13 @@ public final class StructureBossSpawner {
     private static StructurePiece hall(StructureStart start) {
         return start.getPieces().stream()
                 .max(Comparator.comparingInt(piece -> piece.getBoundingBox().getXSpan() * piece.getBoundingBox().getZSpan())).orElseThrow();
+    }
+
+    /** The hall of the boss if this place lies in it, or null. */
+    static StructurePiece hallAround(ServerLevel level, BossDef def, BlockPos pos) {
+        StructureStart start = def.arena() == null ? null : startAt(level, def.arena(), pos);
+        StructurePiece hall = start == null ? null : hall(start);
+        return hall != null && hall.getBoundingBox().isInside(pos) ? hall : null;
     }
 
     private static Vec3 middle(ServerLevel level, BloxBossEntity boss, BoundingBox hall) {

@@ -1,4 +1,5 @@
 {
+  "arena": "minefruit:outpost_arena",
   "armor": 5,
   "bounty": 450,
   "damage": 9.0,
@@ -1342,6 +1343,5 @@
   "scale": 1.25,
   "speed": 0.3,
   "structure": "minecraft:pillager_outpost",
-  "xp": 190,
-  "arena": "minefruit:outpost_arena"
+  "xp": 190
 }

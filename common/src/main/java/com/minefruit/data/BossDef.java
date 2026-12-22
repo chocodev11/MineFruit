@@ -22,16 +22,24 @@ public record BossDef(
         String lootTable,
         int xp,
         long bounty,
-        int respawnTicks
+        int respawnTicks,
+        @Nullable Ruin ruin
 ) {
     /**
      * One attack: an animation and the skills it sets off on the way. The boss follows its target until the turn tick and then
-     * strikes where the target stood. Opener moves start the second phase and are played once.
+     * strikes where the target stood. Opener moves are played once, as soon as the health is low enough, and start the second phase.
      */
     public record Move(String id, double min, double max, double hpBelow, int weight, int cooldown, int length, int turn, boolean opener, List<Hit> hits) {
     }
 
     public record Hit(int tick, SkillDef skill) {
+    }
+
+    /**
+     * How the hall breaks. Open: the boss leaves only the floor of it, otherwise the ceiling caves in. The floor is the height of its blocks in
+     * the template; a part that stays is a box (x, y, z twice) or a ball (x, y, z, radius); fall is the hit and the look of what comes down.
+     */
+    public record Ruin(boolean open, int floor, List<int[]> stay, SkillDef fall) {
     }
 
     public static BossDef fromJson(String id, JsonObject obj) {
@@ -68,6 +76,15 @@ public record BossDef(
                     mo.has("opener"),
                     hits));
         }
-        return new BossDef(id, structure, arena, health, armor, damage, speed, scale, nav, moves, lootTable, xp, bounty, respawnTicks);
+        return new BossDef(id, structure, arena, health, armor, damage, speed, scale, nav, moves, lootTable, xp, bounty, respawnTicks,
+                obj.has("ruin") ? ruin(obj.getAsJsonObject("ruin")) : null);
+    }
+
+    private static Ruin ruin(JsonObject obj) {
+        List<int[]> stay = new ArrayList<>();
+        for (JsonElement el : obj.getAsJsonArray("stay")) {
+            stay.add(el.getAsJsonArray().asList().stream().mapToInt(JsonElement::getAsInt).toArray());
+        }
+        return new Ruin(obj.has("open"), obj.get("floor").getAsInt(), stay, SkillDef.fromJson(obj.getAsJsonObject("fall")));
     }
 }

@@ -8,7 +8,7 @@ MineFruit adds 41 fruits that each carry five active skills, along with fighting
 - **10 beast forms**: Dragon, Kitsune, Venom, Phoenix, T-Rex, Tiger, Yeti, Mammoth, Eagle and Buddha
 - **12 fighting styles** for the empty hand, unlocked by training the ones before them
 - **12 swords** with two or three skills each, with support for Better Combat
-- **11 bosses** in vanilla structures and in arenas of their own, from the Jungle Temple to the End City
+- **11 bosses** in vanilla structures and in arenas of their own, from the Jungle Temple to the End City. The four strongest bring theirs down during the fight
 - **Awakening** for 12 fruits at an altar, paid with Fruit Fragments
 - **Auras, dash and sky jump** for dodging, harder hits and movement
 - **Levels and stats** that grow with vanilla experience without spending it

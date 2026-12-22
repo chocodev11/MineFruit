@@ -19,7 +19,9 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Chases the target and plays the boss's own moves: turn and wind up, strike on the beats of the animation, recover. */
 public class BossFightGoal extends Goal {
@@ -28,7 +30,7 @@ public class BossFightGoal extends Goal {
 
     private final BloxBossEntity boss;
     private long[] readyAt = {};
-    private boolean opened;
+    private final Set<Integer> opened = new HashSet<>();
     private int last = -1;
     private int playing = -1;
     private int tick;
@@ -99,6 +101,12 @@ public class BossFightGoal extends Goal {
     private int choose(List<Move> moves, double distance, boolean sees) {
         if (readyAt.length != moves.size()) {
             readyAt = new long[moves.size()];
+            for (int i = 0; i < moves.size() && opened.size() < boss.ruinPhase(); i++) {       // before the world was loaded again
+                if (moves.get(i).opener()) {
+                    opened.add(i);
+                    boss.enrage();
+                }
+            }
         }
         double hp = boss.getHealth() / boss.getMaxHealth();
         long now = boss.level().getGameTime();
@@ -111,7 +119,7 @@ public class BossFightGoal extends Goal {
                 continue;
             }
             if (move.opener()) {
-                if (!opened) {
+                if (!opened.contains(i)) {
                     return i;
                 }
                 continue;
@@ -137,7 +145,7 @@ public class BossFightGoal extends Goal {
         tick = -BLEND;
         aim = target.position();
         if (move.opener()) {
-            opened = true;
+            opened.add(index);
             boss.enrage();
         }
         boss.getNavigation().stop();
@@ -175,6 +183,8 @@ public class BossFightGoal extends Goal {
         Vfx.once(ctx, VfxStep.When.CAST, aimed && primitive == null ? aim : boss.position().add(0, boss.getBbHeight() * 0.45, 0), boss.getLookAngle());
         if (primitive != null) {
             primitive.cast(ctx);
+        } else if (skill.primitive().equals("ruin")) {
+            boss.breakArena(skill.intParam("phase", 1));
         }
     }
 

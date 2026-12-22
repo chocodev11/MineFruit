@@ -1,5 +1,7 @@
 package com.minefruit.client.fx;
 
+import com.minefruit.client.CameraShake;
+import com.minefruit.fx.FxKind;
 import com.minefruit.fx.MeshStep;
 import com.minefruit.net.FxPayload;
 import com.minefruit.net.FxStopPayload;
@@ -31,7 +33,9 @@ public final class FxRenderer {
         }
         enter(now);
         for (MeshStep step : p.steps()) {
-            if (ACTIVE.size() < MAX_ACTIVE) {
+            if (step.kind() == FxKind.SHAKE) {
+                CameraShake.add(p.pos(), step);
+            } else if (ACTIVE.size() < MAX_ACTIVE) {
                 ACTIVE.add(new Fx(now, p, step));
             }
         }
@@ -47,6 +51,9 @@ public final class FxRenderer {
 
     public static void tick(Minecraft mc) {
         enter(mc.level);
+        if (!mc.isPaused()) {
+            CameraShake.tick();
+        }
         if (!ACTIVE.isEmpty() && !mc.isPaused()) {
             ACTIVE.removeIf(fx -> !fx.tick(level));
         }
@@ -55,6 +62,7 @@ public final class FxRenderer {
     private static void enter(ClientLevel now) {
         if (now != level) {
             ACTIVE.clear();
+            CameraShake.clear();
             level = now;
         }
     }

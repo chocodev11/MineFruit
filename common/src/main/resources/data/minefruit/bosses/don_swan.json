@@ -1,4 +1,5 @@
 {
+  "arena": "minefruit:bastion_arena",
   "armor": 11,
   "bounty": 1500,
   "damage": 16.0,
@@ -2050,6 +2051,5 @@
   "scale": 1.35,
   "speed": 0.33,
   "structure": "minecraft:bastion_remnant",
-  "xp": 430,
-  "arena": "minefruit:bastion_arena"
+  "xp": 430
 }

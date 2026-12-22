@@ -107,6 +107,8 @@ Keys can be changed in the controls menu of Minecraft. Dash and Sky Jump use hun
 
 Every boss also has an arena, a building in the style of its structure with a hall made for the fight and a treasury behind it. Arenas are structures of their own, so they still generate when another mod changes or removes the vanilla ones. `/locate structure minefruit:end_arena` finds the nearest, the others are `jungle`, `outpost`, `igloo`, `monument`, `shipwreck`, `fortress`, `bastion`, `stronghold`, `ancient` and `trial` with the same ending.
 
+The four strongest break their hall during the fight. Below half health the ceiling comes down in lumps, each with a red mark on the floor first. Below a quarter the halls of Iron Gaoler, Gravetide Reaper and Sentinel Prime cave in, and Void Regent carries everybody up through the roof and slams them back onto what is left: the open floor, two trees and the moon. Only blocks of the hall break, chests stay, and everything is repaired once the boss is gone and no player is within 48 blocks.
+
 A boss returns to its structure one hour after it last appeared.
 
 ## For server owners
@@ -125,6 +127,7 @@ The file `config/minefruit.json` is created on first start.
 | `naturalFruitDespawnTicks` | 24000 | How long a wild fruit stays |
 | `announceNaturalSpawnCoords` | false | Show the coordinates of a wild fruit in chat |
 | `bossRespawnTicks` | 72000 | Time until a boss returns, only for bosses without their own `respawnTicks`. The 11 built-in bosses all set it in their files |
+| `bossBreaksArena` | true | The strongest bosses break the blocks of their hall. With false, or with the game rule `mobGriefing` off, only the effects and the damage remain |
 | `disableBetterCombatInForm` | true | No sword skills while in beast form |
 | `bountyRanks` | 6 ranks | Names of the ranks and the bounty they need |
 | `followCamera`, `cameraDistance` | true, 5.0 | Client: third person camera |

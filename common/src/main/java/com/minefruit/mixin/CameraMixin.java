@@ -1,5 +1,6 @@
 package com.minefruit.mixin;
 
+import com.minefruit.client.CameraShake;
 import com.minefruit.client.FollowCamera;
 import net.minecraft.client.Camera;
 import net.minecraft.util.Mth;
@@ -23,6 +24,12 @@ public abstract class CameraMixin {
     @Shadow
     private boolean detached;
     @Shadow
+    private Vec3 position;
+    @Shadow
+    private float xRot;
+    @Shadow
+    private float yRot;
+    @Shadow
     @Final
     private Vector3f forwards;
     @Shadow
@@ -38,11 +45,14 @@ public abstract class CameraMixin {
     @Inject(method = "setup", at = @At("TAIL"))
     private void minefruit$follow(BlockGetter level, Entity entity, boolean isDetached, boolean mirrored, float partialTick, CallbackInfo ci) {
         Vec3 eyes = entity.getPosition(partialTick).add(0, Mth.lerp(partialTick, this.eyeHeightOld, this.eyeHeight), 0);
-        if (!FollowCamera.frame(entity, eyes)) {
-            return;
+        if (FollowCamera.frame(entity, eyes)) {
+            this.setRotation(FollowCamera.yaw(), FollowCamera.pitch());
+            this.setPosition(FollowCamera.place(level, entity, new Vec3(this.forwards), new Vec3(this.left)));
+            this.detached = !FollowCamera.inside(entity);
         }
-        this.setRotation(FollowCamera.yaw(), FollowCamera.pitch());
-        this.setPosition(FollowCamera.place(level, entity, new Vec3(this.forwards), new Vec3(this.left)));
-        this.detached = !FollowCamera.inside(entity);
+        float shake = CameraShake.strength(this.position, partialTick);
+        if (shake > 0) {
+            this.setRotation(this.yRot + shake * CameraShake.wave(partialTick, 2.1f), this.xRot + shake * CameraShake.wave(partialTick, 2.7f));
+        }
     }
 }

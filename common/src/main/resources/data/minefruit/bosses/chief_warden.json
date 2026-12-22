@@ -1,4 +1,5 @@
 {
+  "arena": "minefruit:stronghold_arena",
   "armor": 12,
   "bounty": 1700,
   "damage": 17.0,
@@ -1922,6 +1923,31 @@
             "primitive": "sky_drop"
           },
           "t": 17
+        },
+        {
+          "skill": {
+            "cooldown": 0,
+            "masteryReq": 0,
+            "mesh": [
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "shake",
+                "life": 40,
+                "size": 70,
+                "when": "cast",
+                "width": 1.6
+              }
+            ],
+            "params": {
+              "damage": 0.0,
+              "particle": "cloud",
+              "phase": 1,
+              "secondaryParticle": "cloud"
+            },
+            "primitive": "ruin"
+          },
+          "t": 14
         }
       ],
       "hpBelow": 0.5,
@@ -1932,13 +1958,537 @@
       "opener": 1,
       "turn": 10,
       "weight": 1
+    },
+    {
+      "cooldown": 0,
+      "hits": [
+        {
+          "skill": {
+            "cooldown": 0,
+            "masteryReq": 0,
+            "mesh": [
+              {
+                "alpha": 0.85,
+                "c1": "C01818",
+                "c2": "FF7A5A",
+                "glow": 1,
+                "kind": "decal",
+                "life": 14,
+                "size": 6.0,
+                "tex": "target",
+                "when": "cast"
+              },
+              {
+                "c1": "C01818",
+                "c2": "FF7A5A",
+                "kind": "ring",
+                "len": 0.01,
+                "life": 14,
+                "size": 6.0,
+                "when": "cast",
+                "width": 0.12
+              }
+            ],
+            "params": {
+              "atTarget": 0,
+              "damage": 0.0,
+              "life": 14,
+              "particle": "cloud",
+              "radius": 6.0,
+              "secondaryParticle": "cloud"
+            },
+            "primitive": "telegraph"
+          },
+          "t": 0
+        },
+        {
+          "skill": {
+            "cooldown": 0,
+            "masteryReq": 0,
+            "mesh": [
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "emit",
+                "len": 0.02,
+                "n": 8,
+                "plife": 9,
+                "size": 2.1,
+                "spin": 25,
+                "tex": "zap",
+                "when": "impact",
+                "width": 2.4
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "ink": 0.2,
+                "kind": "streaks",
+                "life": 9,
+                "n": 15,
+                "size": 8.1,
+                "when": "impact"
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "drag": 0.08,
+                "kind": "emit",
+                "len": 0.84,
+                "n": 18,
+                "plife": 14,
+                "rise": -0.018,
+                "size": 1.5,
+                "stretch": 1.8,
+                "tex": "ember",
+                "when": "impact",
+                "width": 0.136
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "flash",
+                "life": 5,
+                "size": 3.6,
+                "tex": "flare",
+                "tilt": 45,
+                "when": "impact"
+              },
+              {
+                "c1": "A8C4E0",
+                "c2": "FFFFFF",
+                "kind": "ring",
+                "len": 0.01,
+                "life": 10,
+                "size": 6.9,
+                "when": "impact",
+                "width": 0.966
+              },
+              {
+                "alpha": 0.7,
+                "c1": "140C1E",
+                "c2": "40344E",
+                "drag": 0.16,
+                "grow": 1.4,
+                "kind": "emit",
+                "len": 0.3,
+                "n": 5,
+                "plife": 20,
+                "rise": 0.012,
+                "size": 2.04,
+                "spin": 5,
+                "tex": "cloud",
+                "when": "impact",
+                "width": 1.8
+              },
+              {
+                "c1": "140C1E",
+                "c2": "40344E",
+                "kind": "decal",
+                "life": 46,
+                "size": 5.7,
+                "tex": "rift",
+                "when": "impact"
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "debris",
+                "life": 30,
+                "n": 12,
+                "size": 5.1,
+                "when": "impact",
+                "width": 0.93
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "bolt",
+                "len": 12,
+                "life": 9,
+                "n": 8,
+                "rise": 1,
+                "size": 0.14,
+                "when": "impact",
+                "width": 5.0
+              }
+            ],
+            "params": {
+              "damage": 10.2,
+              "knockUp": 0.5,
+              "knockback": 1.3,
+              "particle": "cloud",
+              "radius": 6.0,
+              "secondaryParticle": "cloud",
+              "slowSeconds": 1
+            },
+            "primitive": "aoe_burst"
+          },
+          "t": 14
+        },
+        {
+          "skill": {
+            "cooldown": 0,
+            "masteryReq": 0,
+            "mesh": [
+              {
+                "alpha": 0.85,
+                "c1": "C01818",
+                "c2": "FF7A5A",
+                "glow": 1,
+                "kind": "decal",
+                "life": 11,
+                "size": 7.0,
+                "tex": "target",
+                "when": "cast"
+              },
+              {
+                "c1": "C01818",
+                "c2": "FF7A5A",
+                "kind": "ring",
+                "len": 0.01,
+                "life": 11,
+                "size": 7.0,
+                "when": "cast",
+                "width": 0.12
+              }
+            ],
+            "params": {
+              "atTarget": 0,
+              "damage": 0.0,
+              "life": 11,
+              "particle": "cloud",
+              "radius": 7.0,
+              "secondaryParticle": "cloud"
+            },
+            "primitive": "telegraph"
+          },
+          "t": 17
+        },
+        {
+          "skill": {
+            "cooldown": 0,
+            "masteryReq": 0,
+            "mesh": [
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "emit",
+                "len": 0.02,
+                "n": 9,
+                "plife": 9,
+                "size": 2.45,
+                "spin": 25,
+                "tex": "zap",
+                "when": "impact",
+                "width": 2.8
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "ink": 0.2,
+                "kind": "streaks",
+                "life": 9,
+                "n": 16,
+                "size": 9.45,
+                "when": "impact"
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "drag": 0.08,
+                "kind": "emit",
+                "len": 0.98,
+                "n": 19,
+                "plife": 14,
+                "rise": -0.018,
+                "size": 1.75,
+                "stretch": 1.8,
+                "tex": "ember",
+                "when": "impact",
+                "width": 0.147
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "flash",
+                "life": 5,
+                "size": 4.2,
+                "tex": "flare",
+                "tilt": 45,
+                "when": "impact"
+              },
+              {
+                "c1": "A8C4E0",
+                "c2": "FFFFFF",
+                "kind": "ring",
+                "len": 0.01,
+                "life": 10,
+                "size": 8.05,
+                "when": "impact",
+                "width": 1.127
+              },
+              {
+                "alpha": 0.7,
+                "c1": "140C1E",
+                "c2": "40344E",
+                "drag": 0.16,
+                "grow": 1.4,
+                "kind": "emit",
+                "len": 0.35,
+                "n": 6,
+                "plife": 20,
+                "rise": 0.012,
+                "size": 2.38,
+                "spin": 5,
+                "tex": "cloud",
+                "when": "impact",
+                "width": 2.1
+              },
+              {
+                "c1": "140C1E",
+                "c2": "40344E",
+                "kind": "decal",
+                "life": 46,
+                "size": 6.65,
+                "tex": "rift",
+                "when": "impact"
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "debris",
+                "life": 30,
+                "n": 14,
+                "size": 5.95,
+                "when": "impact",
+                "width": 1.01
+              },
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "bolt",
+                "len": 16,
+                "life": 9,
+                "n": 14,
+                "rise": 1,
+                "size": 0.14,
+                "when": "impact",
+                "width": 9
+              },
+              {
+                "c1": "4A3A2C",
+                "c2": "A89070",
+                "glow": 1,
+                "kind": "spikes",
+                "life": 24,
+                "n": 14,
+                "size": 7.0,
+                "tex": "rockspike",
+                "when": "impact",
+                "width": 2.6
+              },
+              {
+                "c1": "38404E",
+                "c2": "C3CCDA",
+                "flow": 1,
+                "glow": 1,
+                "kind": "spikes",
+                "life": 24,
+                "n": 20,
+                "size": 11,
+                "tex": "bar",
+                "when": "impact",
+                "width": 8.0
+              }
+            ],
+            "params": {
+              "damage": 13.6,
+              "knockUp": 0.9,
+              "knockback": 1.3,
+              "particle": "cloud",
+              "radius": 7.0,
+              "secondaryParticle": "cloud"
+            },
+            "primitive": "aoe_burst"
+          },
+          "t": 28
+        },
+        {
+          "skill": {
+            "cooldown": 0,
+            "masteryReq": 0,
+            "mesh": [
+              {
+                "c1": "3F7CE0",
+                "c2": "FFF08A",
+                "kind": "shake",
+                "life": 54,
+                "size": 70,
+                "when": "cast",
+                "width": 2.2
+              }
+            ],
+            "params": {
+              "damage": 0.0,
+              "particle": "cloud",
+              "phase": 2,
+              "secondaryParticle": "cloud"
+            },
+            "primitive": "ruin"
+          },
+          "t": 28
+        }
+      ],
+      "hpBelow": 0.25,
+      "id": "cave_in",
+      "length": 48,
+      "max": 99,
+      "min": 0,
+      "opener": 1,
+      "turn": 8,
+      "weight": 1
     }
   ],
   "nav": "ground",
   "respawnTicks": 72000,
+  "ruin": {
+    "fall": {
+      "cooldown": 0,
+      "masteryReq": 0,
+      "mesh": [
+        {
+          "alpha": 0.85,
+          "c1": "C01818",
+          "c2": "FF7A5A",
+          "glow": 1,
+          "kind": "decal",
+          "size": 2.4,
+          "tex": "target",
+          "when": "tick"
+        },
+        {
+          "c1": "5A5A5A",
+          "c2": "CFC8BA",
+          "drag": 0.16,
+          "grow": 1.4,
+          "kind": "emit",
+          "len": 0.202,
+          "n": 11,
+          "pitch": 0.5,
+          "plife": 18,
+          "rise": 0.012,
+          "size": 0.979,
+          "spin": 5,
+          "tex": "cloud",
+          "when": "impact",
+          "width": 0.893
+        },
+        {
+          "c1": "5A5A5A",
+          "c2": "CFC8BA",
+          "drag": 0.03,
+          "kind": "emit",
+          "len": 0.317,
+          "n": 12,
+          "pitch": 1.6,
+          "plife": 18,
+          "rise": -0.04,
+          "size": 0.864,
+          "spin": 16,
+          "tex": "chip",
+          "when": "impact",
+          "width": 0.152
+        },
+        {
+          "c1": "5A5A5A",
+          "c2": "CFC8BA",
+          "ink": 0.35,
+          "kind": "streaks",
+          "life": 9,
+          "n": 9,
+          "size": 3.456,
+          "when": "impact"
+        },
+        {
+          "c1": "A8C4E0",
+          "c2": "FFFFFF",
+          "kind": "ring",
+          "len": 0.01,
+          "life": 9,
+          "size": 3.312,
+          "when": "impact",
+          "width": 0.464
+        },
+        {
+          "c1": "140C1E",
+          "c2": "40344E",
+          "kind": "decal",
+          "life": 46,
+          "size": 2.736,
+          "tex": "rift",
+          "when": "impact"
+        },
+        {
+          "c1": "5A5A5A",
+          "c2": "CFC8BA",
+          "kind": "debris",
+          "life": 30,
+          "n": 9,
+          "size": 2.448,
+          "when": "impact",
+          "width": 0.68
+        },
+        {
+          "alpha": 0.7,
+          "c1": "5A5A5A",
+          "c2": "CFC8BA",
+          "drag": 0.16,
+          "grow": 1.4,
+          "kind": "emit",
+          "len": 0.156,
+          "n": 5,
+          "pitch": 0.3,
+          "plife": 20,
+          "rise": 0.02,
+          "size": 1.061,
+          "spin": 5,
+          "tex": "cloud",
+          "when": "impact",
+          "width": 0.936
+        },
+        {
+          "c1": "5A5A5A",
+          "c2": "CFC8BA",
+          "kind": "shake",
+          "life": 12,
+          "size": 26,
+          "when": "impact",
+          "width": 0.55
+        }
+      ],
+      "params": {
+        "damage": 9.35,
+        "particle": "cloud",
+        "radius": 2.4,
+        "secondaryParticle": "cloud"
+      },
+      "primitive": "ruin"
+    },
+    "floor": 1,
+    "stay": [
+      [
+        11,
+        5,
+        2,
+        15,
+        9,
+        3
+      ]
+    ]
+  },
   "scale": 1.5,
   "speed": 0.29,
   "structure": "minecraft:stronghold",
-  "xp": 460,
-  "arena": "minefruit:stronghold_arena"
+  "xp": 460
 }

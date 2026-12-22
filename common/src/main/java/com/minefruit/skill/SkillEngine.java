@@ -291,7 +291,7 @@ public final class SkillEngine {
     }
 
     /** Being thrown around by a skill is neither a fall nor flying. */
-    static void carried(LivingEntity caster) {
+    public static void carried(LivingEntity caster) {
         caster.resetFallDistance();
         if (caster instanceof ServerPlayer player && player.connection != null) {
             ((ServerGamePacketListenerImplAccessor) player.connection).minefruit$setAboveGroundTickCount(0);

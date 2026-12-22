@@ -26,6 +26,8 @@ public final class MineFruitConfig {
     public boolean announceNaturalSpawnCoords = false;
     public boolean disableBetterCombatInForm = true;
     public int bossRespawnTicks = 72000;
+    /** The halls of the strongest bosses break during the fight and are repaired after it; without this, or with mobGriefing off, only the effects show. */
+    public boolean bossBreaksArena = true;
     public boolean followCamera = true;
     public float cameraDistance = 5.0f;
     /** Corner of the player card; negative values count from the right and the bottom edge. */

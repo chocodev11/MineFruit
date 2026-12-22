@@ -108,12 +108,12 @@ class DataLintTest {
                 JsonObject obj = GSON.fromJson(Files.readString(file, StandardCharsets.UTF_8), JsonObject.class);
                 BossDef def = BossDef.fromJson(name, obj);
                 assertTrue(def.health() > 0 && def.damage() > 0 && !def.structure().isEmpty());
-                assertTrue(def.moves().stream().filter(BossDef.Move::opener).count() == 1, file + " needs one opener");
+                assertEquals(obj.has("ruin") ? 2 : 1, def.moves().stream().filter(BossDef.Move::opener).count(), file + " has the wrong number of openers");
                 assertTrue(def.moves().stream().anyMatch(m -> m.min() == 0.0 && !m.opener()), file + " has no move at close range");
                 for (BossDef.Move move : def.moves()) {
                     for (BossDef.Hit hit : move.hits()) {
                         String primitive = hit.skill().primitive();
-                        assertTrue(primitive.equals("telegraph") || SkillPrimitives.exists(primitive), file + " unknown boss primitive: " + primitive);
+                        assertTrue(primitive.equals("telegraph") || primitive.equals("ruin") || SkillPrimitives.exists(primitive), file + " unknown boss primitive: " + primitive);
                         assertTrue(hit.tick() >= 0 && hit.tick() <= move.length(), file + " hit outside of " + move.id());
                     }
                 }

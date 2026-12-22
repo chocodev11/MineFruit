@@ -1,4 +1,5 @@
 {
+  "arena": "minefruit:igloo_arena",
   "armor": 6,
   "bounty": 500,
   "damage": 10.0,
@@ -2197,6 +2198,5 @@
   "scale": 1.5,
   "speed": 0.27,
   "structure": "minecraft:igloo",
-  "xp": 200,
-  "arena": "minefruit:igloo_arena"
+  "xp": 200
 }
