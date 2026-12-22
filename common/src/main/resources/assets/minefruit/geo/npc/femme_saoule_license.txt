@@ -1,0 +1,5 @@
+Femme Saoule: model, animations and texture (geo/npc, animations/npc, textures/npc)
+
+Original for Yes Steve Model by 流风LF & Wone_J, MMixelArt.
+License: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+Changed for MineFruit: only the character behind her counter, three animations, fewer bones and faces, repacked texture.

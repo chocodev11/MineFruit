@@ -61,7 +61,7 @@ public final class MineFruitHud {
 
     private static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.player.isSpectator() || mc.screen instanceof MineFruitMenuScreen) {
+        if (mc.player == null || mc.options.hideGui || mc.player.isSpectator() || mc.screen instanceof MineFruitMenuScreen || mc.screen instanceof SaouleScreen) {
             return;
         }
         float step = Math.min(1.0f, delta.getRealtimeDeltaTicks() * 0.25f);

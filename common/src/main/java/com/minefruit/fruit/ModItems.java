@@ -5,6 +5,7 @@ import com.minefruit.block.ModBlocks;
 import com.minefruit.boss.BossEggItem;
 import com.minefruit.boss.BossId;
 import com.minefruit.haki.HakiUnlockItem;
+import com.minefruit.saoule.OblivionWineItem;
 import com.minefruit.style.StyleId;
 import com.minefruit.style.StyleScrollItem;
 import com.minefruit.sword.BloxSword;
@@ -82,6 +83,9 @@ public final class ModItems {
     public static final RegistrySupplier<HakiUnlockItem> SKYJUMP_MANUAL = ITEMS.register(
             "skyjump_manual", () -> new HakiUnlockItem(HakiUnlockItem.TYPE_SKY, new Item.Properties()));
 
+    public static final RegistrySupplier<OblivionWineItem> OBLIVION_WINE = ITEMS.register(
+            "oblivion_wine", () -> new OblivionWineItem(new Item.Properties()));
+
     public static final RegistrySupplier<CreativeModeTab> MINEFRUIT_TAB = TABS.register(
             "minefruit_tab",
             () -> CreativeTabRegistry.create(builder -> {
@@ -96,6 +100,7 @@ public final class ModItems {
                     output.accept(ARMAMENT_MANUAL.get());
                     output.accept(CONQUEROR_CREST.get());
                     output.accept(SKYJUMP_MANUAL.get());
+                    output.accept(OBLIVION_WINE.get());
                     for (FruitId fruit : FruitId.values()) {
                         output.accept(FRUITS.get(fruit).get());
                     }

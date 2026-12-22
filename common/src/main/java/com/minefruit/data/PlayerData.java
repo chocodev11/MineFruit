@@ -3,6 +3,7 @@ package com.minefruit.data;
 import com.minefruit.style.StyleId;
 import net.minecraft.nbt.CompoundTag;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.IntStream;
@@ -61,6 +62,18 @@ public final class PlayerData {
         return (index < 0 || index >= STAT_COUNT) ? 0 : stats[index];
     }
 
+    public int spentPoints() {
+        return IntStream.of(stats).sum();
+    }
+
+    /** Takes all spent points back and returns how many there were. */
+    public int refundStats() {
+        int spent = spentPoints();
+        unspent += spent;
+        Arrays.fill(stats, 0);
+        return spent;
+    }
+
     public int getStyleMastery(String styleId) {
         return styles.getOrDefault(styleId, 0);
     }
@@ -87,7 +100,7 @@ public final class PlayerData {
         MineFruitConfig config = MineFruitConfig.get();
         level = config.maxLevel;
         xp = 0L;
-        unspent = Math.max(0, (config.maxLevel - 1) * config.statPointsPerLevel - IntStream.of(stats).sum());
+        unspent = Math.max(0, (config.maxLevel - 1) * config.statPointsPerLevel - spentPoints());
         for (StyleId style : StyleId.ALL) {
             styles.put(style.id, MAX_MASTERY);
         }

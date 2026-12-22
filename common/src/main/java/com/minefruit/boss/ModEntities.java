@@ -1,6 +1,7 @@
 package com.minefruit.boss;
 
 import com.minefruit.MineFruit;
+import com.minefruit.saoule.FemmeSaouleEntity;
 import dev.architectury.registry.level.entity.EntityAttributeRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
@@ -17,6 +18,16 @@ public final class ModEntities {
             () -> EntityType.Builder.of(BloxBossEntity::new, MobCategory.MONSTER)
                     .sized(0.95f, 2.2f)
                     .build("blox_boss")
+    );
+
+    public static final RegistrySupplier<EntityType<FemmeSaouleEntity>> FEMME_SAOULE = ENTITIES.register(
+            "femme_saoule",
+            () -> EntityType.Builder.of(FemmeSaouleEntity::new, MobCategory.MISC)
+                    .sized(0.8f, 2.1f)
+                    .fireImmune()
+                    .clientTrackingRange(4)
+                    .updateInterval(Integer.MAX_VALUE)
+                    .build("femme_saoule")
     );
 
     private ModEntities() {

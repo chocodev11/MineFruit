@@ -8,12 +8,14 @@ import com.minefruit.client.fx.VfxShapes;
 import com.minefruit.client.render.BloxBossRenderer;
 import com.minefruit.client.render.CastPose;
 import com.minefruit.client.render.ClientFormCache;
+import com.minefruit.client.render.FemmeSaouleRenderer;
 import com.minefruit.client.render.SwingPose;
 import com.minefruit.net.BountyTopPayload;
 import com.minefruit.net.FormPayload;
 import com.minefruit.net.FxPayload;
 import com.minefruit.net.FxStopPayload;
 import com.minefruit.net.PlayAnimPayload;
+import com.minefruit.net.SaouleLinePayload;
 import com.minefruit.net.SyncCooldownPayload;
 import com.minefruit.net.SyncPlayerDataPayload;
 import com.minefruit.net.VfxPayload;
@@ -38,6 +40,7 @@ public final class MineFruitClient {
 
     public static void init() {
         EntityRendererRegistry.register(ModEntities.BLOX_BOSS, BloxBossRenderer::new);
+        EntityRendererRegistry.register(ModEntities.FEMME_SAOULE, FemmeSaouleRenderer::new);
         ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, new FxAssets(), MineFruit.id("fx"));
         FxParticle.init();
         ModKeybinds.init();
@@ -74,6 +77,8 @@ public final class MineFruitClient {
                 (payload, context) -> context.queue(() -> FxRenderer.stop(payload)));
         NetworkManager.registerReceiver(NetworkManager.Side.S2C, VfxPayload.TYPE, VfxPayload.CODEC,
                 (payload, context) -> context.queue(() -> VfxShapes.play(payload)));
+        NetworkManager.registerReceiver(NetworkManager.Side.S2C, SaouleLinePayload.TYPE, SaouleLinePayload.CODEC,
+                (payload, context) -> context.queue(() -> SaouleScreen.show(payload)));
 
         ClientTooltipEvent.ITEM.register((stack, lines, context, flag) -> {
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());

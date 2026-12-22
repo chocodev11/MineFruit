@@ -75,7 +75,7 @@ Level cap, experience rate, fruit spawns and bounty ranks are set in `config/min
 
 ## Credits
 
-The interface uses the font Be Vietnam Pro (SIL Open Font License 1.1). Animations are played by GeckoLib.
+The interface uses the font Be Vietnam Pro (SIL Open Font License 1.1). Animations are played by GeckoLib. The Femme Saoule model is by 流风LF & Wone_J, MMixelArt (CC BY-NC-SA 4.0).
 
 **Use of AI:** generative AI (Claude) was used to make this mod, including code, art and text, and to write this page.
 

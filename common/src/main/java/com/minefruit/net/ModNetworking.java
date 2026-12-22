@@ -5,6 +5,8 @@ import com.minefruit.data.BloxSavedData;
 import com.minefruit.data.PlayerData;
 import com.minefruit.haki.HakiManager;
 import com.minefruit.pvp.PvpManager;
+import com.minefruit.saoule.FemmeSaouleEntity;
+import com.minefruit.saoule.SaouleMemory;
 import com.minefruit.skill.ClickCombat;
 import com.minefruit.skill.Mobility;
 import com.minefruit.skill.SkillEngine;
@@ -31,6 +33,7 @@ public final class ModNetworking {
             NetworkManager.registerS2CPayloadType(FxPayload.TYPE, FxPayload.CODEC);
             NetworkManager.registerS2CPayloadType(FxStopPayload.TYPE, FxStopPayload.CODEC);
             NetworkManager.registerS2CPayloadType(VfxPayload.TYPE, VfxPayload.CODEC);
+            NetworkManager.registerS2CPayloadType(SaouleLinePayload.TYPE, SaouleLinePayload.CODEC);
         }
 
         NetworkManager.registerReceiver(NetworkManager.Side.C2S, CastSkillPayload.TYPE, CastSkillPayload.CODEC,
@@ -106,6 +109,20 @@ public final class ModNetworking {
                 (payload, context) -> context.queue(() -> {
                     if (context.getPlayer() instanceof ServerPlayer player && player.getServer() != null) {
                         NetworkManager.sendToPlayer(player, new BountyTopPayload(BountyManager.topEntries(player.getServer(), 10)));
+                    }
+                }));
+
+        NetworkManager.registerReceiver(NetworkManager.Side.C2S, SaouleAnswerPayload.TYPE, SaouleAnswerPayload.CODEC,
+                (payload, context) -> context.queue(() -> {
+                    if (!(context.getPlayer() instanceof ServerPlayer player) || !(player.level().getEntity(payload.entityId()) instanceof FemmeSaouleEntity npc)
+                            || !player.canInteractWithEntity(npc.getBoundingBox(), 4.0)) {
+                        return;
+                    }
+                    SaouleMemory memory = SaouleMemory.get(player.server);
+                    if (payload.buy()) {
+                        memory.buy(player, npc);
+                    } else {
+                        memory.talk(player, npc);
                     }
                 }));
     }

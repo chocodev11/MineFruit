@@ -46,6 +46,7 @@ Hold a fruit and you have its five skills. Everything is found, fought for, trad
 - **Awakening.** Bring a fruit and enough Fruit Fragments to the Awakening Altar to upgrade its skills. 12 fruits can be awakened.
 - **Auras and movement.** Dodge hits, strike harder, burst with raw will and jump in mid-air. Dash is available from the start.
 - **Levels and stats.** Collecting vanilla experience also raises your MineFruit level, up to 300. Your vanilla experience is not spent.
+- **Femme Saoule.** Every new village has her tavern. She remembers you in all of them and sells Oblivion Wine, which gives all spent stat points back.
 - **Bounty.** Defeating players and bosses raises your bounty and rank. Repeated kills of the same player pay less and less.
 - **PvP.** Skills hit players for less than bosses, armor counts and a hit stuns for a moment, so fights are about combos. Leaving in the middle of a fight costs bounty.
 
@@ -170,7 +171,8 @@ The jars are written to `fabric/build/libs` and `neoforge/build/libs`.
 - [Architectury API](https://github.com/architectury/architectury-api) for running on both loaders.
 - [GeckoLib](https://github.com/bernie-g/geckolib) for playing the animations.
 - [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), the font of the interface, under the SIL Open Font License 1.1.
-- The models were built with parts of [3dixel](https://github.com/mankidev/3dixel) (MIT) and [ysm-ai-engine](https://github.com/chenx5452321/ysm-ai-engine) (Beerware).
+- The Femme Saoule model is by 流风LF & Wone_J, MMixelArt, under [CC BY-NC-SA 4.0](docs/femme_saoule_license.md).
+- The other models were built with parts of [3dixel](https://github.com/mankidev/3dixel) (MIT) and [ysm-ai-engine](https://github.com/chenx5452321/ysm-ai-engine) (Beerware).
 - Generative AI (Claude) was used to make this mod, including code, art and text.
 
 MineFruit is a fan project inspired by Blox Fruits. It is not affiliated with or endorsed by its developers, Roblox, Mojang or Microsoft.
@@ -183,4 +185,4 @@ Pull requests are welcome. Before you send one, make sure that `./gradlew build`
 
 ## License
 
-[MIT](LICENSE) © 2026 MineFruit
+[MIT](LICENSE) © 2026 MineFruit, except the [Femme Saoule model](docs/femme_saoule_license.md), which is CC BY-NC-SA 4.0 and not for commercial use.
