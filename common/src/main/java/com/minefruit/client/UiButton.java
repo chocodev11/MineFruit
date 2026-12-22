@@ -57,7 +57,7 @@ public final class UiButton extends AbstractButton {
         on = Mth.lerp(step, on, selected.getAsBoolean() ? 1 : 0);
         int x = getX();
         int y = getY();
-        int middle = y + (height - 9) / 2;
+        int middle = y + (height - 8) / 2;
         int color = !active ? Ui.FAINT : Ui.WHITE;
         switch (look) {
             case TAB -> {
@@ -67,7 +67,7 @@ public final class UiButton extends AbstractButton {
             }
             case PILL -> {
                 Ui.round(g, x, y, width, height, active ? Ui.alpha(accent, 0.78f + 0.22f * hover) : 0x22FFFFFF);
-                Ui.centered(g, getMessage(), x + width / 2, y + (height - 10) / 2, Size.SMALL, color);
+                Ui.centered(g, getMessage(), x + width / 2, y + (height - 9) / 2, Size.SMALL, color);
             }
             case TILE -> {
                 Ui.row(g, x, y, width, height);

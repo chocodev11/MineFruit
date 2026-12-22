@@ -14,12 +14,12 @@ import net.minecraft.util.Mth;
 /** Shared look of the HUD and the menu: dark rounded cards, one solid accent colour, smooth text. */
 public final class Ui {
     public static final int ACCENT = 0x2F6BFF;
-    public static final int GOOD = 0x2ED47A;
     public static final int BAD = 0xFF5C6C;
     public static final int GOLD = 0xFFC24B;
     public static final int WHITE = 0xFFF3F6FB;
     public static final int MUTED = 0xFF93A1B3;
     public static final int FAINT = 0xFF5F6C7D;
+    public static final int INK = 0xFF10151F;                // text on white or on a light colour
 
     private static final ResourceLocation CARD = MineFruit.id("ui/card");
     private static final ResourceLocation ROW = MineFruit.id("ui/row");

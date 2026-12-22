@@ -27,9 +27,8 @@ import java.util.Locale;
 public class MineFruitMenuScreen extends Screen {
     private static final String[] TABS = {"stats", "styles", "haki", "bounty"};
     private static final String[] STAT_KEYS = {"melee", "defense", "sword", "ranged", "fruit"};
-    private static final int[] STAT_COLORS = {0xF59E0B, 0x2ED47A, 0xC9D6E6, 0x3FB2FF, 0xB07CFF};
     private static final String[] AURA_KEYS = {"armor", "sense", "dominion"};
-    private static final int[] AURA_COLORS = {0xB07CFF, 0x3FB2FF, 0xFF5C6C};
+    private static final int[] AURA_TIERS = {3, 3, 1};           // highest tier HakiManager gives
     private static final int[] MEDALS = {0xFFC24B, 0xC9D6E6, 0xD08A52};
     private static final int HEIGHT = 208;
     private static final int SIDE = 88;
@@ -89,7 +88,7 @@ public class MineFruitMenuScreen extends Screen {
             page(2, new UiButton(burst ? Look.PILL : Look.SWITCH, inner + innerWidth - (burst ? 54 : 36), auraY(i) + (burst ? 17 : 18), burst ? 46 : 28, burst ? 16 : 14,
                     burst ? Component.translatable("screen.minefruit.burst") : Component.translatable("aura.minefruit." + AURA_KEYS[i]),
                     () -> NetworkManager.sendToServer(new ToggleHakiPayload(type)))
-                    .accent(burst ? AURA_COLORS[i] : Ui.ACCENT).selectedWhen(() -> index == 0 ? ClientState.armActive : index == 1 && ClientState.obsActive));
+                    .selectedWhen(() -> index == 0 ? ClientState.armActive : index == 1 && ClientState.obsActive));
         }
         updateWidgets();
     }
@@ -143,7 +142,7 @@ public class MineFruitMenuScreen extends Screen {
         g.fill(0, 0, width, height, Ui.alpha(0x05080D, 0.55f * open));
         Ui.card(g, left, top, windowWidth, HEIGHT);
         g.fill(left + SIDE, top + 8, left + SIDE + 1, top + HEIGHT - 8, 0x16FFFFFF);
-        Ui.round(g, left + 8, top + 9, 4, 14, 0xFF000000 | Ui.ACCENT);
+        g.fill(left + 9, top + 10, left + 11, top + 21, 0xFF000000 | Ui.ACCENT);
         Ui.text(g, title, left + 16, top + 11, Size.NORMAL, Ui.WHITE);
 
         PlayerFaceRenderer.draw(g, minecraft.player.getSkin(), left + 9, top + HEIGHT - 26, 17);
@@ -169,14 +168,13 @@ public class MineFruitMenuScreen extends Screen {
             int value = ClientState.stats[i];
             int y = statY(i);
             Ui.row(g, inner, y, innerWidth, 29);
-            Ui.round(g, inner, y + 8, 2, 13, 0xFF000000 | STAT_COLORS[i]);
             int end = inner + innerWidth - 91;
             Ui.text(g, Component.translatable("stat.minefruit." + STAT_KEYS[i]), inner + 9, y + 6, Size.NORMAL, Ui.WHITE);
-            Ui.right(g, String.valueOf(value), end, y + 6, Size.NORMAL, 0xFF000000 | STAT_COLORS[i]);
+            Ui.right(g, String.valueOf(value), end, y + 6, Size.NORMAL, Ui.WHITE);
             String bonus = i == 1 ? String.format(Locale.ROOT, "-%d%%", Math.round(StatMath.defenseReduction(value) * 100.0))
                     : String.format(Locale.ROOT, "x%.2f", StatMath.damageMult(value));
             Ui.text(g, bonus, inner + 9, y + 16, Size.SMALL, Ui.MUTED);
-            Ui.bar(g, inner + 38, y + 20, end - inner - 38, 3, value / 300.0f, STAT_COLORS[i]);
+            Ui.bar(g, inner + 38, y + 20, end - inner - 38, 3, value / 300.0f, Ui.ACCENT);
         }
     }
 
@@ -186,11 +184,11 @@ public class MineFruitMenuScreen extends Screen {
             int y = auraY(i);
             boolean known = tiers[i] > 0;
             Ui.row(g, inner, y, innerWidth, 50);
-            Ui.round(g, inner, y + 10, 2, 30, known ? 0xFF000000 | AURA_COLORS[i] : 0x33FFFFFF);
+            g.fill(inner, y + 10, inner + 2, y + 40, known ? 0xFF000000 | Ui.ACCENT : 0x33FFFFFF);
             Ui.text(g, Component.translatable("aura.minefruit." + AURA_KEYS[i]), inner + 9, y + 10, Size.NORMAL, known ? Ui.WHITE : Ui.MUTED);
             Ui.text(g, known ? Component.translatable("screen.minefruit.tier", tiers[i]) : Component.translatable("screen.minefruit.aura_locked"), inner + 9, y + 21, Size.SMALL, Ui.MUTED);
-            for (int k = 0; k < 5; k++) {
-                Ui.bar(g, inner + 9 + k * 15, y + 36, 12, 3, k < tiers[i] ? 1 : 0, AURA_COLORS[i]);
+            for (int k = 0; k < AURA_TIERS[i]; k++) {
+                Ui.bar(g, inner + 9 + k * 15, y + 36, 12, 3, k < tiers[i] ? 1 : 0, Ui.ACCENT);
             }
         }
     }

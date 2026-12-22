@@ -4,6 +4,7 @@ import com.minefruit.client.Ui.Size;
 import com.minefruit.client.render.ClientFormCache;
 import com.minefruit.data.MineFruitConfig;
 import com.minefruit.data.ModComponents;
+import com.minefruit.fruit.FruitId;
 import com.minefruit.fruit.FruitItem;
 import com.minefruit.sword.BloxSwordItem;
 import dev.architectury.event.events.client.ClientGuiEvent;
@@ -60,7 +61,7 @@ public final class MineFruitHud {
 
     private static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.player.isSpectator()) {
+        if (mc.player == null || mc.options.hideGui || mc.player.isSpectator() || mc.screen instanceof MineFruitMenuScreen) {
             return;
         }
         float step = Math.min(1.0f, delta.getRealtimeDeltaTicks() * 0.25f);
@@ -94,31 +95,31 @@ public final class MineFruitHud {
             String points = "+" + ClientState.unspent;
             int px = x + 4 + Ui.width(level, Size.NORMAL);
             int pw = Ui.width(points, Size.SMALL) + 8;
-            Ui.round(g, px, top + 4, pw, 11, 0xFF000000 | Ui.ACCENT);
-            Ui.text(g, points, px + 4, top + 5, Size.SMALL, Ui.WHITE);
+            Ui.round(g, px, top + 4, pw, 11, Ui.WHITE);
+            Ui.text(g, points, px + 4, top + 5, Size.SMALL, Ui.INK);
         }
         Ui.right(g, ClientState.rank, end, top + 5, Size.SMALL, Ui.MUTED);
 
         float xp = ClientState.xpNeeded > 0 ? Math.min(1.0f, ClientState.xp / (float) ClientState.xpNeeded) : 1.0f;
         shownXp = xp < shownXp - 0.02f ? xp : Mth.lerp(step, shownXp, xp);
-        Ui.bar(g, x, top + 17, w - 16, 3, shownXp, Ui.ACCENT);
+        Ui.bar(g, x, top + 17, w - 16, 3, shownXp, Ui.WHITE);
         Ui.text(g, ClientState.xp + " / " + ClientState.xpNeeded, x, top + 22, Size.SMALL, Ui.MUTED);
         Ui.right(g, String.format(Locale.ROOT, "%,d", ClientState.bounty), end, top + 22, Size.SMALL, 0xFF000000 | Ui.GOLD);
 
         int y = top + 37;
         if (ClientState.armActive) {
-            y = aura(g, "armor", 0xB07CFF, left, y);
+            y = aura(g, "armor", left, y);
         }
         if (ClientState.obsActive) {
-            aura(g, "sense", 0x3FB2FF, left, y);
+            aura(g, "sense", left, y);
         }
     }
 
     /** Name of an aura, only while it is switched on. */
-    private static int aura(GuiGraphics g, String name, int rgb, int x, int y) {
+    private static int aura(GuiGraphics g, String name, int x, int y) {
         Component label = Component.translatable("aura.minefruit." + name);
         Ui.row(g, x, y, Ui.width(label, Size.SMALL) + 16, 13);
-        Ui.text(g, label, x + 8, y + 2, Size.SMALL, 0xFF000000 | Ui.vivid(rgb));
+        Ui.text(g, label, x + 8, y + 2, Size.SMALL, Ui.WHITE);
         return y + 16;
     }
 
@@ -133,11 +134,11 @@ public final class MineFruitHud {
         String form = ClientFormCache.getForm(mc.player.getUUID());
         if (!form.isEmpty()) {
             String id = form.equals("dragon_east") ? "dragon" : form;
-            return new Source(id, form, Component.translatable("item.minefruit." + id + "_fruit"), Ui.GOLD,
+            return new Source(id, form, Component.translatable("item.minefruit." + id + "_fruit"), accent(FruitId.byId(id)),
                     held.getItem() instanceof FruitItem ? FruitItem.getMastery(held) : 100);
         }
         if (held.getItem() instanceof FruitItem fruit) {
-            return new Source(fruit.getFruitId().id, "", held.getHoverName(), Ui.vivid(fruit.getFruitId().primaryColor), FruitItem.getMastery(held));
+            return new Source(fruit.getFruitId().id, "", held.getHoverName(), accent(fruit.getFruitId()), FruitItem.getMastery(held));
         }
         if (held.getItem() instanceof BloxSwordItem sword) {
             return new Source(sword.getSword().id, "", held.getHoverName(), Ui.vivid(sword.getSword().bladeColor), held.getOrDefault(ModComponents.MASTERY.get(), 0));
@@ -146,6 +147,13 @@ public final class MineFruitHud {
             return new Source(ClientState.activeStyle, "", Component.translatable("style.minefruit." + ClientState.activeStyle), Ui.ACCENT, ClientState.activeStyleMastery);
         }
         return null;
+    }
+
+    /** Main colour of a fruit, or its second one where the main colour is nearly black. */
+    private static int accent(FruitId fruit) {
+        int rgb = fruit.primaryColor;
+        int brightest = Math.max(rgb >> 16 & 255, Math.max(rgb >> 8 & 255, rgb & 255));
+        return Ui.vivid(brightest < 96 ? fruit.accentColor : rgb);
     }
 
     private static void skills(GuiGraphics g, Source source, float step) {
@@ -166,8 +174,8 @@ public final class MineFruitHud {
         int slide = slide(now, 0);
         Ui.card(g, x + slide, y, ROW_W, HEAD);
         String mastery = String.valueOf(source.mastery);
-        Ui.right(g, mastery, x + slide + ROW_W - 8, y + 6, Size.SMALL, Ui.MUTED);
-        Ui.fitted(g, source.name, x + slide + 8, y + 5, ROW_W - 20 - Ui.width(mastery, Size.SMALL), Size.NORMAL, Ui.WHITE);
+        Ui.right(g, mastery, x + slide + ROW_W - 8, y + 5, Size.SMALL, Ui.MUTED);
+        Ui.fitted(g, Component.literal(source.name.getString()), x + slide + 8, y + 5, ROW_W - 20 - Ui.width(mastery, Size.SMALL), Size.NORMAL, Ui.WHITE);
         shownMastery = Mth.lerp(step, shownMastery, Math.min(1.0f, source.mastery / 100.0f));
         Ui.bar(g, x + slide + 8, y + 17, ROW_W - 16, 3, shownMastery, source.accent);
 
@@ -209,7 +217,7 @@ public final class MineFruitHud {
 
         int end = x + ROW_W - 7;
         if (locked || cooling > 0) {
-            String note = locked ? Component.translatable("screen.minefruit.mastery", need).getString()
+            String note = locked ? String.valueOf(need)
                     : String.format(Locale.ROOT, "%.1f", ClientState.remainingTicks(source.id, slot) / 20.0f);
             Ui.right(g, note, end, y + 5, Size.SMALL, locked ? 0xFF000000 | Ui.BAD : Ui.WHITE);
             end -= Ui.width(note, Size.SMALL) + 4;
@@ -219,6 +227,6 @@ public final class MineFruitHud {
     }
 
     private static int onAccent(int rgb) {
-        return (rgb >> 16 & 255) * 3 + (rgb >> 8 & 255) * 6 + (rgb & 255) > 1700 ? 0xFF10151F : 0xFFFFFFFF;
+        return (rgb >> 16 & 255) * 3 + (rgb >> 8 & 255) * 6 + (rgb & 255) > 1700 ? Ui.INK : 0xFFFFFFFF;
     }
 }
