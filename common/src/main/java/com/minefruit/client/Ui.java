@@ -2,14 +2,28 @@ package com.minefruit.client;
 
 import com.minefruit.MineFruit;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiSpriteManager;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.metadata.gui.GuiSpriteScaling;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
+import org.joml.Matrix4f;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Shared look of the HUD and the menu: dark rounded cards, one solid accent colour, smooth text. */
 public final class Ui {
@@ -32,6 +46,7 @@ public final class Ui {
         TITLE("ui_title_"), NORMAL("ui_"), SMALL("ui_small_");
 
         private final Style[] styles = new Style[6];
+        private final List<Runnable> waiting = new ArrayList<>();
 
         Size(String file) {
             for (int i = 0; i < styles.length; i++) {
@@ -44,7 +59,26 @@ public final class Ui {
         }
     }
 
+    private static final ByteBufferBuilder MEMORY = new ByteBufferBuilder(8192);
+    private static BufferBuilder run;                           // sprites of one colour that share a draw call
+    private static int runColor;
+    private static boolean batching;
+
     private Ui() {
+    }
+
+    /** Draws a view that shows on every frame with a few draw calls: its sprites in order, then all of its text on top. */
+    public static void batched(GuiGraphics g, Runnable view) {
+        batching = true;
+        view.run();
+        batching = false;
+        endRun();
+        g.drawManaged(() -> {
+            for (Size size : Size.values()) {
+                size.waiting.forEach(Runnable::run);
+                size.waiting.clear();
+            }
+        });
     }
 
     public static void card(GuiGraphics g, int x, int y, int w, int h) {
@@ -60,12 +94,80 @@ public final class Ui {
         sprite(g, ROUND, x, y, w, h, argb);
     }
 
+    /** Left part of a round field, as wide as the fraction says. */
+    public static void roundPart(GuiGraphics g, int x, int y, int w, int h, float fraction, int argb) {
+        sprite(g, ROUND, x, y, w, h, argb, x + Math.round(w * fraction));
+    }
+
     public static void sprite(GuiGraphics g, ResourceLocation id, int x, int y, int w, int h, int argb) {
+        sprite(g, id, x, y, w, h, argb, x + w);
+    }
+
+    /**
+     * Stretches the middle of a nine slice sprite, which is flat in all sheets of the mod. The game repeats it instead, with a
+     * draw call for every few pixels.
+     */
+    private static void sprite(GuiGraphics g, ResourceLocation id, int x, int y, int w, int h, int argb, int edge) {
+        if (run != null && argb != runColor) {
+            endRun();
+        }
+        if (run == null) {
+            run = new BufferBuilder(MEMORY, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+            runColor = argb;
+        }
+        GuiSpriteManager sprites = Minecraft.getInstance().getGuiSprites();
+        TextureAtlasSprite sprite = sprites.getSprite(id);
+        Matrix4f pose = g.pose().last().pose();
+        if (sprites.getSpriteScaling(sprite) instanceof GuiSpriteScaling.NineSlice slice) {
+            int left = Math.min(slice.border().left(), w / 2);
+            int right = Math.min(slice.border().right(), w / 2);
+            int top = Math.min(slice.border().top(), h / 2);
+            int bottom = Math.min(slice.border().bottom(), h / 2);
+            int[] xs = {x, x + left, x + w - right, x + w};
+            int[] ys = {y, y + top, y + h - bottom, y + h};
+            float[] us = {0, (float) left / slice.width(), 1 - (float) right / slice.width(), 1};
+            float[] vs = {0, (float) top / slice.height(), 1 - (float) bottom / slice.height(), 1};
+            for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                    quad(pose, sprite, xs[i], xs[i + 1], ys[j], ys[j + 1], us[i], us[i + 1], vs[j], vs[j + 1], edge);
+                }
+            }
+        } else {
+            quad(pose, sprite, x, x + w, y, y + h, 0, 1, 0, 1, edge);
+        }
+        if (!batching) {
+            endRun();
+        }
+    }
+
+    private static void quad(Matrix4f pose, TextureAtlasSprite sprite, int x0, int x1, int y0, int y1, float u0, float u1, float v0, float v1, int edge) {
+        int end = Math.min(x1, edge);
+        if (end <= x0 || y1 <= y0) {
+            return;
+        }
+        float left = sprite.getU(u0);
+        float right = sprite.getU(Mth.lerp((float) (end - x0) / (x1 - x0), u0, u1));
+        float top = sprite.getV(v0);
+        float bottom = sprite.getV(v1);
+        run.addVertex(pose, x0, y0, 0).setUv(left, top);
+        run.addVertex(pose, x0, y1, 0).setUv(left, bottom);
+        run.addVertex(pose, end, y1, 0).setUv(right, bottom);
+        run.addVertex(pose, end, y0, 0).setUv(right, top);
+    }
+
+    private static void endRun() {
+        MeshData mesh = run == null ? null : run.build();
+        run = null;
+        if (mesh == null) {
+            return;
+        }
         RenderSystem.enableBlend();                             // plain sprites are drawn with whatever blending was left on
         RenderSystem.defaultBlendFunc();
-        g.setColor(FastColor.ARGB32.red(argb) / 255.0f, FastColor.ARGB32.green(argb) / 255.0f, FastColor.ARGB32.blue(argb) / 255.0f, FastColor.ARGB32.alpha(argb) / 255.0f);
-        g.blitSprite(id, x, y, w, h);
-        g.setColor(1, 1, 1, 1);
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        RenderSystem.setShaderTexture(0, Minecraft.getInstance().getGuiSprites().getSprite(CARD).atlasLocation());
+        RenderSystem.setShaderColor(FastColor.ARGB32.red(runColor) / 255.0f, FastColor.ARGB32.green(runColor) / 255.0f, FastColor.ARGB32.blue(runColor) / 255.0f, FastColor.ARGB32.alpha(runColor) / 255.0f);
+        BufferUploader.drawWithShader(mesh);
+        RenderSystem.setShaderColor(1, 1, 1, 1);
     }
 
     public static void glyph(GuiGraphics g, String name, int x, int y, int size, int argb) {
@@ -99,11 +201,16 @@ public final class Ui {
     }
 
     public static void text(GuiGraphics g, String text, float x, int y, Size size, int argb) {
-        g.drawString(font(), Component.literal(text).withStyle(size.style()), Math.round(x), y, argb, false);
+        text(g, Component.literal(text), x, y, size, argb);
     }
 
     public static void text(GuiGraphics g, Component text, float x, int y, Size size, int argb) {
-        g.drawString(font(), styled(text, size), Math.round(x), y, argb, false);
+        Component line = styled(text, size);
+        if (batching) {                                         // one size after the other, a change of the font costs a draw call
+            size.waiting.add(() -> g.drawString(font(), line, Math.round(x), y, argb, false));
+        } else {
+            g.drawString(font(), line, Math.round(x), y, argb, false);
+        }
     }
 
     /** Cuts the text with an ellipsis when it is wider than the space for it. */

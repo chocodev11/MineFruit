@@ -21,6 +21,7 @@
 - The knock-ups of one skill no longer add up on players, who were thrown 25 blocks up and lost most of their health in the fall
 - Projectiles aimed at the head of a player no longer fly through
 - The Farsight Aura only dodges attacks, gives one more dodge with each tier, and also avoids the knockback
+- The HUD takes far fewer draw calls, which cost more time than everything else in the mod
 
 ## 0.1.0
 

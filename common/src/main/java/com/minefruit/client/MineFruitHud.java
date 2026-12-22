@@ -64,7 +64,10 @@ public final class MineFruitHud {
         if (mc.player == null || mc.options.hideGui || mc.player.isSpectator() || mc.screen instanceof MineFruitMenuScreen || mc.screen instanceof SaouleScreen) {
             return;
         }
-        float step = Math.min(1.0f, delta.getRealtimeDeltaTicks() * 0.25f);
+        Ui.batched(g, () -> draw(g, mc, Math.min(1.0f, delta.getRealtimeDeltaTicks() * 0.25f)));
+    }
+
+    private static void draw(GuiGraphics g, Minecraft mc, float step) {
         if (!mc.getDebugOverlay().showDebugScreen() && !(mc.screen instanceof ChatScreen)) {
             playerCard(g, mc, step);
         }
@@ -179,9 +182,18 @@ public final class MineFruitHud {
         shownMastery = Mth.lerp(step, shownMastery, Math.min(1.0f, source.mastery / 100.0f));
         Ui.bar(g, x + slide + 8, y + 17, ROW_W - 16, 3, shownMastery, source.accent);
 
+        int first = y + HEAD + GAP;
         for (int i = 0; i < needs.length; i++) {
-            skillRow(g, source, i, needs[i], x + slide(now, i + 1), y + HEAD + GAP + i * (ROW_H + GAP), now);
+            Ui.row(g, rowX(x, i, now), first + i * (ROW_H + GAP), ROW_W, ROW_H);
         }
+        for (int i = 0; i < needs.length; i++) {
+            skillRow(g, source, i, needs[i], rowX(x, i, now), first + i * (ROW_H + GAP), now);
+        }
+    }
+
+    /** A row jumps to the side for a moment when its key is pressed. */
+    private static int rowX(int x, int slot, long now) {
+        return x + slide(now, slot + 1) - (now - PRESSED_SINCE[slot] < 110 ? 4 : 0);
     }
 
     /** Cards come in from the side one after the other when the source changes. */
@@ -199,15 +211,9 @@ public final class MineFruitHud {
         }
         COOLING[slot] = cooling > 0;
         boolean ready = !locked && cooling <= 0;
-        if (now - PRESSED_SINCE[slot] < 110) {
-            x -= 4;
-        }
 
-        Ui.row(g, x, y, ROW_W, ROW_H);
         if (cooling > 0) {                                      // refills from the left
-            g.enableScissor(x, y, x + Math.round(ROW_W * (1 - cooling)), y + ROW_H);
-            Ui.round(g, x, y, ROW_W, ROW_H, Ui.alpha(source.accent, 0.28f));
-            g.disableScissor();
+            Ui.roundPart(g, x, y, ROW_W, ROW_H, 1 - cooling, Ui.alpha(source.accent, 0.28f));
         }
         float flash = 1 - (now - READY_SINCE[slot]) / 350.0f;
         if (flash > 0) {
